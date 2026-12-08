@@ -2,6 +2,14 @@
 
 # BookLedger Basic — Sitzungs-Anker
 
+**Nachzug 2026-12-08 (Pro 0.1.19–0.1.22: Steuermappe, Ein Arbeitsplatz, Spracherkennung, DeX-Abstand):** Pro-main `7dfb2b4` (#483–#496). Für die PWA wirksam:
+Ansicht **„Steuer <Jahr>“** (Menü Auswerten; Modus Privat/Berater, sonst nach der ersten Mappe) – Steuermappe der Familienakte als Datei einlesen (Knopf dort oder
+Belege → „Bankauszug einlesen“), Summen je Kategorie, Belege aufklappbar, Ausfüllhilfe Anlage N; nichts gebucht. Dazu „Wohin sicherst du?“ mit festem Unterordner
+und Einlesen, das nur ergänzt; Spracherkennung „Auf dem Gerät“ (Whisper, ohne gemeinsame Ablage); Kopf/Leiste mit `safe-area-inset-top`. `sw.js` v314 (Vorrat
+`blpb-`). 742 Dateien, 79 Umschreibungen. `basic_gleichstand` 27 grün · `run.mjs` 3003/0 · `smoke_steuer` 32 · `smoke_design` 92 · `smoke_bankcsv` 15.
+⚠ Nicht am Tablet. Den Weg über den Pro-Tresor-Eingang gibt es in der PWA nicht (nur Datei), der Leer-Satz der Steuer-Seite nennt ihn trotzdem. Die mitkopierten
+Pro-Proben `smoke_arbeitsplatz`/`smoke_spracherkennung` lesen Android-Dateien und laufen hier nicht (nicht in der CI).
+
 **Nachzug 2026-11-18 (Fächerwahl):** Pro-main `c597c11` (#482). Für die PWA wirksam: beim Einlesen der Monatsdatei aus dem Portemonnaie je Fach ein Kästchen
 (z. B. nur Bargeld); `sw.js` v310. 728 Dateien, 74 Umschreibungen. `basic_gleichstand` 27 grün · `run.mjs` 2963/0 · `smoke_bankcsv` 15 grün. ⚠ Nicht am Tablet.
 
