@@ -102,9 +102,11 @@ import { mountEmployees } from './views/employees.js';
 import { mountLegal } from './views/legal.js';
 import { mountNetwork } from './views/network.js';
 import { mountSbkimSuche } from './views/sbkimsuche.js';
+import { mountSteuer } from './views/steuer.js';
 import { mountTresorordner, tresorordnerVerfuegbar, neuImTresorordner } from './views/tresorordner.js';
 import { woLiegtWas } from './woLiegtWas.js';
 import { mikrofonBeobachten, SPRACHEN as MIKRO_SPRACHEN, wortSpeicherZahl } from './mikro.js';
+import { spracherkennungSection } from './spracherkennung.js';
 import { mountSafebox } from './views/safebox.js';
 import { mountDashboard } from './views/dashboard.js';
 import { wirtschaftsjahrVon } from '../domain/geschaeftsjahr.js';
@@ -139,6 +141,7 @@ const NAV = [
   ['lohn', 'nav.lohn', 'blp-lohn'],
   ['reports', 'nav.reports', 'blp-chart'],
   ['berichte', 'nav.berichte', 'blp-bericht'],
+  ['steuer', 'nav.steuer', 'blp-steuer'],   // Steuermappe je Jahr (Klaus 2026-12-08): Modus Privat, Berater, oder sobald eine Mappe da ist
   ['network', 'nav.network', 'blp-mycel'],
   ['sbkimsuche', 'nav.sbkimsuche', 'pb-search'],
   ['safebox', 'nav.safebox', 'blp-safe'],
@@ -158,7 +161,7 @@ export const NAV_GRUPPEN = [
   ['nav.gruppe.buchen', ['documents', 'journal', 'kassenbuch', 'accounts', 'anlagen', 'payables']],
   ['nav.gruppe.verkauf', ['calculate', 'needs', 'orders', 'customers', 'shopbuchung', 'nachkalkulation']],
   ['nav.gruppe.team', ['employees', 'lohn']],
-  ['nav.gruppe.auswerten', ['reports', 'berichte']],
+  ['nav.gruppe.auswerten', ['steuer', 'reports', 'berichte']],
   ['nav.gruppe.netz', ['network', 'sbkimsuche']],
   ['nav.gruppe.weiteres', ['angebote', 'safebox', 'tresorordner', 'legal', 'anleitung', 'selbsttest', 'about']],
   [null, ['settings']],
@@ -602,6 +605,7 @@ function renderRoute() {
   if (route === 'journal') return void mountJournal(content);
   if (route === 'reports') return void mountReports(content);
   if (route === 'berichte') return void mountBerichte(content);
+  if (route === 'steuer') return void mountSteuer(content);
   if (route === 'selbsttest') return void mountSelbsttest(content);
   if (route === 'documents') return void mountDocuments(content);
   if (route === 'payables') return void mountPayables(content);
@@ -810,6 +814,8 @@ function viewSettings() {
     zeige(EINSTELLUNG.RECHNUNGSSTELLE, rechnungsstelleSection(s)),
 
     mikroSection(s, seg),
+
+    spracherkennungSection(),
 
     scanSection(s, seg),
 

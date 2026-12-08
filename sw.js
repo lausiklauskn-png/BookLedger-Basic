@@ -13,7 +13,7 @@
  *           statische Assets -> stale-while-revalidate (frisch beim nächsten Load).
  */
 
-const CACHE_VERSION = 'v310';
+const CACHE_VERSION = 'v314';
 
 /* ⚠ NUR EIGENE VORRAETE AUFRAEUMEN — `caches` gehoert dem URSPRUNG, nicht dem
  * Pfad. Auf lausiklauskn-png.github.io liegen rund zwanzig Apps; ein Filter,
@@ -108,6 +108,7 @@ const CORE_ASSETS = [
   './src/core/backupOrdner.js',
   './src/core/tresorBelege.js',
   './src/domain/backupStrategie.js',
+  './src/domain/arbeitsplatz.js',
   './src/domain/tresorordner.js',
   './src/domain/sicherungAnzeige.js',
   './src/ui/datensicherung.js',
@@ -184,6 +185,10 @@ const CORE_ASSETS = [
   './src/ai/kiVorbereitung.js',
   './src/ai/mistral.js',
   './src/ai/speech.js',
+  './src/vendor/sprachkern/sprache.mjs',
+  './src/vendor/sprachkern/spracherkennung.mjs',
+  './src/vendor/sprachkern/modellablage.mjs',
+  './src/ui/spracherkennung.js',
   './src/ai/berater.js',
   './src/ai/pseudonym.js',
   './src/ai/anker.js',
@@ -204,6 +209,8 @@ const CORE_ASSETS = [
   './src/domain/bankCsv.js',
   './src/domain/xlsxZeilen.js',
   './src/domain/portemonnaieImport.js',
+  './src/domain/steuermappe.js',
+  './src/domain/steuermappe-store.js',
   './src/domain/auszugText.js',
   './src/domain/vorschau.js',
   './src/domain/bankschema.js',
@@ -266,6 +273,7 @@ const CORE_ASSETS = [
   './src/ui/views/network.js',
   './src/ui/views/safebox.js',
   './src/ui/views/tresorordner.js',
+  './src/ui/views/steuer.js',
   './src/ui/views/anleitung.js',
   './src/sbkim/spore.js',
   './src/sbkim/identity.js',
