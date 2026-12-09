@@ -5,7 +5,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync, existsSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { BASIC_LOGO, BASIC_EIGEN, basicUmschreiben, wirdUmgeschrieben, nichtKopieren, REGELN_FASSUNG, DB_ENDUNG_BASIC, VORRAT_BASIC, BASIC_NAME } from '../tools/basic-regeln.mjs';
+import { BASIC_LOGO, BASIC_EIGEN, TRENNBLATT_BASIC, TRENNBLATT_PRO, SECTION_ALT, SECTION_NEU, basicUmschreiben, wirdUmgeschrieben, nichtKopieren, REGELN_FASSUNG, DB_ENDUNG_BASIC, VORRAT_BASIC, BASIC_NAME } from '../tools/basic-regeln.mjs';
 
 const WURZEL = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 let gruen = 0, rot = 0;
@@ -64,6 +64,20 @@ ok('…und keine solche Datei steht im Pin', !H.dateien.some((d) => nichtKopiere
 ok('Basic-Logo: alle Symbole Basic-eigen und nicht im Pin', BASIC_LOGO.every((p) => BASIC_EIGEN.has(p) && existsSync(join(WURZEL, p))) && !H.dateien.some((d) => BASIC_LOGO.includes(d.pfad)));
 { const png = readFileSync(join(WURZEL, 'assets/icons/maskable-512.png'));
   ok('Basic-Logo ist das weiße (nicht die grüne Pro-Kachel): maskable-512 als PNG, ≠ Pro-Vorlage', png.slice(1, 4).toString() === 'PNG' && createHash('sha256').update(png).digest('hex') !== 'ac1e64785d37c5f0a8562b3fcfa6e09add1a34f241ddf2e81fae2ea8b19cded0'); }
+
+// Fassung 4 (09.12.2026): Lesekern + „Stapel prüfen“
+console.log('— Fassung 4: Trennblatt und Schlüssel von „Stapel prüfen“');
+{ const pdf = readFileSync(join(WURZEL, TRENNBLATT_BASIC)).toString('latin1');
+  ok('Trennblatt Basic-eigen, nicht im Pin; das Pro-Blatt fehlt', BASIC_EIGEN.has(TRENNBLATT_BASIC) && !H.dateien.some((d) => d.pfad === TRENNBLATT_BASIC || d.pfad === TRENNBLATT_PRO) && !existsSync(join(WURZEL, TRENNBLATT_PRO)) && nichtKopieren(TRENNBLATT_PRO));
+  const u16 = (t) => 'FEFF' + [...t].map((c) => c.charCodeAt(0).toString(16).toUpperCase().padStart(4, '0')).join('');   // pdf-lib schreibt Info-Texte als UTF-16-Hex
+  ok('Trennblatt trägt „BookLedger Basic“ (Erzeuger), nicht „BookLedgerPro“, und den QR-Text FA-TRENNBLATT-1 (nie ändern)', pdf.includes('/Producer <' + u16('BookLedger Basic') + '>') && !pdf.includes(u16('BookLedgerPro').slice(4)) && /Trennblatt – BookLedger Basic/.test(lies('tools/trennblatt-erzeugen.mjs')) && /TRENNBLATT_INHALT = ['"]FA-TRENNBLATT-1['"]/.test(lies('src/vendor/stapelkern/erkennung.js')));
+  ok('App und Proben holen das Basic-Blatt', lies('src/ui/stapelPruefen.js').includes("'assets/" + TRENNBLATT_BASIC.slice(7) + "'") && lies('tests/smoke_stapel.mjs').includes(TRENNBLATT_BASIC) && !/trennblatt-bookledgerpro/.test(lies('src/ui/stapelPruefen.js') + lies('tests/run.mjs') + lies('tools/trennblatt-erzeugen.mjs'))); }
+{ const neu = lies('assets/lesekern-anschluss.js') + lies('src/ui/stapelPruefen.js');
+  ok('neue Schlüssel des Lesekerns und von „Stapel prüfen“ heißen blpb_ (nie blpr_)', /'blpb_seite_putzen_v1'/.test(neu) && /'blpb_texterkennung_v1'/.test(neu) && /'blpb_lesbare_kopie_v1'/.test(neu) && /'blpb_stapel_abgelegt_v1'/.test(neu) && !/blpr_(seite_putzen|texterkennung|lesbare_kopie|stapel)/.test(neu));
+  ok('ältere Schlüssel bleiben blpr_ (Einstellungen der Nutzer)', basicUmschreiben('src/x.js', "localStorage.getItem('blpr_thema')") === "localStorage.getItem('blpr_thema')"); }
+ok('Lesekern-Vorrat im Basic-Präfix', /const LESEKERN_VORRAT = 'blpb-lesekern-[0-9a-f]{7}'/.test(lies('sw.js')));
+ok('run.mjs: fehlende App-Dateien (native/, android/, windows/) beenden einen Abschnitt benannt, jeder andere Fehler bleibt rot', lies('tests/run.mjs').split('\n').includes(SECTION_NEU) && !lies('tests/run.mjs').split('\n').includes(SECTION_ALT));
+ok('Gradle-Wiederholung der Android-CI (tools/ci/) bleibt draußen', nichtKopieren('tools/ci/gradle-mit-wiederholung.sh') && !existsSync(join(WURZEL, 'tools/ci')));
 
 console.log(`\n${gruen} grün · ${rot} ROT`);
 process.exit(rot ? 1 : 0);
