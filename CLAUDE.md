@@ -2,6 +2,17 @@
 
 # BookLedger Basic — Sitzungs-Anker
 
+**Nachzug 2026-12-09 (Pro 0.1.27: Lesekern + „Stapel prüfen“ + Masse; Regeln Fassung 4):** Pro-main `42bdd15`. 774 Dateien, 88 Umschreibungen; `sw.js` v320
+(Vorrat `blpb-`, Lesekern im eigenen `blpb-lesekern-b21607e`). Für die PWA wirksam: gemeinsamer Lesekern (Seiten putzen, PaddleOCR „Genau“/Tesseract
+„Schnell“, ab Werk „Schnell“; Einstellungen → „Texterkennung“), Belege → **„Stapel prüfen“** (PDF/Ordner wählen → im Hintergrund putzen, lesen, trennen,
+Vorschläge → „n Belege bereit zum Prüfen“ → erst nach Bestätigung ablegen, Fälligkeit als offene Verbindlichkeit; Abbrechen/Fortsetzen; lesbare Kopie ab
+Werk aus). **Regeln Fassung 4:** eigenes Trennblatt `assets/trennblatt-bookledgerbasic.pdf` (Aufschrift „BookLedger Basic“, QR „FA-TRENNBLATT-1“ nie ändern;
+Basic-eigen, `node tools/trennblatt-erzeugen.mjs --pruefen`), neue Schlüssel `blpb_texterkennung_v1`/`blpb_seite_putzen_v1`/`blpb_lesbare_kopie_v1`/
+`blpb_stapel_abgelegt_v1` (ältere `blpr_` bleiben), `tools/ci/` nicht übernommen, `run.mjs`: fehlt eine App-Datei (`native/`, `android/`, `windows/`), endet der
+Abschnitt benannt statt rot (5 Abschnitte, Pro hat dort keinen `existsSync`-Schutz). `basic_gleichstand` 35 grün · `run.mjs` 3047/0 · `smoke_stapel` 32 ·
+`smoke_lesekern` 13 (Teil C Windows braucht `windows/`) · `gegenprobe_lesekern` 9/9 · `gegenprobe_stapel` 5/5 · `smoke_design` 92. +27,8 MB (Lesekern 27,6 MB).
+⚠ Nicht am Tablet. Tresor-Eingang gibt es in der PWA nicht (Stapel nur aus Datei/Ordner).
+
 **Nachzug 2026-12-08 (Pro 0.1.19–0.1.22: Steuermappe, Ein Arbeitsplatz, Spracherkennung, DeX-Abstand):** Pro-main `7dfb2b4` (#483–#496). Für die PWA wirksam:
 Ansicht **„Steuer <Jahr>“** (Menü Auswerten; Modus Privat/Berater, sonst nach der ersten Mappe) – Steuermappe der Familienakte als Datei einlesen (Knopf dort oder
 Belege → „Bankauszug einlesen“), Summen je Kategorie, Belege aufklappbar, Ausfüllhilfe Anlage N; nichts gebucht. Dazu „Wohin sicherst du?“ mit festem Unterordner

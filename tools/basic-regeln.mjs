@@ -14,10 +14,17 @@
 //     Aktivieren alte Vorräte mit seinem Präfix — mit demselben Präfix nähme Basic dem Pro-PWA die Offline-Dateien
 //     (Lehre aus Workflow PDF #131).
 //  4. Name: „BookLedgerPro" → „BookLedger Basic" in Oberfläche, Titel, Manifest (nicht in src/sbkim/, nicht in apps/).
+//  5. (Fassung 4, 09.12.2026, Lesekern + Stapel prüfen) Eigenes Trennblatt `assets/trennblatt-bookledgerbasic.pdf` mit der Aufschrift
+//     „BookLedger Basic“ (derselbe QR „FA-TRENNBLATT-1“ – nie ändern), erzeugt mit dem umgeschriebenen tools/trennblatt-erzeugen.mjs;
+//     das Pro-Blatt wird nicht übernommen. Die NEUEN localStorage-Schlüssel des Lesekerns und von „Stapel prüfen“ tragen `blpb_`
+//     statt `blpr_` (gleicher Ursprung wie das Pro-PWA). Ältere `blpr_`-Schlüssel bleiben, sonst verlören Nutzer ihre Einstellungen.
+//  6. (Fassung 4) tests/run.mjs: neuere Pro-Abschnitte lesen Dateien der App (native/, android/, windows/) ohne existsSync-Schutz.
+//     Fehlt so eine Datei, endet der Abschnitt hier mit einer benannten Zeile „nur in der Pro-App … ausgelassen“ statt als Fehler –
+//     alles davor im Abschnitt ist gelaufen; jeder andere Fehler bleibt rot. (Besser: Schutz in Pro, dann fällt diese Regel weg.)
 //
 // Fassung der Regeln: steht in HERKUNFT-PRO.json (`regeln`). Wer eine Regel ändert, erhöht REGELN_FASSUNG.
 
-export const REGELN_FASSUNG = 3;
+export const REGELN_FASSUNG = 4;
 export const PRO_REPO = 'lausiklauskn-png/BookLedgerPro';
 export const BASIC_NAME = 'BookLedger Basic';
 export const BASIC_KURZ = 'BL Basic';
@@ -31,8 +38,12 @@ export const NICHT_KOPIEREN = new Set(['CLAUDE.md', 'README.md', 'ROADMAP.md', '
 /** Native Teile der Pro-App (Android/Windows, Signatur, Sitzungsbriefe) gehören nicht in die PWA (Klaus 2026-10-26:
  *  BookLedgerPro wird nativ, Basic bleibt PWA). Sie werden beim Nachziehen ausgelassen. */
 export const NICHT_KOPIEREN_PRAEFIX = ['android/', 'windows/', 'native/', 'signing/', 'tools/native/', 'tools/signing/',
-  '.github/workflows/android', '.github/workflows/signing', '.github/workflows/windows', '.github/workflows/release', 'BRIEF_'];
-export const NICHT_KOPIEREN_DATEI = new Set(['capacitor.config.json', 'package.json', 'package-lock.json']);
+  '.github/workflows/android', '.github/workflows/signing', '.github/workflows/windows', '.github/workflows/release', 'BRIEF_',
+  // Fassung 4: Gradle-Wiederholung der Android-CI
+  'tools/ci/'];
+export const TRENNBLATT_PRO = 'assets/trennblatt-bookledgerpro.pdf';
+export const TRENNBLATT_BASIC = 'assets/trennblatt-bookledgerbasic.pdf';
+export const NICHT_KOPIEREN_DATEI = new Set(['capacitor.config.json', 'package.json', 'package-lock.json', TRENNBLATT_PRO]);
 /** true, wenn Pro diese Datei hat, Basic sie aber nicht übernimmt. */
 export function nichtKopieren(relpath) {
   return NICHT_KOPIEREN.has(relpath) || NICHT_KOPIEREN_DATEI.has(relpath) || NICHT_KOPIEREN_PRAEFIX.some((v) => relpath.startsWith(v));
@@ -42,11 +53,15 @@ export const BASIC_LOGO = ['assets/icons/icon-192.png', 'assets/icons/icon-512.p
 export const BASIC_EIGEN = new Set(['CLAUDE.md', 'README.md', 'HERKUNFT-PRO.json', 'tools/pro-nachziehen.mjs', 'tools/basic-regeln.mjs', 'tests/basic_gleichstand.mjs',
   // Fassung 2 (Klaus 2026-10-29 spät): „BLP Basic sollte auch an dem Logo zu erkennen sein … ein weißer Hintergrund“ — eigene Symbole,
   // umgefärbt aus denen von Pro mit tools/basic-logo.py (weißes Feld, Innenleben dunkelgrün, feiner grüner Rand).
-  'tools/basic-logo.py', ...BASIC_LOGO]);
+  'tools/basic-logo.py', ...BASIC_LOGO,
+  // Fassung 4: Trennblatt mit Aufschrift „BookLedger Basic“ (node tools/trennblatt-erzeugen.mjs; --pruefen vergleicht)
+  TRENNBLATT_BASIC]);
+/** Dateien außerhalb von src/ und tests/, die trotzdem umgeschrieben werden (Fassung 4). */
+export const AUCH_UMSCHREIBEN = new Set(['assets/lesekern-anschluss.js', 'tools/trennblatt-erzeugen.mjs']);
 
 /** Nur hier wird umgeschrieben; alles andere bleibt byte-1:1. */
 export function wirdUmgeschrieben(relpath) {
-  if (relpath === 'index.html' || relpath === 'sw.js' || relpath === 'manifest.webmanifest') return true;
+  if (relpath === 'index.html' || relpath === 'sw.js' || relpath === 'manifest.webmanifest' || AUCH_UMSCHREIBEN.has(relpath)) return true;
   if (relpath.startsWith('src/sbkim/')) return false;
   if (relpath.startsWith('src/') && relpath.endsWith('.js')) return true;
   if (relpath.startsWith('tests/') && /\.(mjs|js)$/.test(relpath)) return true;
@@ -71,6 +86,9 @@ function knotenZeile(relpath, zeile) {
 /** Vertragswerte, die „BookLedgerPro" heißen müssen: der Absender gegenüber Workflow PDF (`?scan=1&von=BookLedgerPro`). */
 const SCHUETZEN = [/von(\s*=\s*'?)BookLedgerPro/g];
 const MASKE = '\u0000PRO\u0000';
+/** Regel 6: die Fehlerzeile von section() in tests/run.mjs (genau so, sonst greift die Regel nicht – basic_gleichstand prüft das). */
+export const SECTION_ALT = "  try { await fn(); } catch (e) { failed++; console.error(`  ✗ ${name} warf:`, e); }";
+export const SECTION_NEU = "  try { await fn(); } catch (e) { if (e && e.code === 'ENOENT' && /[\\/](native|android|windows)[\\/]/.test(String(e.path || ''))) { globalThis.__appTeilAusgelassen = (globalThis.__appTeilAusgelassen || 0) + 1; console.log(`  (Rest des Abschnitts nur in der Pro-App: ${String(e.path).replace(/^.*?[\\/](?=(native|android|windows)[\\/])/, '')} fehlt in BookLedger Basic – ehrlich ausgelassen, nicht grün gezählt)`); } else { failed++; console.error(`  ✗ ${name} warf:`, e); } }";
 
 /**
  * Schreibt den Text einer Datei um. Gibt den Text unverändert zurück, wenn die Datei nicht auf der Whitelist steht.
@@ -82,6 +100,9 @@ export function basicUmschreiben(relpath, text) {
   const zeilen = String(text).split('\n').map((z) => {
     // Vertragswerte maskieren, damit 1. und 4. sie nicht anfassen
     for (const re of SCHUETZEN) z = z.replace(re, (m, g) => 'von' + g + MASKE);
+    // 5. Trennblatt und neue Schlüssel (Fassung 4) – auch in Knoten-Zeilen der Proben (`_readSpore(...trennblatt...)`)
+    z = z.replace(/trennblatt-bookledgerpro\.pdf/g, 'trennblatt-bookledgerbasic.pdf');
+    z = z.replace(/\bblpr_(seite_putzen|texterkennung|lesbare_kopie|stapel)/g, 'blpb_$1');
     const knoten = knotenZeile(relpath, z);
     // 1. Adressen und Pfade (nicht in Knoten-Zeilen der Proben)
     if (!knoten) for (const [re, zu] of URL_REGELN) z = z.replace(re, zu);
@@ -97,6 +118,7 @@ export function basicUmschreiben(relpath, text) {
       z = z.replace(/"name": "BookLedgerPro"/, `"name": "${BASIC_NAME}"`).replace(/"short_name": "BookLedger"/, `"short_name": "${BASIC_KURZ}"`);
     }
     if (!knoten) z = z.replace(/BookLedgerPro/g, BASIC_NAME);
+    if (relpath === 'tests/run.mjs' && z === SECTION_ALT) z = SECTION_NEU;
     return z.split(MASKE).join('BookLedgerPro');
   });
   return zeilen.join('\n');
