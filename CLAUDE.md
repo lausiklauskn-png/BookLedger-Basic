@@ -1,5 +1,15 @@
 **🔬 Regel: Forschung nur in Kimhub (Klaus 2026-10-31):** jeder Forschungseintrag (Sitzungs-Befunde, Messungen, Stunden-Auswertungen, Forschungsnotizen) kommt nach Kimhub `forschung/messungen/`; in diesem Repo werden keine Forschungseinträge geführt und keine Forschungsdateien angelegt. Öffentliche Forschungsaufgaben stehen in Sage-Protokol.
 
+**🔘 Regel: Knöpfe – Symbol zeigt den Ist-Zustand, Text die Handlung (Klaus 10.12.2026):** „Was ich beim Klicken auf einen Knopf erwarte, muss auf dem
+Knopf stehen – nicht, was gerade ist.“ Präzisiert (ersetzt das erste Sperr-Beispiel):
+- **Symbole zeigen den Ist-Zustand.** Seite offen → offenes Schloss und als Text die Handlung: „🔓 Jetzt sperren“. Seite gesperrt → Startbild mit „Entsperren“.
+- **Der Text sagt, was der Klick bewirkt.** Sprachknopf bei genau 2 Sprachen: Seite deutsch → „EN“, Seite englisch → „DE“. Bei 3 oder mehr Sprachen kein Globus 🌐
+  (Klaus liest ihn als „www“), sondern das Übersetzungs-Symbol „A + あ in Sprechblase“ (Material Symbols „translate“, Apache-2.0, als Inline-SVG, nie von
+  Google-Servern geladen, Lizenz in NOTICE/Lizenzen-Seite); Tipp öffnet die Liste, aktive Sprache mit Haken.
+- **Kein Symbol täuscht einen anderen Zustand vor:** kein geschlossenes Schloss bei offener Seite, kein ☑-Haken, solange nichts aktiv ist.
+- Schiebeschalter und Auswahlreihen mit hervorgehobener aktiver Wahl bleiben, wie sie sind.
+Die Knöpfe der Oberfläche kommen aus Pro (Regel 1); Basic-eigene Teile folgen der Regel ebenso.
+
 # BookLedger Basic — Sitzungs-Anker
 
 **Nachzug 2026-12-09 (Pro 0.1.27: Lesekern + „Stapel prüfen“ + Masse; Regeln Fassung 4):** Pro-main `42bdd15`. 774 Dateien, 88 Umschreibungen; `sw.js` v320
