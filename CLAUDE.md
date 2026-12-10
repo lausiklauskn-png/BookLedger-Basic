@@ -1,5 +1,9 @@
 **🔬 Regel: Forschung nur in Kimhub (Klaus 2026-10-31):** jeder Forschungseintrag (Sitzungs-Befunde, Messungen, Stunden-Auswertungen, Forschungsnotizen) kommt nach Kimhub `forschung/messungen/`; in diesem Repo werden keine Forschungseinträge geführt und keine Forschungsdateien angelegt. Öffentliche Forschungsaufgaben stehen in Sage-Protokol.
 
+**🔘 Regel: Knopf zeigt das Ziel (Klaus 10.12.2026):** „Was ich beim Klicken auf einen Knopf erwarte, muss auf dem Knopf stehen – nicht, was gerade ist.“
+Beispiel Sprache: Bedienung Deutsch → Knopf „EN“/„English“, Bedienung Englisch → „DE“; bei mehr als zwei Sprachen „🌐 Sprache“ mit Liste, aktive Sprache mit Haken.
+Echte Schalter und Auswahlgruppen mit markierter Wahl bleiben. Gilt für Basic-eigene Teile; die Knöpfe der Oberfläche kommen aus Pro (Regel 1).
+
 # BookLedger Basic — Sitzungs-Anker
 
 **Nachzug 2026-12-09 (Pro 0.1.27: Lesekern + „Stapel prüfen“ + Masse; Regeln Fassung 4):** Pro-main `42bdd15`. 774 Dateien, 88 Umschreibungen; `sw.js` v320
