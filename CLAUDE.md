@@ -2,6 +2,7 @@
 
 **🔘 Regel: Knopf zeigt das Ziel (Klaus 10.12.2026):** „Was ich beim Klicken auf einen Knopf erwarte, muss auf dem Knopf stehen – nicht, was gerade ist.“
 Beispiel Sprache: Bedienung Deutsch → Knopf „EN“/„English“, Bedienung Englisch → „DE“; bei mehr als zwei Sprachen „🌐 Sprache“ mit Liste, aktive Sprache mit Haken.
+Beispiel Sperren: App offen → geschlossenes Schloss + „Jetzt sperren“; App gesperrt → offenes Schloss + „Entsperren“.
 Echte Schalter und Auswahlgruppen mit markierter Wahl bleiben. Gilt für Basic-eigene Teile; die Knöpfe der Oberfläche kommen aus Pro (Regel 1).
 
 # BookLedger Basic — Sitzungs-Anker
