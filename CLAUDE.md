@@ -1,9 +1,12 @@
 **🔬 Regel: Forschung nur in Kimhub (Klaus 2026-10-31):** jeder Forschungseintrag (Sitzungs-Befunde, Messungen, Stunden-Auswertungen, Forschungsnotizen) kommt nach Kimhub `forschung/messungen/`; in diesem Repo werden keine Forschungseinträge geführt und keine Forschungsdateien angelegt. Öffentliche Forschungsaufgaben stehen in Sage-Protokol.
 
-**🔘 Regel: Knopf zeigt das Ziel (Klaus 10.12.2026):** „Was ich beim Klicken auf einen Knopf erwarte, muss auf dem Knopf stehen – nicht, was gerade ist.“
-Beispiel Sprache: Bedienung Deutsch → Knopf „EN“/„English“, Bedienung Englisch → „DE“; bei mehr als zwei Sprachen „🌐 Sprache“ mit Liste, aktive Sprache mit Haken.
-Beispiel Sperren: App offen → geschlossenes Schloss + „Jetzt sperren“; App gesperrt → offenes Schloss + „Entsperren“.
-Echte Schalter und Auswahlgruppen mit markierter Wahl bleiben. Gilt für Basic-eigene Teile; die Knöpfe der Oberfläche kommen aus Pro (Regel 1).
+**🔘 Regel: Knöpfe – Symbol zeigt den Ist-Zustand, Text die Handlung (Klaus 10.12.2026):** „Was ich beim Klicken auf einen Knopf erwarte, muss auf dem
+Knopf stehen – nicht, was gerade ist.“ Präzisiert (ersetzt das erste Sperr-Beispiel):
+- **Symbole zeigen den Ist-Zustand.** Seite offen → offenes Schloss und als Text die Handlung: „🔓 Jetzt sperren“. Seite gesperrt → Startbild mit „Entsperren“.
+- **Der Text sagt, was der Klick bewirkt.** Sprachknopf: Seite deutsch → „EN“, Seite englisch → „DE“ (bei mehr als zwei Sprachen „🌐 Sprache“ mit Liste, aktive mit Haken).
+- **Kein Symbol täuscht einen anderen Zustand vor:** kein geschlossenes Schloss bei offener Seite, kein ☑-Haken, solange nichts aktiv ist.
+- Schiebeschalter und Auswahlreihen mit hervorgehobener aktiver Wahl bleiben, wie sie sind.
+Die Knöpfe der Oberfläche kommen aus Pro (Regel 1); Basic-eigene Teile folgen der Regel ebenso.
 
 # BookLedger Basic — Sitzungs-Anker
 
