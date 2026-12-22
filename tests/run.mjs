@@ -7702,7 +7702,7 @@ await section('Pro-Umbau 13 (Klaus 2026-10-30): Chefcode-Ausschnitt nur im eigen
     ok('App-Paket lädt pro-ueberall.css/.js und pro-chefcode.js', ['pro-ueberall.js', 'pro-ueberall.css', 'pro-chefcode.js'].every((n) => pw.includes("'" + n + "'")));
     const gr = _readSpore(new URL('../android/app/build.gradle', import.meta.url), 'utf8');
     const tc = JSON.parse(_readSpore(new URL('../windows/src-tauri/tauri.conf.json', import.meta.url), 'utf8'));
-    ok('Version 0.1.30 · Code 31 (Android), Windows gleich', /versionCode 31\b/.test(gr) && /versionName "0\.1\.30"/.test(gr) && tc.version === '0.1.30');
+    ok('Version 0.1.31 · Code 32 (Android), Windows gleich', /versionCode 32\b/.test(gr) && /versionName "0\.1\.31"/.test(gr) && tc.version === '0.1.31');
   }
   const i18 = _readSpore(new URL('../src/ui/i18n.js', import.meta.url), 'utf8');
   const keys = [...new Set([...nw.matchAll(/t\('(net\.ausschnitt[A-Za-z]*)'\)/g)].map((x) => x[1]))];
@@ -8371,6 +8371,36 @@ await section('Lesekern (09.12.2026): byte-gleich aus Workflow PDF Pro, Anschlus
   const ci = JSON.parse(R('tools/ci/HERKUNFT.json'));
   ok('Gradle-429-Schutz byte-gleich aus Workflow PDF Pro (#100), android.yml mit cache: gradle + Wiederholung', g.createHash('sha256').update(_readSpore(new URL('../tools/ci/gradle-mit-wiederholung.sh', import.meta.url))).digest('hex') === ci.dateien['gradle-mit-wiederholung.sh']
     && /cache: gradle/.test(R('.github/workflows/android.yml')) && /gradle-mit-wiederholung\.sh --no-daemon/.test(R('.github/workflows/android.yml')) && /gradle-mit-wiederholung\.sh --no-daemon/.test(R('.github/workflows/android-release.yml')));
+  // Der Vorrat muss auch bei einer neuen Fassung greifen (0.1.30: Vorrat fehlte, Maven Central drosselte, Bau auf main rot)
+  { const A = R('.github/workflows/android.yml'), Rel = R('.github/workflows/android-release.yml'), liste = (y) => (/cache: gradle[^\n]*\n +cache-dependency-path: \|\n((?: {12}\S+\n)+)/.exec(y) || [])[1] || '', befehl = (y) => (/run: (mkdir -p android\/build && grep[^\n]+)/.exec(y) || [])[1];
+    ok('Gradle-Vorrat: der Prüfbau hat ihn, der signierte Bau lädt frisch (ohne Prüfsummenliste); beide warten bei Drosselung 4 und 8 Minuten', liste(A) && befehl(A) && A.indexOf(befehl(A)) < A.indexOf('cache: gradle') && !/^\s*(cache: *['"]?gradle|- uses: (actions\/cache|gradle\/))/m.test(Rel)
+      && [[A, 'android'], [Rel, 'build']].every(([y, job]) => /WIEDERHOLUNG_PAUSE: '240'/.test((new RegExp(`\\n  ${job}:\\n([\\s\\S]*?)\\n    steps:`).exec(y) || [])[1] || '')));
+    if ((await import('node:fs')).existsSync(new URL('../android/app/build.gradle', import.meta.url))) {
+      const muster = new RegExp(/grep -vE '([^']+)'/.exec(befehl(A))[1].replace('[[:space:]]', '\\s')), rest = (t) => t.split('\n').filter((z) => !muster.test(z)).join('\n'), g0 = R('android/app/build.gradle');
+      ok('Gradle-Vorrat: eine neue Fassungsnummer ändert den Schlüssel nicht, eine neue Abhängigkeit schon', rest(g0) === rest(g0.replace(/versionCode \d+/, 'versionCode 999').replace(/versionName "[^"]+"/, 'versionName "9.9.9"')) && rest(g0) !== rest(g0.replace('eddsa:0.3.0', 'eddsa:0.4.0')) && !/build\.gradle$/m.test(liste(A).replace('android/build.gradle', '')));
+    } }
+  // Android-Abbild vor dem Emulator, mit Wiederholung (0.1.30, Versuch 1: Archiv von Google unlesbar). Der sdkmanager ist gestellt, das Skript echt.
+  { const fs = await import('node:fs'), os = await import('node:os'), pfad = await import('node:path'), { spawnSync } = await import('node:child_process');
+    const skript = new URL('../tools/ci/android-sdk-holen.sh', import.meta.url).pathname, abbild = 'system-images;android-35;google_apis;x86_64';
+    const lauf = (kaputt, art) => {
+      const heim = fs.mkdtempSync(pfad.join(os.tmpdir(), 'blp-sdk-')), ziel = pfad.join(heim, 'system-images/android-35/google_apis/x86_64'), falsch = pfad.join(heim, 'sdkmanager');
+      fs.writeFileSync(falsch, `#!/usr/bin/env bash
+[ "$1" = --licenses ] && exit 0
+n=$(( $(cat "$ANDROID_HOME/n" 2>/dev/null || echo 0) + 1 )); echo $n > "$ANDROID_HOME/n"
+[ -e "${ziel}/rest" ] && echo rest >> "$ANDROID_HOME/reste"
+mkdir -p "${ziel}"
+if [ $n -le ${kaputt} ]; then touch "${ziel}/rest"; [ ${art} = fehler ] && exit 1; echo x > "${ziel}/package.xml"; exit 0; fi
+echo x > "${ziel}/package.xml"; echo x > "${ziel}/system.img"
+`, { mode: 0o755 });
+      const r = spawnSync('bash', [skript, abbild], { env: { ...process.env, ANDROID_HOME: heim, SDKMANAGER: falsch, WIEDERHOLUNG_PAUSE: '0' }, encoding: 'utf8' });
+      const erg = { rc: r.status, n: Number(fs.readFileSync(pfad.join(heim, 'n'), 'utf8')), reste: fs.existsSync(pfad.join(heim, 'reste')), da: fs.existsSync(pfad.join(ziel, 'system.img')) };
+      fs.rmSync(heim, { recursive: true, force: true }); return erg;
+    };
+    const gut = lauf(0, 'fehler'), einmal = lauf(1, 'fehler'), halb = lauf(1, 'halb'), nie = lauf(9, 'fehler');
+    ok('Android-Abbild: heil beim ersten Mal lädt einmal, kaputt oder unvollständig wird verworfen und neu geladen', gut.rc === 0 && gut.n === 1 && [einmal, halb].every((x) => x.rc === 0 && x.n === 2 && x.da && !x.reste));
+    ok('Android-Abbild: nach drei kaputten Versuchen bleibt der Schritt rot', nie.rc === 1 && nie.n === 3 && !nie.da);
+    const vor = (y) => { const h = y.indexOf('android-sdk-holen.sh'), e = y.indexOf('android-emulator-runner@'), paket = (/android-sdk-holen\.sh ([^\n]+)/.exec(y) || [])[1] || '', w = (k) => (new RegExp(`${k}: (\\S+)`).exec(y.slice(e)) || [])[1]; return h > 0 && h < e && paket.includes(`system-images;android-${w('api-level')};${w('target')};${w('arch')}`); };
+    ok('Android-Abbild: beide Emulator-Läufe holen genau ihr Abbild vorher', vor(R('.github/workflows/android.yml')) && vor(R('.github/workflows/android-release.yml'))); }
 });
 
 await section('Stapel prüfen (09.12.2026): Stapel-Kern der Familienakte, Vorschlag je Beleg, Fälligkeiten', async () => {
@@ -8554,6 +8584,23 @@ await section('KI-Maske: jeder Text an die KI wird verdeckt (src/ai/maske.js, er
   for (const t of ['Miete 01/2026 500,00 EUR', 'Beitrag 01/2026 45,00', 'Miete 12/2026 500,00', 'Miete 01/26 500,00 EUR', 'Beitrag 1/26 45,00', 'Zeitraum 01/26-03/26 90,00 EUR', 'Rechnung 86095742710', 'Zeitraum 01/2026-03/2026 90,00 EUR', 'Lieferung 01-12-2026', 'Lieferung 01/12/2026', 'Belegnummer 00451234567', 'Artikelnummer 01234567890', 'Auftrag 00431234567', '(0815) 123456 Artikel', 'Kto 0480/0420', 'Sachkonto 04930', 'Lieferschein 0815-123456', 'Rechnungsnummer: 0123456789', 'Typ B. Lampe', '3 x A. Winkel']) ok('bleibt lesbar, keine Sperre: ' + t, ruhig(t) === t, ruhig(t));
   for (const t of ['Handynummer 0171 2345679', 'Nummer 0171 2345679', 'Auftrag 0171 2345679 anrufen', 'Artikel 01712345679', 'Rechnung, Tel 04321/987654', 'geb. 01/12/1980', 'Geburtsdatum 01-12-2015', 'Kind geb. am 01/12/2019', 'Kontonummer 1234567890', 'Kundennummer 0043/12345', 'Rufnummer 04321-987654', 'unter Nr. 04321 987654', 'born 01/12/1980', 'Rechnung ATU12345678', 'Rechnungsnummer 12/345/67890', 'Rechnung 04321987654', 'Auftrag 04321987654', 'Rechnung A123456780', 'Rechnung 86095742719', 'Artikel 04321987654', 'Rückruf unter 04321/987654', 'Beleg 4111111111111111']) ok('bleibt verdeckt: ' + t, !/\d{4}/.test(ruhig(t).replace(/\[\[[^\]]*\]\]/g, '')) && !/GESPERRT/.test(ruhig(t)), ruhig(t));
   for (const [kunde, t] of [['+49 4321 987654', 'Beleg 04321/987654'], ['+49 4321 987654', 'Belegnummer 04321987654'], ['04321 987654', 'Beleg 0049 4321 987654'], ['0049 (0)4321 987654', 'Lieferschein 04321-987654']]) { const r = ruhig(t, [{ wert: kunde, typ: 'TELEFON' }]); ok(`Kunde mit ${kunde}: „${t}“ verdeckt`, !/4321|9876/.test(r) && !/GESPERRT/.test(r), r); }
+  // 0.1.31: ein Betrag, der zufällig einer gespeicherten Nummer gleicht, und „Datum mit Strichen + Betrag“ sperrten die ganze Anfrage
+  const mit = (n, t) => ruhig(t, [{ wert: n, typ: 'TELEFON' }]);
+  for (const [n, t] of [['123456', 'Miete 1.234,56 EUR'], ['123456', 'Miete 1234,56'], ['1234567', 'Kauf 12.345,67 EUR'], ['987654', 'Betrag 987.654,00 EUR'], ['0171 0000000', 'Rechnung 01-12-26 45,00'], ['0171 0000000', 'Beleg 01/12/26 500,00'], ['0171 0000000', 'Miete 45,00 01-12-26 Strom'], ['0171 0000000', '7,05 02/09/26'], ['0171 0000000', '500,00 01/12/26 45,00'], ['0171 0000000', 'Miete 01/2026 02/2026 500,00'], ['0171 0000000', '01/2026 02/2026']]) ok(`Betrag und Datum bleiben lesbar, keine Sperre (gespeichert ${n}): ${t}`, mit(n, t) === t, mit(n, t));
+  ok('derselbe Text: die Nummer verdeckt, der gleiche Betrag lesbar', mit('123456', 'Tel. 123456 Betrag 1.234,56 EUR') === 'Tel. [[TELEFON_1]] Betrag 1.234,56 EUR', mit('123456', 'Tel. 123456 Betrag 1.234,56 EUR'));
+  for (const [n, t] of [['471199', 'Kundennummer 471199,20,00 EUR'], ['471199', 'Kundennummer 471199 EUR 20,00'], ['471199', '471199,20 EUR'], ['987654', '987.654 EUR'], ['04321 987654', 'Rückruf 4321 987654'], ['04321 987654', 'Rückruf 4321/987654'], ['0171 0000000', '04321 987654 45,00 EUR'], ['0171 0000000', 'Lindenweg 12 (04321) 987654'], ['0171 0000000', '12.03.2027 +49 (0) 4321 987654'], ['0171 0000000', 'Pos. 3 0171 2345678']]) { const r = mit(n, t); ok(`kein sicherer Betrag: Nummer verdeckt statt gesperrt (gespeichert ${n}): ${t}`, !/GESPERRT/.test(r) && !/4711|9876|987\.654|2345678/.test(r), r); }
+  // Durchsicht von HS-WPP: mit einer Beschriftung davor ist es keine Summe; eine Nummer mit „+“ oder „00“ entfällt nie
+  for (const [n, t] of [['471199', 'Kundennummer 4.711,99'], ['123456', 'Tel. 123.456,50'], ['471199', 'Kunden-Nr. 471.199,20 EUR'], ['471199', 'Kd.-Nr.: 4711,99'], ['471199', 'Konto 4.711,99'], ['471199', 'Kundennummer:\n4.711,99'], ['123456', 'Rückruf 1.234,56'], ['471199', 'Konto – 4.711,99'], ['471199', 'Kundennummer = 4.711,99'], ['471199', 'Aktenzeichen 4.711,99'], ['471199', 'Az. 4.711,99'], ['471199', 'Vertragskonto 4.711,99'], ['471199', 'Ausweis: 4.711,99']]) { const r = mit(n, t); ok(`Beschriftung davor: Nummer verdeckt (gespeichert ${n}): ${t.replace('\n', ' / ')}`, /\[\[/.test(r) && !/4\.?711|1\.234|123\.456|471\.199/.test(r) && !/GESPERRT/.test(r), r); }
+  for (const t of ['Summe 1.234,56 EUR', 'Rechnung 1.234,56', 'Soll 1.234,56', 'Restbetrag: 1.234,56']) ok('andere Wörter davor: Betrag bleibt lesbar: ' + t, mit('123456', t) === t, mit('123456', t));
+  for (const t of ['+49 431 5566,50', '0049 431 5566,50', '+49 4321 98 5566,50', 'Anruf +49 431 55 667,50']) { const r = mit('0171 0000000', t); ok('Telefon mit Ländervorwahl vor Komma nie ganz lesbar (verdeckt oder nichts gesendet): ' + t, /^GESPERRT/.test(r) || (/\[\[TELEFON_1\]\]/.test(r) && !/49|431|4321/.test(r)), r); }
+  { // Zeit: die Beschriftung davor wird nur gefragt, wenn der Wert wirklich in einem sicheren Betrag liegt. Viele Beträge, die zufällig gespeicherten Nummern gleichen.
+    const zahlen = Array.from({ length: 400 }, (_, i) => String(100000 + i * 1237)), text = zahlen.map((z) => `Kleinteile ${z.slice(0, 1)}.${z.slice(1, 4)},${z.slice(4)}`).join('\n'), an = zahlen.map((z) => ({ wert: z, typ: 'TELEFON' }));
+    let fragen = 0; const echt = RegExp.prototype.test; RegExp.prototype.test = function (x) { if (this.source.includes('aktenzeichen')) fragen++; return echt.call(this, x); };
+    let r; try { r = ruhig(text, an); } finally { RegExp.prototype.test = echt; }
+    ok('400 Beträge, die 400 gespeicherten Nummern gleichen: alle lesbar, die Beschriftung wird je Betrag nur ein paarmal gefragt (nicht für jedes Paar)', r === text && fragen > 0 && fragen <= 400 * 8, `${fragen} Fragen · ${r.slice(0, 80)}`); }
+  for (const t of ['45,00 0171 2345678', '45,00 04321/987654', '12,00 0049 4321 987654']) { const r = mit('0171 0000000', t); ok('Betrag davor: Telefon verdeckt, Betrag lesbar: ' + t, /^\d\d,00 \[\[TELEFON_1\]\]$/.test(r), r); }
+  for (const t of ['+49 4321 987654 45,00 EUR', '+49 431 5566 45,00 EUR', '0049 4321 987654 1.200,00']) { const r = mit('0171 0000000', t); ok('Telefon mit Ländervorwahl, dahinter ein Betrag: ' + t, /^\[\[TELEFON_1\]\] (?:45,00 EUR|1\.200,00)$/.test(r), r); }
+  for (const [n, t] of [['0431 123456', '0431 1.234,56 EUR'], ['04321 987654', '04321 987654,20 EUR']]) ok('Nummer und Betrag nicht zu trennen: im Zweifel nichts senden: ' + t, /^GESPERRT/.test(mit(n, t)), mit(n, t));
   ok('eine gespeicherte Nummer bleibt auch hinter „Lieferschein“ verdeckt', !/123456/.test(ruhig('Lieferschein 0815-123456', [{ wert: '0815 123456', typ: 'TELEFON' }])), ruhig('Lieferschein 0815-123456', [{ wert: '0815 123456', typ: 'TELEFON' }]));
   // Im Zweifel nichts senden
   const wirft = (f) => { try { f(); return false; } catch (e) { return e instanceof KiSperre; } };
@@ -8598,6 +8645,17 @@ await section('KI-Maske: eine Tür für alle Textwege, Maskenkern gepinnt', asyn
   ok('Maske und Kern stehen im Vorrat (offline)', ['src/ai/maske.js', 'src/ai/kiTor.js', ...DATEIEN.map(([z]) => 'src/vendor/maskenkern/' + z)].every((f) => sw.includes(`'./${f}'`)));
   const i18n = L('src/ui/i18n.js');
   ok('„nichts verlässt das Gerät“ steht nicht mehr fest am Hinweis zur Textebene', !/'beleg\.textebene': '[^']*(verlässt das Gerät|leaves the device)/.test(i18n) && ['beleg.kiNichts', 'beleg.kiVerdeckt', 'beleg.kiOffen'].every((x) => (i18n.match(new RegExp(`'${x.replace('.', '\\.')}'`, 'g')) || []).length === 2));
+});
+
+await section('KI-Maske: überwiegend fremdsprachiger Text geht nur nach Rückfrage hinaus', async () => {
+  const { istFremdsprachig } = await import('../src/ai/fremdsprache.js');
+  for (const [n, t] of [['Englisch', 'INVOICE\nBill to: Eleanor Whitcombe\n14 Maple Street\nTotal due 119.00 GBP'], ['Englisch, ein Satz', 'Please refund 50.00 EUR to Eleanor Whitcombe'], ['Russisch', 'Квитанция\nПолучено от Арсений Вымышленский. Сумма 45,00 EUR'], ['Russisch, zwei Wörter', 'ИНН 770099012345'], ['Ukrainisch', 'РАХУНОК\nПлатник: Остап Вигаданський'], ['Polnisch', 'Proszę zwrócić Zbigniew Przykładowski 50,00 EUR'],
+    ['Türkisch', 'FATURA\nAlıcı: Kerem Örnekoğlu\nToplam 119,00 EUR'], ['Französisch', '12 rue des Tilleuls, 75999 Exempleville'], ['Spanisch', 'Rogamos devolver 50,00 EUR a Lucía Inventada'], ['Italienisch', 'Si prega di rimborsare 50,00 EUR a Ginevra Inventati'], ['Arabisch', 'فاتورة رقم 12'], ['Griechisch', 'Απόδειξη 45,00 EUR']]) ok('fremd: ' + n, istFremdsprachig(t), t);
+  for (const t of ['Rechnung RE-2026-0815\nBüromaterial 11,90 EUR', 'REWE\nMilch 1,29\nBrot 2,49\nSumme 3,78', 'Miete Oktober 2026 890,00 EUR', 'Amazon Prime Mitgliedschaft 8,99', 'Office Paket Online Service 12,00 EUR', 'Café Crème 3,20', 'Tankstelle Shell Super 45,00', 'Mara Mustermann', 'Šimek GmbH Rechnung 12', 'Software Update License Key, Rechnung und Lieferung', '12,00 EUR', '', 'Honorar für den Übersetzer (russisch): счёт, Rechnung 12 vom 01.10.2026 über 200,00 EUR netto']) ok('deutsch oder ohne Sprache: ' + (t.split('\n')[0] || '(leer)'), !istFremdsprachig(t), t);
+  const L = (f) => _readSpore(new URL('../' + f, import.meta.url), 'utf8'), mi = L('src/ai/mistral.js'), tor = L('src/ai/kiTor.js'), i18n = L('src/ui/i18n.js');
+  ok('die Rückfrage steht in der einen Sendestelle, vor dem Netzaufruf, und vor „gesendet“', /await fremdFreigabe\(v\);[^\n]*\n\s*const res = await fetch\(/.test(mi) && /await fremdFreigabe\(v\);\s*gesendet = true;/.test(mi));
+  ok('nur ein ausdrückliches Ja gilt; gemerkt wird die Prüfsumme, nie der Text', /=== true; \} catch \{ ja = false; \}\s*if \(!ja\) throw new KiSperre/.test(tor) && /_erlaubt\.add\(x\.s\)/.test(tor) && !/_erlaubt\.add\([^)]*text/.test(tor));
+  ok('Texte auf Deutsch und Englisch, im Vorrat', ['fremdTitel', 'fremdText', 'fremdZeigen', 'fremdSchluss', 'fremdNein'].every((k) => (i18n.match(new RegExp(`'beleg\\.${k}'`, 'g')) || []).length === 2) && L('sw.js').includes("'./src/ai/fremdsprache.js'"));
 });
 
 await section('Eingaben bleiben: Seitenleiste und Android-Umstellungen', () => {

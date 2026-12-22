@@ -2,6 +2,12 @@
 
 # BookLedger Basic — Sitzungs-Anker
 
+**Nachzug 2026-12-22, zweiter (Pro 0.1.31, #519–#524; Regeln weiter Fassung 5):** Pro-main `d4b9c59`. 799 Dateien, 94 Umschreibungen; `sw.js` v329 (Vorrat `blpb-`). Für die PWA wirksam: **Rückfrage vor dem Senden
+fremdsprachiger Texte an die KI** (`src/ai/fremdsprache.js`; nur ein ausdrückliches Ja sendet) und Beträge, die einer gespeicherten Nummer gleichen, sperren die Anfrage nicht mehr. Nicht wirksam: die Emulator-
+und Gradle-Änderungen. `basic_gleichstand` 37 · `run.mjs` 3397/0 · `smoke_ki_maske` 29 · `smoke_ki_richter` 10 · `smoke_eingaben` 10 · `smoke_pruefkern` 5 · `smoke_belege` 101 · `smoke_frage` 16 · `smoke_handnamen` 21 ·
+`smoke_stapel` 32 · `smoke_design` 92 · `smoke_updatefahne` 34 · `smoke_umbau11` 49. ⚠ Nicht am Tablet; keine echte Antwort von Mistral; ein fremdsprachiges Stück mitten in einem deutschen Text fällt noch nicht auf
+(gemeinsame Erkennung für 0.1.32 vorgesehen); kurze fremdsprachige Zeilen ohne kennzeichnendes Wort ebenso.
+
 **Nachzug 2026-12-22 (Pro 0.1.28 bis 0.1.30, #509–#518; Regeln Fassung 5):** Pro-main `6372185`. 798 Dateien, 94 Umschreibungen; `sw.js` v327 (Vorrat `blpb-`). Für die PWA wirksam: **KI-Maske** auf jedem
 Textweg, unabhängig nachgemessen (Namen, Anschriften, Kontonummern, Geburtsdaten, Telefonnummern verdeckt; klappt es nicht sicher, wird nichts gesendet), KI-Richter der Netz-Fenster aus, Eingaben bleiben beim
 Drehen/Teilen/Schriftwechsel stehen, Felder mit Mikrofon behalten den Fokus, Abstand zu Statuszeile und Android-Tasten (`--sicher-*`), Prüfkern ohne falschen Alarm bei senkrechter Schrift, „Stapel prüfen“ schneidet
