@@ -2,14 +2,14 @@
 
 # BookLedger Basic — Sitzungs-Anker
 
-**Nachzug 2026-12-22 (Pro 0.1.28, 0.1.29 und #515; Regeln Fassung 5):** Pro `9d69569` (**Pro-Zweig `claude/proben-ohne-huelle`** = Pro-main `47f9dbf` + Proben, die ohne App-Hülle laufen; **nach dem
-Merge dort auf Pro-main neu pinnen**). 798 Dateien, 94 Umschreibungen; `sw.js` v325 (Vorrat `blpb-`). Für die PWA wirksam: **KI-Maske** auf jedem Textweg (Namen, Anschriften, Kontonummern, Geburtsdaten
-verdeckt; klappt es nicht sicher, wird nichts gesendet), KI-Richter der Netz-Fenster aus, Eingaben bleiben beim Drehen/Teilen/Schriftwechsel stehen, Abstand zu Statuszeile und Android-Tasten (`--sicher-*`),
-Prüfkern ohne falschen Alarm bei senkrechter Schrift, „Stapel prüfen“ schneidet ohne Reste anderer Seiten, Lesekern Fassung 2, „Test-Modus“ ohne ☑, Fassung am Sperrbildschirm und im Kopf, `vh` vor `dvh`.
-Nicht wirksam: Windows-Startskript, Randabstand der Android-App. **Regeln Fassung 5:** `.github/workflows/ci.yml` holt Playwright ohne `windows/`; neu ist hier der CI-Job „browser“.
-`basic_gleichstand` 37 · `run.mjs` 3201/0 · `smoke_ki_maske` 20 · `smoke_ki_richter` 10 · `smoke_eingaben` 9 · `smoke_pruefkern` 5 · `smoke_belege` 101 · `smoke_handyraender` 176 · `smoke_stapel` 32 ·
-`smoke_design` 92 · `smoke_frage` 16 · `smoke_teilen` 26 · `smoke_scanner` 13 · `smoke_updatefahne` 34 · `smoke_testmodus` 10 · Gegenproben 31/31 und 12/12. Was nur die App betrifft, wird genannt und nicht gezählt.
-⚠ Nicht am Tablet; keine echte Antwort von Mistral; in der PWA lassen sich Lampenleiste und Mycel-Knopf von Hand unter die Tasten ziehen.
+**Nachzug 2026-12-22 (Pro 0.1.28 bis 0.1.30, #509–#518; Regeln Fassung 5):** Pro-main `6372185`. 798 Dateien, 94 Umschreibungen; `sw.js` v327 (Vorrat `blpb-`). Für die PWA wirksam: **KI-Maske** auf jedem
+Textweg, unabhängig nachgemessen (Namen, Anschriften, Kontonummern, Geburtsdaten, Telefonnummern verdeckt; klappt es nicht sicher, wird nichts gesendet), KI-Richter der Netz-Fenster aus, Eingaben bleiben beim
+Drehen/Teilen/Schriftwechsel stehen, Felder mit Mikrofon behalten den Fokus, Abstand zu Statuszeile und Android-Tasten (`--sicher-*`), Prüfkern ohne falschen Alarm bei senkrechter Schrift, „Stapel prüfen“ schneidet
+ohne Reste anderer Seiten, Lesekern Fassung 2, „Test-Modus“ ohne ☑, Fassung am Sperrbildschirm und im Kopf, `vh` vor `dvh`. Nicht wirksam: Windows-Startskript, Randabstand der Android-App.
+**Regeln Fassung 5:** `.github/workflows/ci.yml` holt Playwright ohne `windows/`; neu ist hier der CI-Job „browser“.
+`basic_gleichstand` 37 · `run.mjs` 3317/0 · `smoke_ki_maske` 21 · `smoke_ki_richter` 10 · `smoke_eingaben` 10 · `smoke_pruefkern` 5 · `smoke_belege` 101 · `smoke_stapel` 32 · `smoke_design` 92 · `smoke_frage` 16 ·
+`smoke_handnamen` 21 · `smoke_teilen` 26 · `smoke_updatefahne` 34 · Gegenprobe Übertrag 58/58; `smoke_handyraender` 176 und seine Gegenprobe 12/12 vor dem letzten Nachzug (CSS seitdem gleich).
+⚠ Nicht am Tablet; keine echte Antwort von Mistral; ein unbekannter Nachname allein im Satz bleibt für die KI lesbar; in der PWA lassen sich Lampenleiste und Mycel-Knopf von Hand unter die Tasten ziehen.
 
 **Nachzug 2026-12-09 (Pro 0.1.27: Lesekern + „Stapel prüfen“ + Masse; Regeln Fassung 4):** Pro-main `42bdd15`. 774 Dateien, 88 Umschreibungen; `sw.js` v320
 (Vorrat `blpb-`, Lesekern im eigenen `blpb-lesekern-b21607e`). Für die PWA wirksam: gemeinsamer Lesekern (Seiten putzen, PaddleOCR „Genau“/Tesseract
