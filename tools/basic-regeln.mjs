@@ -21,10 +21,12 @@
 //  6. (Fassung 4) tests/run.mjs: neuere Pro-Abschnitte lesen Dateien der App (native/, android/, windows/) ohne existsSync-Schutz.
 //     Fehlt so eine Datei, endet der Abschnitt hier mit einer benannten Zeile „nur in der Pro-App … ausgelassen“ statt als Fehler –
 //     alles davor im Abschnitt ist gelaufen; jeder andere Fehler bleibt rot. (Besser: Schutz in Pro, dann fällt diese Regel weg.)
+//  7. (Fassung 5, 22.12.2026) .github/workflows/ci.yml: Pro nimmt Playwright für die Browser-Proben aus windows/ (package-lock der Windows-App).
+//     Den Ordner gibt es hier nicht; dieselbe Fassung kommt in einen Ordner des Laufs. Die Proben selbst bleiben gleich.
 //
 // Fassung der Regeln: steht in HERKUNFT-PRO.json (`regeln`). Wer eine Regel ändert, erhöht REGELN_FASSUNG.
 
-export const REGELN_FASSUNG = 4;
+export const REGELN_FASSUNG = 5;
 export const PRO_REPO = 'lausiklauskn-png/BookLedgerPro';
 export const BASIC_NAME = 'BookLedger Basic';
 export const BASIC_KURZ = 'BL Basic';
@@ -57,7 +59,7 @@ export const BASIC_EIGEN = new Set(['CLAUDE.md', 'README.md', 'HERKUNFT-PRO.json
   // Fassung 4: Trennblatt mit Aufschrift „BookLedger Basic“ (node tools/trennblatt-erzeugen.mjs; --pruefen vergleicht)
   TRENNBLATT_BASIC]);
 /** Dateien außerhalb von src/ und tests/, die trotzdem umgeschrieben werden (Fassung 4). */
-export const AUCH_UMSCHREIBEN = new Set(['assets/lesekern-anschluss.js', 'tools/trennblatt-erzeugen.mjs']);
+export const AUCH_UMSCHREIBEN = new Set(['assets/lesekern-anschluss.js', 'tools/trennblatt-erzeugen.mjs', '.github/workflows/ci.yml']);
 
 /** Nur hier wird umgeschrieben; alles andere bleibt byte-1:1. */
 export function wirdUmgeschrieben(relpath) {
@@ -67,6 +69,13 @@ export function wirdUmgeschrieben(relpath) {
   if (relpath.startsWith('tests/') && /\.(mjs|js)$/.test(relpath)) return true;
   return false;
 }
+
+/** Regel 7: Playwright ohne den Ordner windows/ (Fassung wie in Pros windows/package.json, 1.56.1). */
+export const CI_REGELN = [
+  ['npm ci --ignore-scripts --prefix windows', 'npm install --no-save --no-package-lock --ignore-scripts --prefix "$RUNNER_TEMP/pw" playwright-core@1.56.1'],
+  ['npx --prefix windows playwright-core', 'npx --prefix "$RUNNER_TEMP/pw" playwright-core'],
+  ['NODE_PATH=windows/node_modules', 'NODE_PATH="$RUNNER_TEMP/pw/node_modules"'],
+];
 
 const URL_REGELN = [
   [/https:\/\/lausiklauskn-png\.github\.io\/bookledgerpro\//g, 'https://lausiklauskn-png.github.io/BookLedger-Basic/'],
@@ -97,6 +106,7 @@ export const SECTION_NEU = "  try { await fn(); } catch (e) { if (e && e.code ==
  */
 export function basicUmschreiben(relpath, text) {
   if (!wirdUmgeschrieben(relpath)) return text;
+  if (relpath === '.github/workflows/ci.yml') return CI_REGELN.reduce((t, [a, b]) => t.split(a).join(b), String(text));
   const zeilen = String(text).split('\n').map((z) => {
     // Vertragswerte maskieren, damit 1. und 4. sie nicht anfassen
     for (const re of SCHUETZEN) z = z.replace(re, (m, g) => 'von' + g + MASKE);

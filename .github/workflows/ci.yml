@@ -22,11 +22,42 @@ jobs:
           node-version: '20'
       - name: Sprach-Kern gleich dem Pin
         run: node tools/sprachkern-nachziehen.mjs --pruefen
+      - name: Maskenkern gleich dem Pin (byte-gleich aus Workflow PDF Pro)
+        run: node tools/maskenkern-nachziehen.mjs --pruefen
       - name: Lesekern gleich dem Pin (byte-gleich aus Workflow PDF Pro)
         run: node tools/lesekern-nachziehen.mjs --pruefen
+      - name: Baustein „PDFs ohne Reste“ gleich dem Pin (byte-gleich aus Workflow PDF Pro)
+        run: node tools/pdf-rein-nachziehen.mjs --pruefen
       - name: Stapel-Kern gleich dem Pin (nur Typen entfernt, aus der Familienakte)
         run: node tools/stapelkern-nachziehen.mjs --pruefen
       - name: Herkunftsprobe Lesekern – Gegenprobe (ein Byte geändert → muss rot werden)
         run: node tests/gegenprobe_lesekern.mjs
       - name: Logik-Smoke-Test (Krypto + Shamir)
         run: node tests/run.mjs
+
+  # Was wirklich an die KI geht, bleibende Eingaben, Prüfkern: im echten Browser, Anfragen abgefangen, nur erfundene Angaben (22.12.2026).
+  browser:
+    runs-on: ubuntu-24.04   # playwright-core 1.56.1 (windows/package.json) kennt ubuntu-latest (26.04) nicht
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Browser bereitstellen
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts --prefix "$RUNNER_TEMP/pw" playwright-core@1.56.1
+          npx --prefix "$RUNNER_TEMP/pw" playwright-core install --with-deps chromium
+      - name: KI-Maske, Eingaben, Prüfkern
+        run: |
+          export NODE_PATH="$RUNNER_TEMP/pw/node_modules"
+          node tests/smoke_ki_maske.mjs
+          node tests/smoke_ki_richter.mjs
+          node tests/smoke_eingaben.mjs
+          node tests/smoke_pruefkern.mjs
+          node tests/smoke_belege.mjs
+          for i in 1 2 3 4; do TEIL=$i/4 node tests/smoke_handyraender.mjs; done
+      - name: Gegenprobe (jeder eingebaute Fehler muss rot werden)
+        run: |
+          NODE_PATH="$RUNNER_TEMP/pw/node_modules" node tests/gegenprobe_uebertrag.mjs
+          NODE_PATH="$RUNNER_TEMP/pw/node_modules" node tests/gegenprobe_handyraender.mjs

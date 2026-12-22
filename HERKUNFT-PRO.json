@@ -1,19 +1,19 @@
 {
  "pro": "lausiklauskn-png/BookLedgerPro",
- "proCommit": "42bdd159932f906883ad6b9b389da006485c3258",
- "nachgezogenAm": "2026-12-09",
- "regeln": 4,
- "anzahl": 774,
- "umgeschrieben": 88,
- "baumHash": "3cdbf34ecf027b5336eadb38ae41f9cb79ad5a6617d4fec33932e781821d806a",
+ "proCommit": "9d695692ee620c29cfc774f7f3ee55b95dcc26e8",
+ "nachgezogenAm": "2026-12-22",
+ "regeln": 5,
+ "anzahl": 798,
+ "umgeschrieben": 94,
+ "baumHash": "e041e733d1467bd8c738a84f402e11331177d36dae4ddf8e9447e674a8faf013",
  "dateien": [
   {
    "pfad": ".gitattributes",
-   "sha256": "6e83cc208bb2fb987ce0b9bf69eafc31f1b55e8d06fdc3c3d29f23fa0b0d188b"
+   "sha256": "5337a1b209a7bef5271e4c84ff2a0dd97dc20850d588db0cfe4e7f47f17266d5"
   },
   {
    "pfad": ".github/workflows/ci.yml",
-   "sha256": "2787bcf54a05466be1ae568a90abaa8c61ab0c6839a92039127afa1a5d6a59fc"
+   "sha256": "c7c1fba9fe7e4042803428e67e5cd9e22a9c6fa31e8feb6faeb255fb6d374827"
   },
   {
    "pfad": ".gitignore",
@@ -41,7 +41,7 @@
   },
   {
    "pfad": "THIRD_PARTY.md",
-   "sha256": "b994596a1cdd1e191ec20c74aea1807d36d1476055fb4296e1288c729ae41289"
+   "sha256": "a97d1f6201987c14456e2262e5b01f765b25428ad1764d036c58fc9b7b5cb737"
   },
   {
    "pfad": "apps/HERKUNFT.json",
@@ -633,7 +633,7 @@
   },
   {
    "pfad": "assets/app.css",
-   "sha256": "7d6915947caf46afc744a6cf802356852675313c8e9a95678174fc1b804d3db6"
+   "sha256": "f3efc65aea36dd4affd89032ed5add33ee72489e415c6d4cb276a38f4ba49692"
   },
   {
    "pfad": "assets/blp-icons.svg",
@@ -841,7 +841,7 @@
   },
   {
    "pfad": "assets/eingang.js",
-   "sha256": "a0f5fcc3644296bde09064d076bc227a97993012a048957136abe1a4b5955a13"
+   "sha256": "723326db92ef1d9ec34164c828c59a793a19df7c9d1a4c9dbfd0c21d7aa9eee5"
   },
   {
    "pfad": "assets/icon.svg",
@@ -917,11 +917,11 @@
   },
   {
    "pfad": "assets/lesekern-herkunft.json",
-   "sha256": "b60264ebd232d020d8b9c7c5bc528502ca714360b6bed9a4df22c1ae34f21665"
+   "sha256": "a57217e376a7f4a4c4a5b6b34b774e91a500a6ef0ae04875b8f894fc5b7b5fc9"
   },
   {
    "pfad": "assets/lesekern/HERKUNFT.json",
-   "sha256": "276401a5a25a0f750160e4fe3fd0adbb3428b84496c6842d18c141d92650b1bc"
+   "sha256": "30c85ef9695cf599b2795f1e5a2bb14aafa34df09446ef5590cbe1cff2270ccf"
   },
   {
    "pfad": "assets/lesekern/modelle/LICENSE-Apache-2.0.txt",
@@ -961,11 +961,19 @@
   },
   {
    "pfad": "assets/lesekern/seite-putzen.js",
-   "sha256": "ad3233b60cb7bcb4192021b61a8d53493f6af62afe4aeae163d08bd0e6148c8c"
+   "sha256": "f135a1aaad8cf3ba203c5fecfc6b28cd5e246a6f898d38d2f7e8f69e619a1df2"
   },
   {
    "pfad": "assets/pb-icons.svg",
    "sha256": "a75e7c8fbef3f015d6686b1f2b8eb1c2ae9f2935167a7c49a9773efcfc8eea2e"
+  },
+  {
+   "pfad": "assets/pro-pdf-rein-herkunft.json",
+   "sha256": "b45ce9239a7fadc5592efdf2441a28cb7f8048cbd9e5fcf14cd7470ca9085f9c"
+  },
+  {
+   "pfad": "assets/pro-pdf-rein.js",
+   "sha256": "e0e5edb6ad901759e575774cf828536c64844cb422e80cbc98b3ae779856fb59"
   },
   {
    "pfad": "assets/pro-verbund.herkunft.json",
@@ -977,7 +985,7 @@
   },
   {
    "pfad": "assets/pruefer-anhang.js",
-   "sha256": "c31ddb5cebc293b542e781a5d1f3bca6d558da227db997822c73b2b8a4c1ea17"
+   "sha256": "127b44f254f710f7a4a2a3ffa466b9b88381956271215d0d217b162c4bec596e"
   },
   {
    "pfad": "assets/pruefer-formate.js",
@@ -993,11 +1001,11 @@
   },
   {
    "pfad": "assets/sbkim-blp.css",
-   "sha256": "c827651a30f85cbf6d410832e188322e1a76279af9bdeafc6665e8ce70191063"
+   "sha256": "03fe9aadeee6c183c2e68b0c5546fe9f5f7b2dab67b043d6ef3d0c27f7ee51f8"
   },
   {
    "pfad": "assets/tokens.css",
-   "sha256": "47ef6be4c24543092a7fd6379db7f0bdaf5f4e6f31fefa91450d04d1fb2cd281"
+   "sha256": "7221cbb2e8c9179cfeacbd1f1a2e3672186972e10b6b31f4f6ce914f5dc8d12d"
   },
   {
    "pfad": "assets/wfpdf/HERKUNFT.json",
@@ -1033,7 +1041,7 @@
   },
   {
    "pfad": "assets/wfpdf/scanner.css",
-   "sha256": "21c160a9e91918b56f13fce2e94b464eb2a05238808237122171116c83ca6ac4"
+   "sha256": "b2e4cf6e1a8b1303ec28c9e5576c332253a9ae2b3da26eb14597789542d9580f"
   },
   {
    "pfad": "assets/wfpdf/scanner.js",
@@ -1153,7 +1161,7 @@
   },
   {
    "pfad": "docs/STUNDENNACHWEIS.md",
-   "sha256": "e52bbfc7c87dd4cfd046923241434bb42a0dc6b5ebdab3920a9b104b4e723489"
+   "sha256": "2a1d06ea80998faedc52351e1fa04b67667da1157f71a4d1cd8c810a7a949434"
   },
   {
    "pfad": "docs/TESTDATEN.md",
@@ -1845,7 +1853,7 @@
   },
   {
    "pfad": "sbkim/sbkim-init.js",
-   "sha256": "8d99a8bf62b303d9e1b4e155f9dff1954c12346d87db3ddaaa2936f079b6ebae"
+   "sha256": "46ce6ffb6b3b38f480291248e279b8b5d7c033605380197832528fbc4c49905b"
   },
   {
    "pfad": "sbkim/siegel-inhalt.js",
@@ -1869,15 +1877,15 @@
   },
   {
    "pfad": "src/ai/anker.js",
-   "sha256": "53f1264bf0863ed3aa2d85157eb1cca66dfba69af4c2ce46d94c5b206fb14eda"
+   "sha256": "0cf725e3d3a9393be5e7176d04aa65348472d7eebeb8f91feb89ab169fba8c98"
   },
   {
    "pfad": "src/ai/belegRichter.js",
-   "sha256": "014194cf9332e0db48977d1b332aedd29079d3bf57291f1e9348e88f573d88b8"
+   "sha256": "733f4c6f927f21bff6a592a2a8a6b871f412985aa1dabb20af13b0d18d7ef280"
   },
   {
    "pfad": "src/ai/berater.js",
-   "sha256": "e106294dcfff04dbc4099e28b63ef00c8d6f77e452f5e2956d5935edbce2134c"
+   "sha256": "5b7066636a5d5e9bf56bcafb65ef4f68cd38c7904da6a5cddf4423bf605016b8"
   },
   {
    "pfad": "src/ai/briefkasten.js",
@@ -1892,6 +1900,10 @@
    "sha256": "d831ba9572281dcfaf2cdaf04b2ede09245c0f2116a8cb969f162f29c3a562a7"
   },
   {
+   "pfad": "src/ai/kiTor.js",
+   "sha256": "29856a9449c677c45c801dc702f4f85cf87b7d68d9cc3e3b9cc7d77fd06e1b32"
+  },
+  {
    "pfad": "src/ai/kiVorbereitung.js",
    "sha256": "f52990afd156822cdc71d70c91e514db3cdb37a0c5958df94ca649def29c91f0"
   },
@@ -1904,8 +1916,12 @@
    "sha256": "5cae848b41156b99e0ce8c69c53e4c1e08bd59e58be3da5b8b6568e42d22901f"
   },
   {
+   "pfad": "src/ai/maske.js",
+   "sha256": "43a060e86d448c9b9ce096f6b2a6969c5ddadb075e4f4d5f0fa0afd39010baee"
+  },
+  {
    "pfad": "src/ai/mistral.js",
-   "sha256": "336d253bdd510089612de971d744cf92f841e1b00488e285936a55cf3bebad32"
+   "sha256": "fb708b021805bbabf02b654a8ce9b9c659585a9ba39b2d3297875d8445e5b4a2"
   },
   {
    "pfad": "src/ai/mistralOcr.js",
@@ -1913,7 +1929,7 @@
   },
   {
    "pfad": "src/ai/namensmuster.js",
-   "sha256": "313f15948efcff5b2c52b1c9555c940f60185ccae9b53328c65829fc29524089"
+   "sha256": "34a77f3f1a487b73a2d02fb1456dc3506018f506caff63360c1207d5e557abd7"
   },
   {
    "pfad": "src/ai/namensvorschlag.js",
@@ -1925,7 +1941,7 @@
   },
   {
    "pfad": "src/ai/pseudonym.js",
-   "sha256": "312e9a7f93200895af4bb357d4fbfa45ae62e55a769e283838aa5808f9bb82bc"
+   "sha256": "cb32964bac152a50ce28d7a302ce6ae3d2fa8ae995e0e4ad8c4a2c505752f692"
   },
   {
    "pfad": "src/ai/schluesselabgleich.js",
@@ -1993,7 +2009,7 @@
   },
   {
    "pfad": "src/core/scanPdf.js",
-   "sha256": "6649c9c41f72a1cb21be69a7aa935341b4f26ba57842604bda276ff534f08d6c"
+   "sha256": "2585a41a4e6421bd2dd84287baaf732fe377f549866fd8b7cde01d5e2b25f377"
   },
   {
    "pfad": "src/core/shamir.js",
@@ -2013,7 +2029,7 @@
   },
   {
    "pfad": "src/domain/accounts.js",
-   "sha256": "5b67c5a99b2cce8e49403cb6869783cce980e471d6893b10f26304f2bf1291ee"
+   "sha256": "431214dcf981c466b9cbc3729068cd251f24724e85c021ce990545aec9fe619d"
   },
   {
    "pfad": "src/domain/anfangsbestand-store.js",
@@ -2089,11 +2105,11 @@
   },
   {
    "pfad": "src/domain/belegPruefung.js",
-   "sha256": "46e335514788ff423181cd7cf6a01bfe31a86aed47c11a2341d6d48c00b8f6ff"
+   "sha256": "f6ba5351c94b4f0efc4e8dfaf8c1c27e6454b5b102517bb16c4a2860632ff6d2"
   },
   {
    "pfad": "src/domain/belegsuche.js",
-   "sha256": "f27907a1bcb47f882c1810eb979b61a3e1ad4d19bfd74e9a32640ba71b8edab8"
+   "sha256": "6d01686bf57e2f055f9a64ca1efdc4ff41b3dc763fe87d52445cebe0890911b9"
   },
   {
    "pfad": "src/domain/berichte.js",
@@ -2137,7 +2153,7 @@
   },
   {
    "pfad": "src/domain/documents.js",
-   "sha256": "252ce9669b44e4d21c57734e18892c0c0cf0674c6c0c02d9b0cc71c4221626d4"
+   "sha256": "7bcbbf081d7d49ce820c2dee0a84663139b7f361a5a0bb64c4572b848c2dc25a"
   },
   {
    "pfad": "src/domain/eingangsverzug.js",
@@ -2313,7 +2329,7 @@
   },
   {
    "pfad": "src/domain/stapel.js",
-   "sha256": "e32bf72a6f92f3b4c9cf3f8be260c874f0899ab998cb67b6d856659900862a8b"
+   "sha256": "e93a755dd3f3c10a749c165ab3f9cf85874e240b52734eb424bf44c9c0745a49"
   },
   {
    "pfad": "src/domain/startKacheln.js",
@@ -2357,7 +2373,7 @@
   },
   {
    "pfad": "src/domain/ueberall.js",
-   "sha256": "260c0216757138ff53df18deb368a02ab9adb46f4922bc8e8c0102076df9417c"
+   "sha256": "d8a760dbfff34efcd44d636ad0dd92bc27c3412df026e929414202ac06643866"
   },
   {
    "pfad": "src/domain/uebernahmeExtern.js",
@@ -2409,7 +2425,7 @@
   },
   {
    "pfad": "src/sbkim/hybridSearch.js",
-   "sha256": "668acc0beb95f0fce3f42802ea06ec9385df86582faec4ef73d7c109ad539551"
+   "sha256": "707e440c600bc3a59de5e16a54cada6dda590d5f68c52b7de6f397d16b657099"
   },
   {
    "pfad": "src/sbkim/identity.js",
@@ -2421,7 +2437,7 @@
   },
   {
    "pfad": "src/sbkim/match.js",
-   "sha256": "c1cd3aa9699d89dd83118942695a811bc4feee070990b4814afb00067b49068d"
+   "sha256": "537abb29eb0088118cfffd0f32d980d30ba5f53a44937a2dd89c43fcf1397104"
   },
   {
    "pfad": "src/sbkim/netz.js",
@@ -2437,7 +2453,7 @@
   },
   {
    "pfad": "src/sbkim/searchCorpus.js",
-   "sha256": "11d0ecf14778335b0b74026224b8886add443e6a390eb7bcc497ecad8c8f2314"
+   "sha256": "7a39473b73993cddefc0413fb9e0c24f7ffb37bb299f81023c0bb1913f118f02"
   },
   {
    "pfad": "src/sbkim/signal.js",
@@ -2480,12 +2496,16 @@
    "sha256": "65799d9036347808d81b7de7b362b3431d070a52fdd500e6ebf60b2d59eb2ab1"
   },
   {
+   "pfad": "src/ui/fassung.js",
+   "sha256": "4f1cc8fe1845faa63f1b6664bdabe1c224dbcb3f3a009711c028fc07596a80fa"
+  },
+  {
    "pfad": "src/ui/geraetename.js",
    "sha256": "1f0289ae626ccf70450f33884e6e4f585164fd6d7439cf55808763c700534a64"
   },
   {
    "pfad": "src/ui/i18n.js",
-   "sha256": "7e9d73476431eed4641ca26b60c62fddc5ef03ccab3dc54ebe9c054d9837eba1"
+   "sha256": "7136d8371f269bc3a240905c5405531c29c2016755945fae1ecadb912656d385"
   },
   {
    "pfad": "src/ui/icons.js",
@@ -2505,7 +2525,7 @@
   },
   {
    "pfad": "src/ui/lock.js",
-   "sha256": "99ffc327e45327be5253534942792d898e6d7e45530ba18d13e0736e7e4a6980"
+   "sha256": "673c52bf359147cb4a672815aeff178dd7348462e1e1bdab91c6764c3dae81fe"
   },
   {
    "pfad": "src/ui/mikro.js",
@@ -2521,7 +2541,7 @@
   },
   {
    "pfad": "src/ui/namensvorschlag.js",
-   "sha256": "e970dcda2c2e47cb0cd32bef51f22f495fa1b68a022e4a216ab2dc0cdc1ca99c"
+   "sha256": "a45ed42a71435b2164b8e9d637349048f2d545537930c279cf747050964edb8b"
   },
   {
    "pfad": "src/ui/pdfLeser.js",
@@ -2537,7 +2557,7 @@
   },
   {
    "pfad": "src/ui/schlank.js",
-   "sha256": "2f66b9be0137ada76f084af9477eb5d3b5a8731d35cab58f2e8240d093540cc1"
+   "sha256": "5853588e6a873832de8e04622561093ae8abd909dcf3989de7769b0a5cdfd02a"
   },
   {
    "pfad": "src/ui/schluesselabgleich.js",
@@ -2545,7 +2565,7 @@
   },
   {
    "pfad": "src/ui/shell.js",
-   "sha256": "913f3564f001c2e503237c89dcf60e131ab46ec6930a625347bbb8b4d63a12af"
+   "sha256": "81794e522e584eebd22e1c5876db4743fae020f0f6317cb709beece77aa15d4b"
   },
   {
    "pfad": "src/ui/spracherkennung.js",
@@ -2553,11 +2573,11 @@
   },
   {
    "pfad": "src/ui/stapelLesen.js",
-   "sha256": "188a2a09beb109593d3af690b3a961258098577bf8561d0b883ad07687538d25"
+   "sha256": "1a17e2730ea8f28d9eac8f1b2e0b904b12859d26e4a7722b31b805152c98dc09"
   },
   {
    "pfad": "src/ui/stapelPruefen.js",
-   "sha256": "e467eb2b7712706a39d39cd9b84ed9d2d381155e708f3e1402b7835c1e24d2ad"
+   "sha256": "911792560397478927e38641d3f19cccf4100e9df41e1f32e35136ac997cc5eb"
   },
   {
    "pfad": "src/ui/strich.js",
@@ -2577,7 +2597,7 @@
   },
   {
    "pfad": "src/ui/updateFahne.js",
-   "sha256": "954de38ba9ec4ad03e445d14981f4de3cf158bbac582d07c039132ff8076c042"
+   "sha256": "7b08c3cccf5b3e0a4a0943e646f300f7e7513dfe2a306e6fb8b8b41df7a4a62d"
   },
   {
    "pfad": "src/ui/verbundKarte.js",
@@ -2617,7 +2637,7 @@
   },
   {
    "pfad": "src/ui/views/documents.js",
-   "sha256": "c0de0e79e1eaa1f6eee4d0965b03b17962eee2f00ccf55a490389b25611be161"
+   "sha256": "67a32de1c3c1548b00856f754508d667cfa65b6bf89a514b9b49259629294e63"
   },
   {
    "pfad": "src/ui/views/employees.js",
@@ -2625,7 +2645,7 @@
   },
   {
    "pfad": "src/ui/views/journal.js",
-   "sha256": "485d0e3f2ad31a6650c6964e2207d319cd4ebcaa9c0e347a4bb78ebc7da471dc"
+   "sha256": "62cd00c57ed748b7bb988cd4e9f23d006ce9813882d422b91b70d16176953e5b"
   },
   {
    "pfad": "src/ui/views/kassenbuch.js",
@@ -2692,6 +2712,26 @@
    "sha256": "bf3d37e95a5ec4c0aa5e543ff2a4739af6bf043a5eef5a2c1ca045b3ddad21e4"
   },
   {
+   "pfad": "src/vendor/maskenkern/HERKUNFT.json",
+   "sha256": "202c74e21d6568e0295ff4f692b07920c0261ffe185a6edac2f0e162cc8b9110"
+  },
+  {
+   "pfad": "src/vendor/maskenkern/ki-kern/ki-auftrag.mjs",
+   "sha256": "2f8bdd3c9dc96bcb66cf5b586ca50123118eaafdceec77cece555b8ef3b49f39"
+  },
+  {
+   "pfad": "src/vendor/maskenkern/ki-kern/maske.mjs",
+   "sha256": "6636cb646f506ca9a7d28480b7976d6741be9ce11e92cc934a5172a2f56cf908"
+  },
+  {
+   "pfad": "src/vendor/maskenkern/ki-kern/namensmuster.mjs",
+   "sha256": "02dde77db2dbd774da44aa2d85183da252d7eba4ab6e5c29a395b9696a85fbcc"
+  },
+  {
+   "pfad": "src/vendor/maskenkern/pro-copilot-vorbereiten.mjs",
+   "sha256": "dfd06277a57ceef25d19a970ccf2d1954ef46d577bed9786c869e663d685fbb0"
+  },
+  {
    "pfad": "src/vendor/sortierkern/HERKUNFT.json",
    "sha256": "f8a74c7d9011a0f501ab0fb1f516dd352732405c9821dd00b57546f4861bbf72"
   },
@@ -2733,7 +2773,7 @@
   },
   {
    "pfad": "sw.js",
-   "sha256": "6e98641ef3cf4b6457699450d5c2f7a62f71faa06c7f8ba85f4370df600c9ef0"
+   "sha256": "14a3826f1cbad5a076b2987759ab56596892d7a9060327c7b956900c4ec325ad"
   },
   {
    "pfad": "tests/daten/Testbild-versteckte-Anweisung.png",
@@ -2749,11 +2789,15 @@
   },
   {
    "pfad": "tests/gegenprobe_belege.mjs",
-   "sha256": "e5ce21cabf4abf84fa53de576538893c3442b44569b91d2aa03aa364c98cc26b"
+   "sha256": "aae913a8e20a5f084c6f6565eb2b3ec3ab67556f03b457cb3b037b74967f6ba7"
+  },
+  {
+   "pfad": "tests/gegenprobe_handyraender.mjs",
+   "sha256": "3c898f4a5adad478db7ab3a29b817eee1a5d22efb0071b3aebb07b2564fef517"
   },
   {
    "pfad": "tests/gegenprobe_lesekern.mjs",
-   "sha256": "0354a8df966fb0d5aa511e5ea376d3a8154489bf2ad0b0eae2bdf29135756ad7"
+   "sha256": "a734c1e271e518bd642e1103e2a743f389ab58df26e9b2ed27547fe7eb4f2282"
   },
   {
    "pfad": "tests/gegenprobe_netzbrief.mjs",
@@ -2768,8 +2812,24 @@
    "sha256": "879f0088c7c5743b19ecba9c71166e968b9c69e7440e2642f03b29f613f5f00f"
   },
   {
+   "pfad": "tests/gegenprobe_testmodus.mjs",
+   "sha256": "7abedf744fbf9eff6ddf0f0327963dd46c103f9dd4ac30b65413695087adafb1"
+  },
+  {
    "pfad": "tests/gegenprobe_tresorordner.mjs",
    "sha256": "536284b7c01ba88430d6d4414a860d12af8071dc2caa7b706f0180fa03482d6c"
+  },
+  {
+   "pfad": "tests/gegenprobe_uebertrag.mjs",
+   "sha256": "f4c0472bef9b43904797cf256e8cb7ae9ac64d41280895102db02856716c43b8"
+  },
+  {
+   "pfad": "tests/hilfe_app.mjs",
+   "sha256": "27d6ca498540b334e5e6aa8a212fb343095970b49997f6152637d278b638f889"
+  },
+  {
+   "pfad": "tests/hilfe_browser.mjs",
+   "sha256": "a9a161f0ec3f6f666bcec70e7059d69e090cfa0081d44665f71703d16976acbd"
   },
   {
    "pfad": "tests/java/PrivateAkteSteuermappe.java",
@@ -2777,11 +2837,11 @@
   },
   {
    "pfad": "tests/pro_uebergabe.mjs",
-   "sha256": "bc7b292737f7c4e699a58b989b8e66d2f301a746a7673d38e970c68cff68ab7e"
+   "sha256": "3184b91d7be9ce04b2309bc37067709db3ed8c20e4c846e8782f3afcb283e8ca"
   },
   {
    "pfad": "tests/run.mjs",
-   "sha256": "f3e6a0ab994ab44ccfdfe1b1f2a338a7094fbd7cfff10b413436f47c2081f202"
+   "sha256": "e7a6841252d2bbbfd3a7e65b43196dea7f0ce0786da3c2206c693a322abe5113"
   },
   {
    "pfad": "tests/smoke_a5_antwortpfad.mjs",
@@ -2821,7 +2881,7 @@
   },
   {
    "pfad": "tests/smoke_belege.mjs",
-   "sha256": "9f192935ff3ac119bff4191c46cd8d6b36011baed2c0df2c3550176e60deea4c"
+   "sha256": "d042187f9a1929984bd910423a2270a5518d0a9d3f8bb17677859ee6749a62fb"
   },
   {
    "pfad": "tests/smoke_belegliste.mjs",
@@ -2844,8 +2904,12 @@
    "sha256": "80637f1cd952f9a144e61fceea7048c5789b39bdfca80b14215f8c7b4007a138"
   },
   {
+   "pfad": "tests/smoke_eingaben.mjs",
+   "sha256": "6e8fad4d6b00707c9f3a2d6854f182c50d54a2c3b26251590b7f5c8794e30508"
+  },
+  {
    "pfad": "tests/smoke_eingang.mjs",
-   "sha256": "956131bc7280a79a38eaa79402ec0dcd5445e63ea849692a0066169dd2a6cb31"
+   "sha256": "415ab2a96f16775a41272253ff5756b7267aefd760b51106bd427cea97d3bf24"
   },
   {
    "pfad": "tests/smoke_frage.mjs",
@@ -2856,8 +2920,20 @@
    "sha256": "0d550f8572f0974842513d16daf33ddac9bfedb96a37d60b7be52b5746e8ed79"
   },
   {
+   "pfad": "tests/smoke_handyraender.mjs",
+   "sha256": "3a929e4bf9ac3717330c08bd77085a5c0c82342342c2a4606f8bc92f8606c4ff"
+  },
+  {
+   "pfad": "tests/smoke_ki_maske.mjs",
+   "sha256": "99f32265262b8694de5cb4e276d426f8a55a279ea9ec48df26bb9cc7cbbc6212"
+  },
+  {
+   "pfad": "tests/smoke_ki_richter.mjs",
+   "sha256": "2b06780f357776b804e077636e57a787a12e700c3d258eac41162b6aa55f0c78"
+  },
+  {
    "pfad": "tests/smoke_lesekern.mjs",
-   "sha256": "42c9f8b319932706e45a76842e278eb4cb33c52c522879d47ab1b7888a7cc33e"
+   "sha256": "4a1b267878086a49dd3b10bfd546f43724f8dc59b41e65c9b3e459f37783a4c8"
   },
   {
    "pfad": "tests/smoke_mail.mjs",
@@ -2874,6 +2950,10 @@
   {
    "pfad": "tests/smoke_ohne_web.mjs",
    "sha256": "2aafe972dcf0230887035926186f34248b17b9247dc9582cccd7fec91fe00ee5"
+  },
+  {
+   "pfad": "tests/smoke_pruefkern.mjs",
+   "sha256": "556e3f478db62f94a78f94a2fa4836e86ce95bace77073c5d43686d6837e2ca8"
   },
   {
    "pfad": "tests/smoke_scanner.mjs",
@@ -2906,6 +2986,10 @@
   {
    "pfad": "tests/smoke_teilen.mjs",
    "sha256": "7560e7984c6e5f15c098a8518db13a30eef764b09a87dc0f66de9939cf3fef47"
+  },
+  {
+   "pfad": "tests/smoke_testmodus.mjs",
+   "sha256": "dde59c63d2a1148946c1d44d049a72f6e674ef6630700c7f0f4b580398821434"
   },
   {
    "pfad": "tests/smoke_tresor_privateakte.mjs",
@@ -2941,7 +3025,7 @@
   },
   {
    "pfad": "tests/smoke_updatefahne.mjs",
-   "sha256": "9701a87dfa36a737a8b82185855b6740ff944e47a3fca1b3f411a0b7bcfed928"
+   "sha256": "f97a792a2e6761de2b78166a129d8bf5903d9359f133414290eb04533de65ce9"
   },
   {
    "pfad": "tests/smoke_verbund.mjs",
@@ -2958,6 +3042,10 @@
   {
    "pfad": "tests/smoke_windows.mjs",
    "sha256": "7712c10f77b5e5d596fc9a610ae6b260093eee37386e847891e847dd7292e435"
+  },
+  {
+   "pfad": "tests/smoke_windows_worker.mjs",
+   "sha256": "ce894fffe7e601a01bdff173014c15bf94451427a679238b5873c3849903ba6c"
   },
   {
    "pfad": "tests/vendor/pdf-lib.min.js",
@@ -2980,6 +3068,10 @@
    "sha256": "2d2badb44e2dd71613fcd075ce967609e397985c69f07f5bb61aec7fea22b4ee"
   },
   {
+   "pfad": "tools/maskenkern-nachziehen.mjs",
+   "sha256": "fc3b097164ab71c36da7fdfad44db0267d0e47d13e3585630f54471fe80a396e"
+  },
+  {
    "pfad": "tools/messen-auszugtext.mjs",
    "sha256": "71fd4534f2f771871ac610fccc5753c31b83909d361baf532d2b2e1513c21199"
   },
@@ -2990,6 +3082,10 @@
   {
    "pfad": "tools/mint_spore.mjs",
    "sha256": "3de7f3e3029aa68a0fac91639e340208b3c50976525ca26d0a7d60605dbe47eb"
+  },
+  {
+   "pfad": "tools/pdf-rein-nachziehen.mjs",
+   "sha256": "fb8b35c6cfb16f2cf24c965e2b76440717fcccdfdae1eab5d2092a4dd1f9eb8b"
   },
   {
    "pfad": "tools/sortierkern-nachziehen.mjs",
@@ -3101,7 +3197,7 @@
   },
   {
    "pfad": "version.json",
-   "sha256": "ac29b3f64e2f5de64c14808e87d789aa26d31847e12ea491a4bbff7877ab0f76"
+   "sha256": "54b69fe0423da8b8bcd06ffb3dead8b56eff7c163f980f4330715a75b1fd9216"
   }
  ]
 }
