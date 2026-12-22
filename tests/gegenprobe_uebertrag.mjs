@@ -1,0 +1,100 @@
+// tests/gegenprobe_uebertrag.mjs — Gegenprobe zu smoke_ki_maske, smoke_eingaben, smoke_pruefkern und den run.mjs-Abschnitten vom 22.12.2026:
+// je Fall eine Wegwerf-Kopie mit einem gezielten Fehler; die genannte Probe muss ROT werden. Vier Fälle laufen gleichzeitig.
+import { cpSync, mkdtempSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
+import { join, dirname, resolve } from 'node:path';
+import { tmpdir } from 'node:os';
+import { spawn } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import { nurInDerApp, auslassen } from './hilfe_app.mjs';
+
+const WURZEL = resolve(join(dirname(fileURLToPath(import.meta.url)), '..'));
+const AUSLASSEN = new Set(['.git', 'windows', 'node_modules', 'discovery', 'docs/archiv']);
+const M = 'smoke_ki_maske', E = 'smoke_eingaben', P = 'smoke_pruefkern', K = 'smoke_ki_richter', R = 'run';
+const ALLE = [
+  [M, 'Sendestelle verdeckt nicht', 'src/ai/kiTor.js', "datenschutzModus === 'aus'", "datenschutzModus !== 'nie'"],
+  [M, 'Sendestelle nimmt Unvorbereitetes an', 'src/ai/mistral.js', "if (!istVorbereitet(v)) throw new Error('Nicht vorbereitet: es wurde nichts gesendet.');", ''],
+  [M, 'Stammdaten-Fehler wird verschluckt', 'src/ai/anker.js', 'Promise.all([listKunden(), listMitarbeiter()])', 'Promise.all([listKunden().catch(() => []), listMitarbeiter().catch(() => [])])'],
+  [M, 'Dateiname gilt als fester Text', 'src/domain/belegsuche.js', "${daten(b.name, { art: 'datei' })}", '${fest(b.name)}'],
+  [M, 'Suchtreffer gelten als fester Text', 'src/sbkim/match.js', 'c.fest ? fest(', 'true ? fest('],
+  [M, 'Richter bekommt die unverdeckte Anfrage', 'src/ai/belegRichter.js', '    kiText,\n', ''],
+  [M, 'Antwort ohne echte Namen', 'src/ai/kiTor.js', 'return reidentify(', 'return ((a) => a)('],
+  [R, 'eigene Regeln weg (Schicht 2)', 'src/ai/maske.js', 'for (const [typ, re, pruef, kuerze] of REGELN) {', 'for (const [typ, re, pruef, kuerze] of []) {'],
+  [R, 'gemeinsamer Kern weg (Schicht 3)', 'src/ai/maske.js', 'const r = maskieren(P, t, { personen, stellen: [], nieVerdecken: schutz }, kmap);', 'const r = { text: t, map: {} };'],
+  [R, 'Zeichen nicht geebnet', 'src/ai/maske.js', 'export const glaetten = (t) => suchform(ebnen(t))', 'export const glaetten = (t) => String(t ?? \'\')'],
+  [R, 'nur ein Durchgang (späterer Name bleibt vorn lesbar)', 'src/ai/maske.js', 'i < 3 && m.stand() !== vor', 'i < 0 && m.stand() !== vor'],
+  [R, 'Gegenkontrolle weg', 'src/ai/maske.js', "if (re && re.test(t)) throw new KiSperre('Eine bekannte Angabe wäre lesbar geblieben.');", ''],
+  [R, 'Beträge nicht geschützt', 'src/ai/maske.js', 'for (const re of [BETRAG, DATUM_NACH_WORT])', 'for (const re of [])'],
+  [R, 'Tabellen mit Kopfzeile nicht gelesen', 'src/ai/maske.js', '    t = tabellenVerdecken(t, merke);\n', ''],
+  [R, 'zweibuchstabige Namen vergessen', 'src/ai/maske.js', 'if (reKurz) t =', 'if (false) t ='],
+  [R, 'Straße mit Straßenwort vorn lesbar', 'src/ai/maske.js', '((?:Straße|Strasse|STRASSE|Platz|Allee|Weg|Ufer|Ring)[ ](?:des|', '((?:Xstraße)[ ](?:des|'],
+  [R, 'lange Strich-Kette geht an den Kern', 'src/ai/maske.js', 't = kettenVerdecken(t, merke);', ''],
+  [R, 'Belegwörter gelten als Person', 'src/ai/namensmuster.js', '&& !w.every(istBelegwort);', '&& !w.every(istFachwort);'],
+  [R, 'Wortfolgen nicht zusammengefasst', 'src/ai/namensmuster.js', 'if (l && z.start < l.end)', 'if (false)'],
+  [R, 'Belegnummern verdeckt', 'src/ai/maske.js', 'belegZahlen(t.replace(BELEGNR, freigeben), freigeben)', 'belegZahlen(t, freigeben)'],
+  [R, 'Tabelle endet an der Leerzeile', 'src/ai/maske.js', 'k < j + 3 && !zeilen[k].trim()', 'k < j && !zeilen[k].trim()'],
+  [R, 'Vorauswahl vergleicht zu genau', 'src/ai/maske.js', "replace(/[mwi1|ßeco0]/g, (z) => GROB[z])", 'replace(/ß/g, (z) => GROB[z])'],
+  [R, 'Vorauswahl nimmt nichts heraus', 'src/ai/maske.js', 'return w.some(da);', 'return true;'],
+  [R, 'dvh ohne vh davor', 'assets/sbkim-blp.css', 'max-height: min(80vh, calc(100vh - 72px - var(--sicher-oben) - var(--sicher-unten))) !important; ', ''],
+  [R, 'Name über der Anschrift lesbar', 'src/ai/maske.js', 't = namenAmAnschriftfeld(t,', 't = ((x) => x)(t,'],
+  [R, 'Laden über der Anschrift verdeckt', 'src/ai/maske.js', '.every((w) => istStopp(w) || istBelegwort(w))) return n;', '.every((w) => !w)) return n;'],
+  [R, 'Ziffern in anderer Schrift', 'src/ai/maske.js', '=> suchform(ebnen(t))', '=> ebnen(t)'],
+  [R, 'Telefon mit Punkt lesbar', 'src/ai/maske.js', '    t = kontaktFinden(t, merke);\n', ''],
+  [R, 'Firmenname nimmt die Zeile davor mit', 'src/ai/namensmuster.js', '|&|\\\\+)(?:[ \\\\t]+(?:', '|&|\\\\+)(?:\\\\s+(?:'],
+  [R, 'Telefon mit Vorwahl in Klammern lesbar', 'src/ai/maske.js', '(\\(0\\d{1,5}\\)', '(\\(x\\d{1,5}\\)'],
+  [R, 'Telefon mit Ländervorwahl lesbar', 'src/ai/maske.js', '((?:\\+[1-9]\\d{0,2}|00', '((?:x[1-9]\\d{0,2}|00'],
+  [R, 'abgekürzter Vorname lesbar', 'src/ai/namensmuster.js', 'for (const k of src.matchAll(KURZ_RE)) {', 'for (const k of []) {'],
+  [M, 'Fehlermeldung trägt den Text', 'src/ai/kiTor.js', "throw e instanceof KiSperre ? e : new KiSperre('Der Text ließ sich nicht sicher verdecken.');", 'throw e;'],
+  [R, 'Rest einer Wortfolge fällt weg', 'src/ai/namensmuster.js', 'if (k.grund !== MUSTER_GRUND.ZWEI_WOERTER) continue;', 'continue;'],
+  [R, 'Fenster mit unpassendem letzten Wort verworfen', 'src/ai/namensmuster.js', 'else if (mitte !== undefined && name(vor, mitte))', 'else if (false)'],
+  [R, 'lange Folgen nicht geteilt', 'src/ai/namensmuster.js', 'folgen.flatMap((x) => stuecke(src, x))', 'folgen'],
+  [R, 'Suchausdruck aus sehr langem Wert', 'src/ai/maske.js', 'const LANG = 400;', 'const LANG = 4e6;'],
+  [R, 'Straßen ohne PLZ in weiteren Formen', 'src/ai/maske.js', 't = strassenVorab(t, merke);', ''],
+  [R, 'Randzelle verschiebt die Spalten', 'src/ai/maske.js', 'const einzugVon = (z) => (/^[ ]*/', 'const einzugVon = (z) => (/^\\s*/'],
+  [R, 'Vorauswahl übergeht Nummern', 'src/ai/maske.js', 'if (!w.length || ', 'if (!w.some((x) => /\\p{L}{3}/u.test(x)) || '],
+  [R, 'Erkanntes gilt nur an seiner Stelle (Bon gesperrt)', 'src/ai/maske.js', 'reg.entries.filter((e) => e.wert.length <= LANG && gegenkontrolle(e.wert))', '[]'],
+  [R, 'Name oben gilt unten auf dem Bon nicht', 'src/ai/maske.js', 'for (const n of oben) t =', 'for (const n of []) t ='],
+  [R, 'Zeitraum gilt als Telefonnummer', 'src/ai/ner.js', 'if (roh[i].typ === NER_TYP.TELEFON && frei.some(', 'if (false && frei.some('],
+  [R, 'Belegzahlen nicht freigegeben', 'src/ai/maske.js', 't = belegZahlen(t.replace(BELEGNR, freigeben), freigeben);', 't = t.replace(BELEGNR, freigeben);'],
+  [R, 'Geburtsdatum und Handynummer gelten als Belegzahl', 'src/ai/ner.js', 'return GEBURT.test(davor) || MOBIL.test(z) || ', 'return '],
+  [R, 'Festnetz hinter „Rechnung“ lesbar', 'src/ai/ner.js', '(/^0[1-9]\\d{7,10}$/.test(zahl) && ', '(false && '],
+  [R, 'Versichertennummer oder Steuer-ID hinter „Rechnung“ lesbar', 'src/ai/ner.js', '/^[A-Z]\\d{9}$/i.test(zahl) || (/^[1-9]\\d{10}$/.test(zahl) && steuerId(zahl))', 'false'],
+  [R, 'Kundennummer mit anderer Vorwahl lesbar', 'src/ai/maske.js', "for (const v of ['0', '+49', '0049'])", 'for (const v of [])'],
+  [R, 'Zeitraum mit zweistelligem Jahr sperrt', 'src/ai/ner.js', '|(?:0?[1-9]|1[0-2])/[1-3]\\\\d(?!\\\\d))', ')'],
+  [R, 'gespeicherte Nummer hinter Lieferschein lesbar', 'src/ai/maske.js', 'if (bekannteNummern.some(', 'if (false && bekannteNummern.some('],
+  [R, 'ein Byte im Maskenkern', 'src/vendor/maskenkern/ki-kern/maske.mjs', '// Maske (Plan', '// Maske  (Plan'],
+  [R, 'Manifest: Systemschrift startet die App neu', 'android/app/src/main/AndroidManifest.xml', '|fontScale', ''],
+  [E, 'neue Breite zeichnet alles neu', 'src/ui/shell.js', 'if (!leisteGewuenscht()) leisteStellen(); };', 'if (!leisteGewuenscht()) paint(); };'],
+  [E, 'Klapp-Knopf zeichnet alles neu', 'src/ui/shell.js', '/* ignore */ } leisteStellen(); }', '/* ignore */ } paint(); }'],
+  [E, 'Mikrofon nimmt dem Feld den Fokus', 'src/ui/mikro.js', 'if (fokus) { feld.focus(', 'if (false) { feld.focus('],
+  [K, 'KI-Richter der Netz-Fenster behält den Schlüssel', 'sbkim/sbkim-init.js', 'ohneSchluessel("hybridMatch", 2);', ''],
+  [K, 'Zeile des KI-Richters sichtbar', 'assets/sbkim-blp.css', '#sbkim-rdv-panel div:has(> button + select + input[type="password"])', '#sbkim-x'],
+  [M, 'Platzhalter-Rest bleibt in der Begründung', 'src/ai/berater.js', ' && !mitPlatzhalterRest(text)', ''],
+  [P, 'senkrechte Schrift wieder waagerecht gerechnet', 'assets/pruefer-anhang.js', 'var rx = breit ? t[0] / breit : 1, ry = breit ? t[1] / breit : 0, hx = hoch ? t[2] / hoch : 0, hy = hoch ? t[3] / hoch : 1;', 'var rx = 1, ry = 0, hx = 0, hy = 1;'],
+];
+const DATEI = 2, FAELLE = ALLE.filter((f) => !nurInDerApp(WURZEL, f[DATEI]) || auslassen(f[1]));
+async function fall([probe, name, datei, alt, neu]) {
+  const ziel = mkdtempSync(join(tmpdir(), 'blp-gp-ue-'));
+  try {
+    cpSync(WURZEL, ziel, { recursive: true, filter: (q) => { const r = q.slice(WURZEL.length + 1); return !AUSLASSEN.has(r) && !AUSLASSEN.has(r.split('/')[0]) && !r.startsWith('assets/discovery/'); } });
+    const pfad = join(ziel, datei), text = readFileSync(pfad, 'utf8');
+    if (text.split(alt).length !== 2) return [false, `  ? „${name}“: Stelle nicht genau einmal gefunden — Gegenprobe veraltet`];
+    writeFileSync(pfad, text.replace(alt, () => neu));
+    const skript = probe === R ? join(ziel, 'tests/run.mjs') : join(WURZEL, `tests/${probe}.mjs`);
+    const r = await new Promise((ok) => { let aus = ''; const k = spawn(process.execPath, [skript], { env: { ...process.env, BLP_WURZEL: ziel } }); const u = setTimeout(() => k.kill('SIGKILL'), 180000);
+      k.stdout.on('data', (d) => { aus += d; }); k.stderr.on('data', (d) => { aus += d; }); k.on('close', (status) => { clearTimeout(u); ok({ status, aus: aus.replaceAll(ziel, '') }); }); });
+    // run.mjs läuft hier ohne die ausgelassenen Ordner: gezählt werden nur rote Zeilen, die es ohne den Fehler nicht gibt
+    const rote = r.aus.split('\n').filter((z) => /✗/.test(z) && !(probe === R && GRUND.has(z.trim())));
+    return rote.length && r.status === 1 ? [true, `  ✓ gefangen (${probe}): ${name} (${rote.length} ROT)`] : [false, `  ✗ NICHT gefangen (${probe}): ${name} (Status ${r.status})\n${r.aus.slice(-600)}`];
+  } finally { rmSync(ziel, { recursive: true, force: true }); }
+}
+let GRUND = new Set();
+{ // Grundstand von run.mjs in derselben Teilkopie (fehlende Ordner machen dort Zeilen rot, die nichts mit den Fällen zu tun haben)
+  const ziel = mkdtempSync(join(tmpdir(), 'blp-gp-ue-'));
+  cpSync(WURZEL, ziel, { recursive: true, filter: (q) => { const r = q.slice(WURZEL.length + 1); return !AUSLASSEN.has(r) && !AUSLASSEN.has(r.split('/')[0]) && !r.startsWith('assets/discovery/'); } });
+  const aus = await new Promise((ok) => { let a = ''; const k = spawn(process.execPath, [join(ziel, 'tests/run.mjs')]); k.stdout.on('data', (d) => { a += d; }); k.stderr.on('data', (d) => { a += d; }); k.on('close', () => ok(a)); });
+  GRUND = new Set(aus.replaceAll(ziel, '').split('\n').filter((z) => /✗/.test(z)).map((z) => z.trim())); rmSync(ziel, { recursive: true, force: true });
+}
+let gefangen = 0; const offen = FAELLE.slice();
+await Promise.all(Array.from({ length: 4 }, async () => { for (let f; (f = offen.shift());) { const [gut, satz] = await fall(f); if (gut) gefangen++; console.log(satz); } }));
+console.log(`\n— ${gefangen}/${FAELLE.length} gefangen —`);
+process.exit(gefangen === FAELLE.length ? 0 : 1);

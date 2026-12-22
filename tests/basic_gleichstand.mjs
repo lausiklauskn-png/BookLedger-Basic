@@ -5,7 +5,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync, existsSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { BASIC_LOGO, BASIC_EIGEN, TRENNBLATT_BASIC, TRENNBLATT_PRO, SECTION_ALT, SECTION_NEU, basicUmschreiben, wirdUmgeschrieben, nichtKopieren, REGELN_FASSUNG, DB_ENDUNG_BASIC, VORRAT_BASIC, BASIC_NAME } from '../tools/basic-regeln.mjs';
+import { BASIC_LOGO, BASIC_EIGEN, TRENNBLATT_BASIC, TRENNBLATT_PRO, SECTION_ALT, SECTION_NEU, basicUmschreiben, wirdUmgeschrieben, nichtKopieren, REGELN_FASSUNG, DB_ENDUNG_BASIC, VORRAT_BASIC, BASIC_NAME, CI_REGELN } from '../tools/basic-regeln.mjs';
 
 const WURZEL = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 let gruen = 0, rot = 0;
@@ -78,6 +78,12 @@ console.log('— Fassung 4: Trennblatt und Schlüssel von „Stapel prüfen“')
 ok('Lesekern-Vorrat im Basic-Präfix', /const LESEKERN_VORRAT = 'blpb-lesekern-[0-9a-f]{7}'/.test(lies('sw.js')));
 ok('run.mjs: fehlende App-Dateien (native/, android/, windows/) beenden einen Abschnitt benannt, jeder andere Fehler bleibt rot', lies('tests/run.mjs').split('\n').includes(SECTION_NEU) && !lies('tests/run.mjs').split('\n').includes(SECTION_ALT));
 ok('Gradle-Wiederholung der Android-CI (tools/ci/) bleibt draußen', nichtKopieren('tools/ci/gradle-mit-wiederholung.sh') && !existsSync(join(WURZEL, 'tools/ci')));
+
+// Fassung 5 (22.12.2026): Browser-Proben in der CI ohne den Ordner windows/
+{ const ci = lies('.github/workflows/ci.yml');
+  ok('CI holt Playwright ohne windows/, jede Regel hat gegriffen', CI_REGELN.every(([alt, neu]) => !ci.includes(alt) && ci.includes(neu)) && !/--prefix windows|windows\/node_modules/.test(ci));
+  const fehlt = [...ci.matchAll(/node ((?:tests|tools)\/[\w.-]+\.mjs)/g)].map((m) => m[1]).filter((f) => !existsSync(join(WURZEL, f)));
+  ok('jede Datei, die die CI aufruft, ist da', !fehlt.length, fehlt.join(', ')); }
 
 console.log(`\n${gruen} grün · ${rot} ROT`);
 process.exit(rot ? 1 : 0);

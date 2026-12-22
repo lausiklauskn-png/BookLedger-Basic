@@ -115,7 +115,8 @@ import { verbundKasten } from './verbundKarte.js';
 import { discoveryKasten, discoveryOeffnen } from './discoveryKarte.js';
 import { schluesselAbgleichSection } from './schluesselabgleich.js';
 import { aboutContent, appNativ, appVersion, updateZeile, versionZeile } from './intro.js';
-import { updateFahne } from './updateFahne.js';
+import { updateFahne, stillPruefen } from './updateFahne.js';
+import { fassungLesen } from './fassung.js';
 import { getAiConfig, saveAiConfig, MISTRAL_MODELS } from '../ai/aiConfig.js';
 import { testVision } from '../ai/vision.js';
 import { testMistral } from '../ai/mistral.js';
@@ -198,7 +199,8 @@ export function renderShell(container, { onLock } = {}) {
   if (!_teilbildMql && window.matchMedia) {
     _teilbildMql = window.matchMedia(TEILBILD);
     // Fensterbreite wechselt (Teilbild ↔ Vollbild): Leiste nach Regel neu stellen, nur wenn nicht von Hand gesetzt.
-    _teilbildMql.onchange = () => { if (!leisteGewuenscht()) paint(); };
+    // Nur die Leiste: ein ganzes Neuzeichnen nähme mit, was gerade in ein Feld getippt ist (Tablet drehen, Bildschirm teilen, 22.12.2026).
+    _teilbildMql.onchange = () => { if (!leisteGewuenscht()) leisteStellen(); };
   }
   subscribe(() => paint());
   paint();
@@ -215,6 +217,20 @@ async function refreshMandant() {
     _mandant = { id: akt?.id || null, name: akt?.name || null, count: registry.mandanten.length, sandbox: istSandbox(akt) };
   } catch { _mandant = { id: null, name: null, count: 0, sandbox: false }; }
   paint();
+}
+
+/** Seitenleiste neu stellen (Breite gewechselt, von Hand ein-/ausgeklappt). Kopf und Inhalt bleiben dieselben Elemente: Eingaben, Schreibmarke,
+ *  Fokus, Auswahl, Rollstand und offene Fenster bleiben, wie sie sind. */
+function leisteStellen() {
+  const app = _container && _container.querySelector('.app'), alt = app && app.querySelector('.app-nav');
+  if (!alt) return paint();
+  const zu = leisteEingeklappt(leisteGewuenscht(), _teilbildMql ? _teilbildMql.matches : false);
+  const hatte = alt.contains(document.activeElement), rollstand = alt.scrollTop, neu = nav(zu);
+  app.classList.toggle('nav-zu', zu);
+  alt.replaceWith(neu);
+  neu.scrollTop = rollstand;
+  if (hatte) neu.querySelector('.nav-klapp')?.focus({ preventScroll: true });
+  refreshDurability();
 }
 
 function paint() {
@@ -394,12 +410,21 @@ function schriftPopover(anker) {
   anker.insertAdjacentElement('afterend', pop);
 }
 
-// Versionsnummer unter dem Namen (nur in der App: Android/Windows). Tipp → Fenster mit „Auf Updates prüfen“, das sofort prüft.
+// Versionsnummer unter dem Namen – Web, Android und Windows (Klaus 10.12.2026). Quelle: ./version.json zur Laufzeit (fassung.js), nie fest
+// im Code. Tipp → Update-Prüfung: in der App das Fenster mit „Auf Updates prüfen“ (prüft sofort), im Browser still über version.json –
+// steht ein Update bereit, erscheint das Fähnchen daneben.
 function kopfVersion() {
-  if (!appNativ()) return null;
   const k = el('button', { class: 'kopf-version', type: 'button', 'data-kopf-version': '', hidden: true,
-    title: t('upd.pruefen'), 'aria-label': t('upd.pruefen'), onClick: (e) => updatePopover(e.currentTarget) });
-  appVersion().then((v) => { if (v) { k.textContent = 'v' + v; k.hidden = false; k.setAttribute('aria-label', t('ta.version').replace('{v}', v) + ' – ' + t('upd.pruefen')); } });
+    title: t('upd.pruefen'), 'aria-label': t('upd.pruefen'),
+    onClick: async (e) => {
+      const knopf = e.currentTarget;
+      if (appNativ()) { updatePopover(knopf); return; }
+      knopf.dataset.geprueft = 'laeuft';
+      const a = await stillPruefen().catch(() => null);
+      knopf.dataset.geprueft = a ? 'update' : 'aktuell';
+      knopf.title = a ? t('upd.pruefen') : t('upd.aktuell').replace('{v}', knopf.dataset.fassung || '');
+    } });
+  fassungLesen().then((v) => { if (v) { k.textContent = 'v' + v; k.hidden = false; k.dataset.fassung = v; k.setAttribute('aria-label', t('ta.version').replace('{v}', v) + ' – ' + t('upd.pruefen')); } });
   return k;
 }
 
@@ -583,7 +608,7 @@ function nav(zu) {
   const klapp = el('button', {
     class: 'nav-klapp', title: zu ? t('nav.ausklappen') : t('nav.einklappen'), 'aria-label': zu ? t('nav.ausklappen') : t('nav.einklappen'),
     'aria-expanded': zu ? 'false' : 'true',
-    onClick: () => { try { localStorage.setItem(NAV_KEY, zu ? 'auf' : 'zu'); } catch { /* ignore */ } paint(); },
+    onClick: () => { try { localStorage.setItem(NAV_KEY, zu ? 'auf' : 'zu'); } catch { /* ignore */ } leisteStellen(); },
   }, [icon(zu ? 'blp-ausklappen' : 'blp-einklappen'), el('span', { class: 'ic-text', text: t('nav.einklappen') })]);
   // Sicherung oben in der Leiste (Klaus 2026-10-29: „eher in der Menüleiste links … farblich gekennzeichnet“, kein Balken).
   const sicherung = el('div', { class: 'nav-gruppe nav-gruppe-solo nav-sicherung' }, [

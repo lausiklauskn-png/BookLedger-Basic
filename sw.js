@@ -13,7 +13,7 @@
  *           statische Assets -> stale-while-revalidate (frisch beim nächsten Load).
  */
 
-const CACHE_VERSION = 'v320';
+const CACHE_VERSION = 'v327';
 
 /* ⚠ NUR EIGENE VORRAETE AUFRAEUMEN — `caches` gehoert dem URSPRUNG, nicht dem
  * Pfad. Auf lausiklauskn-png.github.io liegen rund zwanzig Apps; ein Filter,
@@ -41,7 +41,7 @@ const DISCOVERY_VORRAT = 'blpb-discovery-b3517cc';
 /* Gemeinsamer Lesekern (09.12.2026; assets/lesekern/, byte-gleich aus Workflow PDF Pro, Pin assets/lesekern-herkunft.json): Modelle und
  * onnxruntime (~27 MB) im eigenen Vorrat, Vorrat zuerst, gefuellt beim ersten Gebrauch. Name traegt den Pin-Commit (tests/run.mjs haelt
  * beides zusammen) und ueberlebt ein neues CACHE_VERSION – sonst kaeme bei jeder Fassung alles neu. */
-const LESEKERN_VORRAT = 'blpb-lesekern-b21607e';
+const LESEKERN_VORRAT = 'blpb-lesekern-83eb1f5';
 const BLEIBT = [GETEILT_VORRAT, APPS_VORRAT, DISCOVERY_VORRAT, LESEKERN_VORRAT];
 
 const CORE_ASSETS = [
@@ -188,6 +188,12 @@ const CORE_ASSETS = [
   './src/ai/vision.js',
   './src/ai/kiVorbereitung.js',
   './src/ai/mistral.js',
+  './src/ai/maske.js',
+  './src/ai/kiTor.js',
+  './src/vendor/maskenkern/pro-copilot-vorbereiten.mjs',
+  './src/vendor/maskenkern/ki-kern/maske.mjs',
+  './src/vendor/maskenkern/ki-kern/ki-auftrag.mjs',
+  './src/vendor/maskenkern/ki-kern/namensmuster.mjs',
   './src/ai/speech.js',
   './src/vendor/sprachkern/sprache.mjs',
   './src/vendor/sprachkern/spracherkennung.mjs',
@@ -322,14 +328,22 @@ const CORE_ASSETS = [
   // Prüfung und Reinigung der Belege (Klaus 2026-10-14) — byte-1:1 aus Workflow PDF, mit der
   // Adresse, unter der sie geladen werden (der Vorrat vergleicht samt ?v=). pdf.js (1,5 MB) und die
   // Texterkennung (21 MB) stehen NICHT hier: der Worker legt sie beim ersten Prüfen ab.
-  './assets/eingang.js?v=5',
+  './assets/eingang.js?v=6',
+  './assets/pro-pdf-rein.js',
   './assets/pruefer-formate.js?v=2',
   './assets/pruefer-mail.js?v=2',
-  './assets/pruefer-anhang.js?v=4',
+  './assets/pruefer-anhang.js?v=6',
   './assets/reinigung.js?v=1',
 ];
 
+/* Windows-App (Tauri, Adresse https://tauri.localhost): alle Dateien liegen im installierten Programm, ein Vorrat daneben hilft nichts. Er schadete:
+ * beim zweiten Start liefen die Dateien der Huelle (native/…, nicht im Vorrat) ueber den Worker, und die App stand ohne Huelle da – kein Tresorordner,
+ * kein Speichern (22.12.2026, Pruefung „installiert, zweiter Start“). Der Worker nimmt dort darum nichts mehr entgegen und legt nichts ab;
+ * ein frueher angemeldeter wird beim naechsten Start durch diesen ersetzt. */
+const IN_WINDOWS_APP = self.location.hostname === 'tauri.localhost';
+
 self.addEventListener('install', (event) => {
+  if (IN_WINDOWS_APP) { event.waitUntil(self.skipWaiting()); return; }
   event.waitUntil(
     caches.open(CACHE_NAME)
       .then((cache) => cache.addAll(CORE_ASSETS))
@@ -346,6 +360,7 @@ self.addEventListener('activate', (event) => {
 });
 
 self.addEventListener('fetch', (event) => {
+  if (IN_WINDOWS_APP) return;   // ohne respondWith geht die Anfrage direkt an das Programm
   const { request } = event;
   if (request.method === 'POST' && new URL(request.url).pathname.endsWith('/teilen-empfang')) {   // Teilen aus einer anderen App
     event.respondWith(teilenEmpfangen(request));
