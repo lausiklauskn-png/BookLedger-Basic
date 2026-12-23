@@ -2,6 +2,11 @@
 
 # BookLedger Basic — Sitzungs-Anker
 
+**Nachzug 2026-12-23, dritter (Pro 0.1.34, #529; Regeln weiter Fassung 7):** Stand `8354a44` (Pro-main); gemergt wird erst nach der Veröffentlichung von Pro 0.1.34, durch die Leitung. 827 Dateien, 107 Umschreibungen; `sw.js` v332 (Vorrat `blpb-`).
+Für die PWA wirksam: **Rechtliches in den Einstellungen, keine Fußzeile** (vor der Anmeldung nur die kleine Zeile „Impressum · Datenschutz“; auch im Angebotsplaner und in der Bedarfsanalyse) · letzter Knopf jeder Seite frei · **KI-Maske** verdeckt mehr (Geburtstage neben bekannten Namen, zweiter Name vor einem Posten, Anschriften ohne
+Straßenwort) · Angebotsplaner zeigt bei unklaren Zeilen wieder den echten Namen · „Stapel prüfen“ mit weniger Resten (`pro-pdf-rein` Fassung 9, einzelne können bleiben). Der Lesekern-Vorrat heißt nach dem Inhalt (`blpb-lesekern-81a95e8b9e83`) und zieht um, „Genau“ lädt nicht neu. Nicht wirksam: `TastenStreifen` (Android).
+`basic_gleichstand` 40 (Lesekern-Vorrat jetzt gegen den Pin) · `run.mjs` 3682/0 · `smoke_rechtliches` 28 · `smoke_leiste` 27 · `smoke_apps` 35 · `smoke_ki_maske` 29 · `smoke_lesekern_vorrat` 5. ⚠ Nicht am Tablet; keine echte Antwort einer KI; `LICENSE` und `impressum.html` nennen weiter BookLedgerPro (wie bisher).
+
 **Nachzug 2026-12-23, zweiter (Pro 0.1.33, #527; Regeln Fassung 7):** Stand `6bf1c9a` (Pro-main); gemergt wird erst nach der Veröffentlichung von Pro 0.1.33, durch die Leitung. 817 Dateien, 103 Umschreibungen; `sw.js` v331 (Vorrat `blpb-`).
 Für die PWA wirksam: SBKIM-Leiste und Mycel-Knopf liegen **vor der Anmeldung** unter dem Inhalt statt über dem Knopf; **KI-Maske** verdeckt mehr (zweite Person hinter „/“, Unterschriften in Großbuchstaben, Namen in Dateinamen, Geburtsdaten von Kindern), die ganze
 Fassung 0.1.32 läuft als Netz mit (`src/netz/`, hier wie alles unter `src/` mit dem Namen „BookLedger Basic“ im Kommentar, sonst gleich); Hell/Dunkel-Knopf im Angebotsplaner hat wieder ein Zeichen. Nicht wirksam: Tastatur-Hilfe und „ohne Service Worker“ (nur Android).

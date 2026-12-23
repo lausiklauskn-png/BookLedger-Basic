@@ -77,7 +77,10 @@ console.log('— Fassung 4: Trennblatt und Schlüssel von „Stapel prüfen“')
 { const neu = lies('assets/lesekern-anschluss.js') + lies('src/ui/stapelPruefen.js');
   ok('neue Schlüssel des Lesekerns und von „Stapel prüfen“ heißen blpb_ (nie blpr_)', /'blpb_seite_putzen_v1'/.test(neu) && /'blpb_texterkennung_v1'/.test(neu) && /'blpb_lesbare_kopie_v1'/.test(neu) && /'blpb_stapel_abgelegt_v1'/.test(neu) && !/blpr_(seite_putzen|texterkennung|lesbare_kopie|stapel)/.test(neu));
   ok('ältere Schlüssel bleiben blpr_ (Einstellungen der Nutzer)', basicUmschreiben('src/x.js', "localStorage.getItem('blpr_thema')") === "localStorage.getItem('blpr_thema')"); }
-ok('Lesekern-Vorrat im Basic-Präfix', /const LESEKERN_VORRAT = 'blpb-lesekern-[0-9a-f]{7}'/.test(lies('sw.js')));
+{ // Seit 0.1.34 heißt der Vorrat nach dem Inhalt (`inhalt` im Pin); ältere Namen mit gleichem Inhalt ziehen um, auch sie nur im Basic-Präfix
+  const sw = lies('sw.js'), inhalt = String(JSON.parse(lies('assets/lesekern-herkunft.json')).inhalt || ''), vorher = (/const LESEKERN_VORHER = \[([^\]]*)\]/.exec(sw) || [])[1] ?? null;
+  ok('Lesekern-Vorrat im Basic-Präfix, nach dem Inhalt des Pins benannt', /^[0-9a-f]{12}/.test(inhalt) && sw.includes(`const LESEKERN_VORRAT = 'blpb-lesekern-${inhalt.slice(0, 12)}';`));
+  ok('ältere Lesekern-Vorräte: nur die von Basic', vorher !== null && !/blpr-/.test(sw.match(/LESEKERN_VORHER = [^;]*/)[0]) && (vorher.match(/'[^']*'/g) || []).every((x) => /^'blpb-lesekern-[0-9a-f]{7,12}'$/.test(x))); }
 ok('run.mjs: fehlende App-Dateien (native/, android/, windows/) beenden einen Abschnitt benannt, jeder andere Fehler bleibt rot', lies('tests/run.mjs').split('\n').includes(SECTION_NEU) && !lies('tests/run.mjs').split('\n').includes(SECTION_ALT));
 ok('Gradle-Wiederholung der Android-CI (tools/ci/) bleibt draußen', nichtKopieren('tools/ci/gradle-mit-wiederholung.sh') && !existsSync(join(WURZEL, 'tools/ci')));
 
