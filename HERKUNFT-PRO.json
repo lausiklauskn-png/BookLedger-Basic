@@ -1,11 +1,11 @@
 {
  "pro": "lausiklauskn-png/BookLedgerPro",
- "proCommit": "299ec57ee2ee07e6bb46d71765f99f8f107cdda7",
+ "proCommit": "6bf1c9aa4ffe352c8973a3169b1be25c73033551",
  "nachgezogenAm": "2026-12-23",
- "regeln": 6,
- "anzahl": 805,
- "umgeschrieben": 98,
- "baumHash": "7426203b0e9d7aa6c6e337e35871c24734c7bb96e9fb7bf967e2363bacea7423",
+ "regeln": 7,
+ "anzahl": 817,
+ "umgeschrieben": 103,
+ "baumHash": "c2dca83726d43bfbd806a776cdd0c859ac601c5f384ccaf5b061bac595bef980",
  "dateien": [
   {
    "pfad": ".gitattributes",
@@ -13,7 +13,7 @@
   },
   {
    "pfad": ".github/workflows/ci.yml",
-   "sha256": "b4c2fe1610d573c853cd80a684e7a128a18ae4d85453fb906801e87886cb3188"
+   "sha256": "6ccc4a7180fee7ff874bba8c7ee9947d179d253ad823e8c601b72120a2de60ec"
   },
   {
    "pfad": ".gitignore",
@@ -633,7 +633,7 @@
   },
   {
    "pfad": "assets/app.css",
-   "sha256": "f3efc65aea36dd4affd89032ed5add33ee72489e415c6d4cb276a38f4ba49692"
+   "sha256": "f0c5d32c9d48efd62ec88b21974a0ed29c4c698ea01216e36e16e0757212be31"
   },
   {
    "pfad": "assets/blp-icons.svg",
@@ -917,7 +917,7 @@
   },
   {
    "pfad": "assets/lesekern-herkunft.json",
-   "sha256": "4df31695eb857dbcb591407e313bc257e458d846206954bfdc6fc85c198d0ae8"
+   "sha256": "704b721362fec44b049282df030b6f9e5aede8c6ffbbec8825b98420aad5f505"
   },
   {
    "pfad": "assets/lesekern/HERKUNFT.json",
@@ -1001,7 +1001,7 @@
   },
   {
    "pfad": "assets/sbkim-blp.css",
-   "sha256": "03fe9aadeee6c183c2e68b0c5546fe9f5f7b2dab67b043d6ef3d0c27f7ee51f8"
+   "sha256": "3eb9398bc742dbc43c51e1b5c7cd4e0d2f070aa69cf44802fdcb429b1a6ee029"
   },
   {
    "pfad": "assets/tokens.css",
@@ -1161,7 +1161,7 @@
   },
   {
    "pfad": "docs/STUNDENNACHWEIS.md",
-   "sha256": "40720bede987bd61e8e32e7eb3258d926eef476ec3edb01674cb7536fbf8eb81"
+   "sha256": "0466412d6fc0fda40137b0808ef34d710a28e4ae2b391a53fe95f7b409ba571f"
   },
   {
    "pfad": "docs/TESTDATEN.md",
@@ -1733,7 +1733,7 @@
   },
   {
    "pfad": "index.html",
-   "sha256": "8dd942c0f026abab794864d444c072dc3248232a9b12c1b9bc763e11ba13c64b"
+   "sha256": "61b97bef0536ba5723f4ba6d04fe71b0cffa07ed650e10af1ca14cd742980a7a"
   },
   {
    "pfad": "manifest.webmanifest",
@@ -1925,7 +1925,7 @@
   },
   {
    "pfad": "src/ai/maske.js",
-   "sha256": "d222fdc16e04a7e231c562bff57aa65846378235a0a3377ac16f27a8f0da85a6"
+   "sha256": "c3895eb7c6da76683d1c6f7f94709c689ecdc2606a757ff4e3cd225603a11915"
   },
   {
    "pfad": "src/ai/mistral.js",
@@ -2425,7 +2425,27 @@
   },
   {
    "pfad": "src/main.js",
-   "sha256": "7f87c4e345508839407ddf90415e45a917067c213e8e438a07a2f5607c64296c"
+   "sha256": "486b4e41d4aab4aa06ae5ef567c2597113c4f9296df8ceb7da94e6fa18679f4a"
+  },
+  {
+   "pfad": "src/netz/maske.js",
+   "sha256": "d222fdc16e04a7e231c562bff57aa65846378235a0a3377ac16f27a8f0da85a6"
+  },
+  {
+   "pfad": "src/netz/namensmuster.js",
+   "sha256": "94a678f31e417bdbb35dbe4fa258542158f3a4fe9e5e1166b368081612bca911"
+  },
+  {
+   "pfad": "src/netz/ner.js",
+   "sha256": "7eeb1d2e834bf9746e1f429eae8b096e391fd908c8c7955510cd557881e5bf85"
+  },
+  {
+   "pfad": "src/netz/pseudonym.js",
+   "sha256": "1d13fef2e5d312f4ab4db15b15cab492265056eaa8b015bab2255622717b5fb4"
+  },
+  {
+   "pfad": "src/netz/waren.js",
+   "sha256": "5bb52c2aee13beb31b6fcf7de693ceafe61e923b26d56a42b13debf7370c3991"
   },
   {
    "pfad": "src/sbkim/domainvector.js",
@@ -2577,7 +2597,7 @@
   },
   {
    "pfad": "src/ui/shell.js",
-   "sha256": "7939bf363d95f955e668644b5b621d7e9858f2caf5cc4e3a36e239844161e284"
+   "sha256": "400b6929a5aeda2756247f1dc94f81fb64c999a596fde25008dd581cc71f70d9"
   },
   {
    "pfad": "src/ui/spracherkennung.js",
@@ -2593,7 +2613,7 @@
   },
   {
    "pfad": "src/ui/strich.js",
-   "sha256": "792895eba3a225f60814c4389d24c091738c572aa6b418fb34a3a6892f6c2857"
+   "sha256": "21d42f2a65c9883e2a624e03df43d7fe1b289443971181ad4f756062646dfcd8"
   },
   {
    "pfad": "src/ui/testmarke.js",
@@ -2609,7 +2629,7 @@
   },
   {
    "pfad": "src/ui/updateFahne.js",
-   "sha256": "3a16d0068701693862f9e527a599263f44eca55f833d2e8bffe72df43d7d8634"
+   "sha256": "2d71ec19baa4fba6fa04660dbe20329cf7736fefa49ee95185c7d507d011821f"
   },
   {
    "pfad": "src/ui/verbundKarte.js",
@@ -2785,7 +2805,7 @@
   },
   {
    "pfad": "sw.js",
-   "sha256": "8cb8007579ad977e2e46c203e968e0c66103ec52bd26fdefbbfee024afb21c44"
+   "sha256": "ea15b67cc973b6c8104eac716f2d390abf1995cf7e4e94afc3258fe4ef7c76b5"
   },
   {
    "pfad": "tests/daten/Testbild-versteckte-Anweisung.png",
@@ -2833,7 +2853,7 @@
   },
   {
    "pfad": "tests/gegenprobe_uebertrag.mjs",
-   "sha256": "ae759f666bd0e76e94853b61cceab3f7469766c7263554d329c4e43ba999353b"
+   "sha256": "dbe3583b3e907cc99ab80af9ba3da77148e8d226e5ca3949f57b741a5e876350"
   },
   {
    "pfad": "tests/hilfe_app.mjs",
@@ -2856,20 +2876,44 @@
    "sha256": "60e1272b4b9af83483f7be9c1fc7e1e78851d0598eb88b8a7ea66ac26c96c852"
   },
   {
+   "pfad": "tests/maske-0.1.32/anker.js",
+   "sha256": "888de1af5002c4927339a61dd28d9087436323ff4fc2dbbb04257f2940b3bd66"
+  },
+  {
+   "pfad": "tests/maske-0.1.32/appMaske.js",
+   "sha256": "f5d3db88460c2cbbb3d71256939caa9ed60cc0bfd4d042f0f059e7e9332efdd0"
+  },
+  {
+   "pfad": "tests/maske-0.1.32/maske.js",
+   "sha256": "d222fdc16e04a7e231c562bff57aa65846378235a0a3377ac16f27a8f0da85a6"
+  },
+  {
+   "pfad": "tests/maske-0.1.32/namensmuster.js",
+   "sha256": "94a678f31e417bdbb35dbe4fa258542158f3a4fe9e5e1166b368081612bca911"
+  },
+  {
+   "pfad": "tests/maske-0.1.32/waren.js",
+   "sha256": "5bb52c2aee13beb31b6fcf7de693ceafe61e923b26d56a42b13debf7370c3991"
+  },
+  {
    "pfad": "tests/pro_uebergabe.mjs",
    "sha256": "3184b91d7be9ce04b2309bc37067709db3ed8c20e4c846e8782f3afcb283e8ca"
   },
   {
    "pfad": "tests/run.mjs",
-   "sha256": "5e10287512cbd04af5b47d46fe277e3a85ca377ff7f071fd7c39f4e9d0132daa"
+   "sha256": "2c7baf928bf2077636226ae7ee5571eecff5ed97ce55cf5f7b1a8297e095f8b0"
   },
   {
    "pfad": "tests/smoke_a5_antwortpfad.mjs",
    "sha256": "e70e1f1bd8a010ff78263509180cf1d351f4f449023a61ec988701e15d44fd41"
   },
   {
+   "pfad": "tests/smoke_android_worker.mjs",
+   "sha256": "34b96c62528a92f84f7354c6d9d61d3b023fb77b5103659b18d806126cbd218a"
+  },
+  {
    "pfad": "tests/smoke_apps.mjs",
-   "sha256": "b06efcd20700eebbaf36129cfafac7ec65bb54f8c2bda3a36f9085907b2be7bc"
+   "sha256": "e5a4dfac4bca99861aac09bde61c4e56a576da9c1b91ae0513f9e987af4e600e"
   },
   {
    "pfad": "tests/smoke_arbeitsplatz.mjs",
@@ -2954,6 +2998,10 @@
   {
    "pfad": "tests/smoke_ki_richter.mjs",
    "sha256": "2b06780f357776b804e077636e57a787a12e700c3d258eac41162b6aa55f0c78"
+  },
+  {
+   "pfad": "tests/smoke_leiste.mjs",
+   "sha256": "eaeb26da6f831edcf0481b9b650cd323c0f6e7492a9380fb6094255096534ca4"
   },
   {
    "pfad": "tests/smoke_lesekern.mjs",
@@ -3077,7 +3125,7 @@
   },
   {
    "pfad": "tests/vergleich_maske.mjs",
-   "sha256": "dbb5fde17314f4e6317e51c382366dd6be122c98cce68b6eba7d10eddf2d42d5"
+   "sha256": "4b4786ece5e376a38bbd423fa94984fe10e99b275f127edfa739789bcdfb2b6e"
   },
   {
    "pfad": "tools/apps-nachziehen.mjs",
@@ -3225,7 +3273,7 @@
   },
   {
    "pfad": "version.json",
-   "sha256": "398e1fe7625b987be7ec5e58dc182276068ee80096d51daccc96476b57c79fc4"
+   "sha256": "7c55afd9c2bb49d69efa9d6e5209bbc2b1d68d569735a68472324b47cf365c35"
   }
  ]
 }

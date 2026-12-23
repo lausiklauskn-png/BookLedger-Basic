@@ -2,6 +2,13 @@
 
 # BookLedger Basic — Sitzungs-Anker
 
+**Nachzug 2026-12-23, zweiter (Pro 0.1.33, #527; Regeln Fassung 7):** Stand `6bf1c9a` (Pro-main); gemergt wird erst nach der Veröffentlichung von Pro 0.1.33, durch die Leitung. 817 Dateien, 103 Umschreibungen; `sw.js` v331 (Vorrat `blpb-`).
+Für die PWA wirksam: SBKIM-Leiste und Mycel-Knopf liegen **vor der Anmeldung** unter dem Inhalt statt über dem Knopf; **KI-Maske** verdeckt mehr (zweite Person hinter „/“, Unterschriften in Großbuchstaben, Namen in Dateinamen, Geburtsdaten von Kindern), die ganze
+Fassung 0.1.32 läuft als Netz mit (`src/netz/`, hier wie alles unter `src/` mit dem Namen „BookLedger Basic“ im Kommentar, sonst gleich); Hell/Dunkel-Knopf im Angebotsplaner hat wieder ein Zeichen. Nicht wirksam: Tastatur-Hilfe und „ohne Service Worker“ (nur Android).
+Lesekern-Vorrat heißt neu (`blpb-lesekern-66e0cf5`, Dateien gleich): „Genau“ lädt die 27,6 MB einmal neu. Regel neu: `docs/markt/` (Kartendaten der Pro-App) wird nicht übernommen.
+`basic_gleichstand` 39 · `run.mjs` 3629/0 · Zufallsvergleich 5000 (Startzahl 1) grün · `smoke_ki_maske` 29 · `smoke_ki_richter` 10 · `smoke_eingaben` 10 · `smoke_pruefkern` 5 · `smoke_belege` 101 · `smoke_handnamen` 21 · `smoke_frage` 16 · `smoke_apps` 31 ·
+`smoke_leiste` 27 · `smoke_updatefahne` 34. ⚠ Nicht am Tablet; keine echte Antwort einer KI; „Stapel prüfen“: teilen sich Seiten ein gemeinsames Formular, können Reste weggelassener Seiten im Beleg bleiben (wie bisher, Behebung mit Pro 0.1.34).
+
 **Nachzug 2026-12-23 (Pro 0.1.32, #525; Regeln Fassung 6):** Stand `299ec57` (Pro-main); gemergt wird erst nach der Veröffentlichung von Pro 0.1.32, durch die Leitung
 (`node tools/pro-nachziehen.mjs --pro ../BookLedgerPro`). `sw.js` v330 (Vorrat `blpb-`). Für die PWA wirksam: **KI-Maske** erkennt Namen hinter Beschriftung und Anrede in viel mehr Schreibweisen, die Regeln von 0.1.31 laufen als
 Sicherheitsnetz mit, lange Listen in Sekunden; **Angebotsplaner** sendet an die KI nur noch durch die Maske mit allen Stammdaten, im eigenen Fenster gar nicht; Mikrofon geht bei frühem Stopp sicher aus; Lesekern Fassung 3, nach
