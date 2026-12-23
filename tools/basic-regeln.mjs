@@ -23,10 +23,12 @@
 //     alles davor im Abschnitt ist gelaufen; jeder andere Fehler bleibt rot. (Besser: Schutz in Pro, dann fällt diese Regel weg.)
 //  7. (Fassung 5, 22.12.2026) .github/workflows/ci.yml: Pro nimmt Playwright für die Browser-Proben aus windows/ (package-lock der Windows-App).
 //     Den Ordner gibt es hier nicht; dieselbe Fassung kommt in einen Ordner des Laufs. Die Proben selbst bleiben gleich.
+//  8. (Fassung 6, 23.12.2026) apps/blp-bruecke.js: nur die zwei Sätze, die der Nutzer liest, wenn der Angebotsplaner nichts an die KI schickt,
+//     nennen BookLedger Basic. Der übrige Klebstoff und die Apps bleiben byte-gleich.
 //
 // Fassung der Regeln: steht in HERKUNFT-PRO.json (`regeln`). Wer eine Regel ändert, erhöht REGELN_FASSUNG.
 
-export const REGELN_FASSUNG = 5;
+export const REGELN_FASSUNG = 6;
 export const PRO_REPO = 'lausiklauskn-png/BookLedgerPro';
 export const BASIC_NAME = 'BookLedger Basic';
 export const BASIC_KURZ = 'BL Basic';
@@ -61,9 +63,10 @@ export const BASIC_EIGEN = new Set(['CLAUDE.md', 'README.md', 'HERKUNFT-PRO.json
 /** Dateien außerhalb von src/ und tests/, die trotzdem umgeschrieben werden (Fassung 4). */
 export const AUCH_UMSCHREIBEN = new Set(['assets/lesekern-anschluss.js', 'tools/trennblatt-erzeugen.mjs', '.github/workflows/ci.yml']);
 
+const BRUECKE = 'apps/blp-bruecke.js';
 /** Nur hier wird umgeschrieben; alles andere bleibt byte-1:1. */
 export function wirdUmgeschrieben(relpath) {
-  if (relpath === 'index.html' || relpath === 'sw.js' || relpath === 'manifest.webmanifest' || AUCH_UMSCHREIBEN.has(relpath)) return true;
+  if (relpath === BRUECKE || relpath === 'index.html' || relpath === 'sw.js' || relpath === 'manifest.webmanifest' || AUCH_UMSCHREIBEN.has(relpath)) return true;
   if (relpath.startsWith('src/sbkim/')) return false;
   if (relpath.startsWith('src/') && relpath.endsWith('.js')) return true;
   if (relpath.startsWith('tests/') && /\.(mjs|js)$/.test(relpath)) return true;
@@ -106,6 +109,7 @@ export const SECTION_NEU = "  try { await fn(); } catch (e) { if (e && e.code ==
  */
 export function basicUmschreiben(relpath, text) {
   if (!wirdUmgeschrieben(relpath)) return text;
+  if (relpath === BRUECKE) return String(text).split('\n').map((z) => (/^\s*var EIGEN = "|return \{ fehler: "Die Maske von /.test(z) ? z.replace(/BookLedgerPro/g, BASIC_NAME) : z)).join('\n');
   if (relpath === '.github/workflows/ci.yml') return CI_REGELN.reduce((t, [a, b]) => t.split(a).join(b), String(text));
   const zeilen = String(text).split('\n').map((z) => {
     // Vertragswerte maskieren, damit 1. und 4. sie nicht anfassen
