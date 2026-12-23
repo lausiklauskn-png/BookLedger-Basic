@@ -27,7 +27,7 @@
 //     nennen BookLedger Basic. Der übrige Klebstoff und die Apps bleiben byte-gleich.
 // Fassung der Regeln: steht in HERKUNFT-PRO.json (`regeln`). Wer eine Regel ändert, erhöht REGELN_FASSUNG.
 
-export const REGELN_FASSUNG = 6;
+export const REGELN_FASSUNG = 7;
 export const PRO_REPO = 'lausiklauskn-png/BookLedgerPro';
 export const BASIC_NAME = 'BookLedger Basic';
 export const BASIC_KURZ = 'BL Basic';
@@ -43,7 +43,9 @@ export const NICHT_KOPIEREN = new Set(['CLAUDE.md', 'README.md', 'ROADMAP.md', '
 export const NICHT_KOPIEREN_PRAEFIX = ['android/', 'windows/', 'native/', 'signing/', 'tools/native/', 'tools/signing/',
   '.github/workflows/android', '.github/workflows/signing', '.github/workflows/windows', '.github/workflows/release', 'BRIEF_',
   // Fassung 4: Gradle-Wiederholung der Android-CI
-  'tools/ci/'];
+  'tools/ci/',
+  // Fassung 7: Kartendaten der Marktplätze (Texte, Bilder, Downloads der Pro-App)
+  'docs/markt/'];
 export const TRENNBLATT_PRO = 'assets/trennblatt-bookledgerpro.pdf';
 export const TRENNBLATT_BASIC = 'assets/trennblatt-bookledgerbasic.pdf';
 export const NICHT_KOPIEREN_DATEI = new Set(['capacitor.config.json', 'package.json', 'package-lock.json', TRENNBLATT_PRO]);
