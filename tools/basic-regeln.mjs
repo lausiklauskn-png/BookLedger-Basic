@@ -25,7 +25,6 @@
 //     Den Ordner gibt es hier nicht; dieselbe Fassung kommt in einen Ordner des Laufs. Die Proben selbst bleiben gleich.
 //  8. (Fassung 6, 23.12.2026) apps/blp-bruecke.js: nur die zwei Sätze, die der Nutzer liest, wenn der Angebotsplaner nichts an die KI schickt,
 //     nennen BookLedger Basic. Der übrige Klebstoff und die Apps bleiben byte-gleich.
-//
 // Fassung der Regeln: steht in HERKUNFT-PRO.json (`regeln`). Wer eine Regel ändert, erhöht REGELN_FASSUNG.
 
 export const REGELN_FASSUNG = 6;

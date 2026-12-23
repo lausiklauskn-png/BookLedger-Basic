@@ -83,6 +83,7 @@ ok('Gradle-Wiederholung der Android-CI (tools/ci/) bleibt draußen', nichtKopier
 
 // Fassung 5 (22.12.2026): Browser-Proben in der CI ohne den Ordner windows/
 { const ci = lies('.github/workflows/ci.yml');
+  ok('Zufallsvergleich der KI-Maske braucht keine package.json (die hat nur Pro)', !lies('tests/vergleich_maske.mjs').includes('package.json'));
   ok('CI holt Playwright ohne windows/, jede Regel hat gegriffen', CI_REGELN.every(([alt, neu]) => !ci.includes(alt) && ci.includes(neu)) && !/--prefix windows|windows\/node_modules/.test(ci));
   const fehlt = [...ci.matchAll(/node ((?:tests|tools)\/[\w.-]+\.mjs)/g)].map((m) => m[1]).filter((f) => !existsSync(join(WURZEL, f)));
   ok('jede Datei, die die CI aufruft, ist da', !fehlt.length, fehlt.join(', ')); }

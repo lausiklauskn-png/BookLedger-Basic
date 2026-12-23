@@ -1,11 +1,11 @@
 {
  "pro": "lausiklauskn-png/BookLedgerPro",
- "proCommit": "200d001ceb66133572f18060b6a37bed23b7ae37",
+ "proCommit": "4b9e9f0c09c8be6509d7bb7df16887e44a5b739b",
  "nachgezogenAm": "2026-12-23",
  "regeln": 6,
  "anzahl": 805,
  "umgeschrieben": 98,
- "baumHash": "bb6a679d384558f44f97d9194def2173a07a70b7ae110ff428866a164358bb47",
+ "baumHash": "595259cf3e7c61d41daa4d9690678e3d3a1b95660240ed6a2d0ef2a5a1e31068",
  "dateien": [
   {
    "pfad": ".gitattributes",
@@ -2833,7 +2833,7 @@
   },
   {
    "pfad": "tests/gegenprobe_uebertrag.mjs",
-   "sha256": "aa1baf6415ae0259936ef607ae3793eb389424f2161a8b4b879ed3633ca33fe4"
+   "sha256": "9f1abf0e94dd8cc390370b9157eab9114de732e6857f712063916aef068890fb"
   },
   {
    "pfad": "tests/hilfe_app.mjs",
@@ -3077,7 +3077,7 @@
   },
   {
    "pfad": "tests/vergleich_maske.mjs",
-   "sha256": "07514ed695e0d09c72d8a380cd2210b2e7fd1a0c75ec12c997a2dbb97feb605f"
+   "sha256": "dbb5fde17314f4e6317e51c382366dd6be122c98cce68b6eba7d10eddf2d42d5"
   },
   {
    "pfad": "tools/apps-nachziehen.mjs",

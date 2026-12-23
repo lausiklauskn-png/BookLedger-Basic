@@ -2,11 +2,11 @@
 
 # BookLedger Basic — Sitzungs-Anker
 
-**Nachzug 2026-12-23 (Pro 0.1.32, #525; Regeln Fassung 6; ENTWURF):** vorbereitet auf dem Stand `200d001` des noch offenen Pro-PR; **vor dem Merge auf den Pro-main-Commit von 0.1.32 neu nachziehen**
+**Nachzug 2026-12-23 (Pro 0.1.32, #525; Regeln Fassung 6; ENTWURF):** vorbereitet auf dem Stand `4b9e9f0` des noch offenen Pro-PR; **vor dem Merge auf den Pro-main-Commit von 0.1.32 neu nachziehen**
 (`node tools/pro-nachziehen.mjs --pro ../BookLedgerPro`). `sw.js` v330 (Vorrat `blpb-`). Für die PWA wirksam: **KI-Maske** erkennt Namen hinter Beschriftung und Anrede in viel mehr Schreibweisen, die Regeln von 0.1.31 laufen als
 Sicherheitsnetz mit, lange Listen in Sekunden; **Angebotsplaner** sendet an die KI nur noch durch die Maske mit allen Stammdaten, im eigenen Fenster gar nicht; Mikrofon geht bei frühem Stopp sicher aus; Lesekern Fassung 3, nach
 einem Ausfall von „Genau“ liest „Schnell“ bis zum Neustart. Nicht wirksam: Windows-Startskript, Maven-Spiegel, Prüfsummenliste. Regel 8 neu: zwei Sätze der Brücke (`apps/blp-bruecke.js`) nennen BookLedger Basic.
-`basic_gleichstand` 38 · `run.mjs` 3551/0 · `smoke_ki_maske` 29 · `smoke_ki_richter` 10 · `smoke_eingaben` 10 · `smoke_pruefkern` 5 · `smoke_belege` 101 · `smoke_spracherkennung` 26 · `smoke_apps` 29 · `smoke_handnamen` 21 ·
+`basic_gleichstand` 39 · `run.mjs` 3551/0 · `smoke_ki_maske` 29 · `smoke_ki_richter` 10 · `smoke_eingaben` 10 · `smoke_pruefkern` 5 · `smoke_belege` 101 · `smoke_spracherkennung` 26 · `smoke_apps` 29 · `smoke_handnamen` 21 ·
 `smoke_frage` 16 · `smoke_genau_haengt` 6 · `smoke_stapel` 32 · `smoke_design` 92 · `smoke_updatefahne` 34. ⚠ Nicht am Tablet; keine echte Antwort einer KI; unbekannte Namen ohne Anrede oder Beschriftung bleiben oft lesbar.
 
 **Nachzug 2026-12-22, zweiter (Pro 0.1.31, #519–#524; Regeln weiter Fassung 5):** Pro-main `d4b9c59`. 799 Dateien, 94 Umschreibungen; `sw.js` v329 (Vorrat `blpb-`). Für die PWA wirksam: **Rückfrage vor dem Senden
