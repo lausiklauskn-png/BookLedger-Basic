@@ -21,7 +21,7 @@ const ALLE = [
   [R, 'eigene Regeln weg (Schicht 2)', 'src/ai/maske.js', 'for (const [typ, re, pruef, kuerze] of alt ? REGELN_ALT : REGELN) {', 'for (const [typ, re, pruef, kuerze] of []) {'],
   [R, 'gemeinsamer Kern weg (Schicht 3)', 'src/ai/maske.js', 'let r = maskieren(P, t, { personen: personenIm(t), stellen: [], nieVerdecken: schutz }, kmap);\n      //', 'let r = { text: t, map: {} };\n      //'],
   [R, 'Zeichen nicht geebnet', 'src/ai/maske.js', 'export const glaetten = (t) => suchform(ebnen(t))', 'export const glaetten = (t) => String(t ?? \'\')'],
-  [R, 'nur ein Durchgang (späterer Name bleibt vorn lesbar)', 'src/ai/maske.js', 'i < 3 && m.stand() !== vor', 'i < 0 && m.stand() !== vor'],
+  [R, 'nur ein Durchgang (späterer Name bleibt vorn lesbar)', 'src/ai/maske.js', ['i < 3 && m.stand() !== vor', 'i < 3 && a.stand() !== vor'], ['i < 0 && m.stand() !== vor', 'i < 0 && a.stand() !== vor']],
   [R, 'Gegenkontrolle weg', 'src/ai/maske.js', "throw new KiSperre('Eine bekannte Angabe wäre lesbar geblieben.');\n    }", '{} }'],
   [R, 'beschriftete Namen: neue Regel fehlt', 'src/ai/maske.js', 'export function beschriftungVerdecken(t, merke, bekannt = null, artVon = () => \'NAME\') {', 'export function beschriftungVerdecken(t, merke, bekannt = null, artVon = () => \'NAME\') { return t;'],
   [R, 'beschriftete Namen: läuft nur nach den anderen Regeln', 'src/ai/maske.js', "if (!alt && art !== 'datei') t = beschriftungVerdecken(t, merke, istBekannterName, (w) => werte.find((x) => x.wert === w)?.art ?? 'NAME');", ';'],
@@ -131,13 +131,14 @@ const ALLE = [
   [P, 'senkrechte Schrift wieder waagerecht gerechnet', 'assets/pruefer-anhang.js', 'var rx = breit ? t[0] / breit : 1, ry = breit ? t[1] / breit : 0, hx = hoch ? t[2] / hoch : 0, hy = hoch ? t[3] / hoch : 1;', 'var rx = 1, ry = 0, hx = 0, hy = 1;'],
 ];
 const DATEI = 2, FAELLE = ALLE.filter((f) => !nurInDerApp(WURZEL, f[DATEI]) || auslassen(f[1]));
-async function fall([probe, name, datei, alt, neu, anzahl = '6000']) {   // anzahl: Texte im Zufallsvergleich; der langsame Fall braucht nur die langen
+async function fall([probe, name, datei, alt, neu, anzahl = '6000']) {
+  const stellen = [alt].flat(), dafuer = [neu].flat();   // anzahl: Texte im Zufallsvergleich; der langsame Fall braucht nur die langen
   const ziel = mkdtempSync(join(tmpdir(), 'blp-gp-ue-'));
   try {
     cpSync(WURZEL, ziel, { recursive: true, filter: (q) => { const r = q.slice(WURZEL.length + 1); return !AUSLASSEN.has(r) && !AUSLASSEN.has(r.split('/')[0]) && !r.startsWith('assets/discovery/'); } });
     const pfad = join(ziel, datei), text = readFileSync(pfad, 'utf8');
-    if (text.split(alt).length !== 2) return [false, `  ? „${name}“: Stelle nicht genau einmal gefunden — Gegenprobe veraltet`];
-    writeFileSync(pfad, text.replace(alt, () => neu));
+    if (stellen.some((a) => text.split(a).length !== 2)) return [false, `  ? „${name}“: Stelle nicht genau einmal gefunden — Gegenprobe veraltet`];
+    writeFileSync(pfad, stellen.reduce((t, a, i) => t.replace(a, () => dafuer[i]), text));
     const skript = probe === V ? join(WURZEL, 'tests/vergleich_maske.mjs') : probe === R ? join(ziel, 'tests/run.mjs') : join(WURZEL, `tests/${probe}.mjs`);
     const r = await new Promise((ok) => { let aus = ''; const k = spawn(process.execPath, probe === V ? [skript, anzahl, '2'] : [skript], { env: { ...process.env, BLP_WURZEL: ziel } }); const u = setTimeout(() => k.kill('SIGKILL'), probe === V ? 420000 : 180000);
       k.stdout.on('data', (d) => { aus += d; }); k.stderr.on('data', (d) => { aus += d; }); k.on('close', (status) => { clearTimeout(u); ok({ status, aus: aus.replaceAll(ziel, '') }); }); });

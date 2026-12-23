@@ -1,11 +1,11 @@
 {
  "pro": "lausiklauskn-png/BookLedgerPro",
- "proCommit": "4b9e9f0c09c8be6509d7bb7df16887e44a5b739b",
+ "proCommit": "847d14a041760a3d051452b5dea9810f68f3a2f4",
  "nachgezogenAm": "2026-12-23",
  "regeln": 6,
  "anzahl": 805,
  "umgeschrieben": 98,
- "baumHash": "595259cf3e7c61d41daa4d9690678e3d3a1b95660240ed6a2d0ef2a5a1e31068",
+ "baumHash": "7426203b0e9d7aa6c6e337e35871c24734c7bb96e9fb7bf967e2363bacea7423",
  "dateien": [
   {
    "pfad": ".gitattributes",
@@ -2833,7 +2833,7 @@
   },
   {
    "pfad": "tests/gegenprobe_uebertrag.mjs",
-   "sha256": "9f1abf0e94dd8cc390370b9157eab9114de732e6857f712063916aef068890fb"
+   "sha256": "ae759f666bd0e76e94853b61cceab3f7469766c7263554d329c4e43ba999353b"
   },
   {
    "pfad": "tests/hilfe_app.mjs",
@@ -2861,7 +2861,7 @@
   },
   {
    "pfad": "tests/run.mjs",
-   "sha256": "79d41cacb8a2e5568579309315230a78f7cffc93c344de3c60dac40d3666e57f"
+   "sha256": "5e10287512cbd04af5b47d46fe277e3a85ca377ff7f071fd7c39f4e9d0132daa"
   },
   {
    "pfad": "tests/smoke_a5_antwortpfad.mjs",
