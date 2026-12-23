@@ -2,7 +2,7 @@
 
 # BookLedger Basic — Sitzungs-Anker
 
-**Nachzug 2026-12-23 (Pro 0.1.32, #525; Regeln Fassung 6; ENTWURF):** vorbereitet auf dem Stand `847d14a` des noch offenen Pro-PR; **vor dem Merge auf den Pro-main-Commit von 0.1.32 neu nachziehen**
+**Nachzug 2026-12-23 (Pro 0.1.32, #525; Regeln Fassung 6):** Stand `299ec57` (Pro-main); gemergt wird erst nach der Veröffentlichung von Pro 0.1.32, durch die Leitung
 (`node tools/pro-nachziehen.mjs --pro ../BookLedgerPro`). `sw.js` v330 (Vorrat `blpb-`). Für die PWA wirksam: **KI-Maske** erkennt Namen hinter Beschriftung und Anrede in viel mehr Schreibweisen, die Regeln von 0.1.31 laufen als
 Sicherheitsnetz mit, lange Listen in Sekunden; **Angebotsplaner** sendet an die KI nur noch durch die Maske mit allen Stammdaten, im eigenen Fenster gar nicht; Mikrofon geht bei frühem Stopp sicher aus; Lesekern Fassung 3, nach
 einem Ausfall von „Genau“ liest „Schnell“ bis zum Neustart. Nicht wirksam: Windows-Startskript, Maven-Spiegel, Prüfsummenliste. Regel 8 neu: zwei Sätze der Brücke (`apps/blp-bruecke.js`) nennen BookLedger Basic.
