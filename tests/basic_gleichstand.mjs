@@ -42,7 +42,9 @@ ok('SBKIM-Schublade bleibt die des Knotens (bookledgerpro-sbkim) — derselbe Kn
 const man = JSON.parse(lies('manifest.webmanifest'));
 ok(`Manifest: name „${BASIC_NAME}", start_url/scope ./ (Kennung = eigene Pages-Adresse)`, man.name === BASIC_NAME && man.start_url === './' && man.scope === './' && !man.id, JSON.stringify([man.name, man.short_name, man.id]));
 ok('sbkim/ und src/sbkim/ werden nicht umgeschrieben (eigene Identität, bis Klaus neu signiert)', !wirdUmgeschrieben('src/sbkim/signal.js') && !wirdUmgeschrieben('sbkim/siegel-inhalt.js') && lies('src/sbkim/signal.js').includes("node: 'BookLedgerPro'"));
-ok('apps/ und assets/wfpdf/ bleiben byte-1:1 (nicht umgeschrieben)', !wirdUmgeschrieben('apps/blp-bruecke.js') && !wirdUmgeschrieben('assets/wfpdf/scanner.js'));
+ok('die Apps unter apps/ und assets/wfpdf/ bleiben byte-1:1 (nicht umgeschrieben)', ['apps/calculate/assets/app.js', 'apps/calculate/index.html', 'apps/needs/index.html', 'apps/blp-thema.css', 'assets/wfpdf/scanner.js'].every((p) => !wirdUmgeschrieben(p)));
+{ const b = lies('apps/blp-bruecke.js'), zeilen = b.split('\n').filter((z) => z.includes(BASIC_NAME));   // Regel 8: genau zwei Sätze an den Nutzer
+  ok('Brücke: nur die zwei Sätze an den Nutzer nennen BookLedger Basic, der Vertrag (?uebernahme= an BookLedgerPro) bleibt', zeilen.length === 2 && zeilen.every((z) => /Es geht nichts hinaus/.test(z) && !z.includes('BookLedgerPro')) && b.includes('BookLedgerPro/?uebernahme=')); }
 
 console.log('— Regeln selbst (rein)');
 ok('Pro-Verbund behält seine Appkennungen und Schreiberbestätigung', basicUmschreiben('src/x.js', "const APPS = ['familienakte', 'bookledgerpro'];\nif (e.schreiber !== 'bookledgerpro' || m.ziel !== 'bookledgerpro') throw Error();") === "const APPS = ['familienakte', 'bookledgerpro'];\nif (e.schreiber !== 'bookledgerpro' || m.ziel !== 'bookledgerpro') throw Error();");
@@ -81,6 +83,7 @@ ok('Gradle-Wiederholung der Android-CI (tools/ci/) bleibt draußen', nichtKopier
 
 // Fassung 5 (22.12.2026): Browser-Proben in der CI ohne den Ordner windows/
 { const ci = lies('.github/workflows/ci.yml');
+  ok('Zufallsvergleich der KI-Maske braucht keine package.json (die hat nur Pro)', !lies('tests/vergleich_maske.mjs').includes('package.json'));
   ok('CI holt Playwright ohne windows/, jede Regel hat gegriffen', CI_REGELN.every(([alt, neu]) => !ci.includes(alt) && ci.includes(neu)) && !/--prefix windows|windows\/node_modules/.test(ci));
   const fehlt = [...ci.matchAll(/node ((?:tests|tools)\/[\w.-]+\.mjs)/g)].map((m) => m[1]).filter((f) => !existsSync(join(WURZEL, f)));
   ok('jede Datei, die die CI aufruft, ist da', !fehlt.length, fehlt.join(', ')); }
