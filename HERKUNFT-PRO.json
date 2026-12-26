@@ -1,11 +1,11 @@
 {
  "pro": "lausiklauskn-png/BookLedgerPro",
- "proCommit": "8354a445b7b8954e91138fb6a9addfc537dca5f8",
- "nachgezogenAm": "2026-12-23",
+ "proCommit": "8c886677d1a01feb70358f33da0823cb166f54e2",
+ "nachgezogenAm": "2026-12-26",
  "regeln": 7,
- "anzahl": 827,
+ "anzahl": 840,
  "umgeschrieben": 107,
- "baumHash": "22cbcd6be2eb869881c7d1e1316be2eda9a73408759e72b91ce35de7b44407fc",
+ "baumHash": "0f64c475383d85f942d336c9bbf248760c12d3cc718aa8e14bd8d52a234502c4",
  "dateien": [
   {
    "pfad": ".gitattributes",
@@ -13,7 +13,7 @@
   },
   {
    "pfad": ".github/workflows/ci.yml",
-   "sha256": "e0eb33fab871f2f825717f4abc3c76eb27063dcbffdb78540f813ff4230e1912"
+   "sha256": "ba2249e7d977cbfc94d2ad61e3ef752f3d4c738ff36a2fca226f7f3229874ad5"
   },
   {
    "pfad": ".gitignore",
@@ -633,7 +633,7 @@
   },
   {
    "pfad": "assets/app.css",
-   "sha256": "7922b1a69ca02b8a47745861b489bf2c281505a5397743f0dd85f0a1efc4ecc1"
+   "sha256": "68e8bec46b166cf93ec10e0dbe0f299326d6055b53b5d549e8ac40ad3c7db1ec"
   },
   {
    "pfad": "assets/blp-icons.svg",
@@ -1161,7 +1161,7 @@
   },
   {
    "pfad": "docs/STUNDENNACHWEIS.md",
-   "sha256": "91ab919e969038c3c62ca5fec82c844ea6cd264acd4a1c20c24a69a42df0de30"
+   "sha256": "25d931d802f27041d322af19ce5587dd6dd7158712cb90693526ba15963f845e"
   },
   {
    "pfad": "docs/TESTDATEN.md",
@@ -1486,6 +1486,30 @@
   {
    "pfad": "docs/design/rechtliches-2026-12-23/vorher.webp",
    "sha256": "4d6f2d8971bb08d8ad9fe3184a87515e3e660743b890d09398b75f35a9886aca"
+  },
+  {
+   "pfad": "docs/design/suche-2026-12-25/angebot-1280.png",
+   "sha256": "1c1ec0cee68e5fd57dae0c2a6b776c5e497c6f32365db45e10a729dfa7c77941"
+  },
+  {
+   "pfad": "docs/design/suche-2026-12-25/angebot-360.png",
+   "sha256": "507b54e7ac11f0934df85d0d2c09e01d2b5f191c70fbc6d3916f8cc1035a9160"
+  },
+  {
+   "pfad": "docs/design/suche-2026-12-25/automatisch-1280.png",
+   "sha256": "d8af0e63c3bd619ed54a5e7530d1cd54d706dc9fe793c82ba222c6f48e0864ea"
+  },
+  {
+   "pfad": "docs/design/suche-2026-12-25/automatisch-360.png",
+   "sha256": "1bd45aa3d5d73e46269c3f5ba1e9d35965f22169f13d5c779066579b7d4e659f"
+  },
+  {
+   "pfad": "docs/design/suche-2026-12-25/selbst-1280.png",
+   "sha256": "420628e0a96f966e21393bbfd3557fcc14c711285736aeede113a2ba3e67b58c"
+  },
+  {
+   "pfad": "docs/design/suche-2026-12-25/selbst-360.png",
+   "sha256": "99a3ce1e92424685ddd2a81b44054694f5b82177fa589fcf5c4947525f5bbbb0"
   },
   {
    "pfad": "docs/design/umbau-2026-10-26/README.md",
@@ -1997,7 +2021,7 @@
   },
   {
    "pfad": "src/core/db.js",
-   "sha256": "eff402bf699d2b9e1e49f4a6cf3263975a3f6e20d3358ca572cff1c42d4e04af"
+   "sha256": "c851886b0b255e4ff264e94c28bf150c9ba5b15d32b5da5151d751d322b57ff2"
   },
   {
    "pfad": "src/core/durability.js",
@@ -2129,7 +2153,7 @@
   },
   {
    "pfad": "src/domain/belegsuche.js",
-   "sha256": "6d01686bf57e2f055f9a64ca1efdc4ff41b3dc763fe87d52445cebe0890911b9"
+   "sha256": "a1ac666e8294eb16ead4ea105ccdda1bc7e974e4ff3b2601e1a598b99eeba884"
   },
   {
    "pfad": "src/domain/berichte.js",
@@ -2173,7 +2197,7 @@
   },
   {
    "pfad": "src/domain/documents.js",
-   "sha256": "7bcbbf081d7d49ce820c2dee0a84663139b7f361a5a0bb64c4572b848c2dc25a"
+   "sha256": "e0e15f188f4627af03dfb69ec55b88d7aa7a80450b9e73d823e100173dc05c07"
   },
   {
    "pfad": "src/domain/eingangsverzug.js",
@@ -2389,7 +2413,7 @@
   },
   {
    "pfad": "src/domain/tresorordner.js",
-   "sha256": "4e48bc46dd88a7e5ecdbfb43be47f6de9226fac65ffcb9931122d6d02ecea5a1"
+   "sha256": "7d215f12d1fa26c308174e7d33bd1b87764511302c1aaddb983bc1c8cd1d985f"
   },
   {
    "pfad": "src/domain/ueberall.js",
@@ -2461,7 +2485,7 @@
   },
   {
    "pfad": "src/sbkim/embed.js",
-   "sha256": "7ce0b6dfa3178d33eecef104e75ee786b5c9c77546191faadf8934fbd8e7034c"
+   "sha256": "72476418a25bc51a8dd7183844a5a5793171639ab4160157a1d4161c632d3cb6"
   },
   {
    "pfad": "src/sbkim/hybridSearch.js",
@@ -2509,7 +2533,7 @@
   },
   {
    "pfad": "src/state.js",
-   "sha256": "ded369357c71c11a511cf68c70d5d9266020f68a8163000cb7649af6f40cb054"
+   "sha256": "791884fec0c2438602b18df3c65b97036e65547a984d52d2f3810d884bd7460f"
   },
   {
    "pfad": "src/ui/belegDialoge.js",
@@ -2545,7 +2569,7 @@
   },
   {
    "pfad": "src/ui/i18n.js",
-   "sha256": "66c7528d1e39187d07317a73f318d260d33cf094bd96871f1fe8567e6f51703d"
+   "sha256": "88de9892363a98b3d7e7930c0d68648d7e7666d13eabb9ed0766b53b7302f5ad"
   },
   {
    "pfad": "src/ui/icons.js",
@@ -2613,7 +2637,7 @@
   },
   {
    "pfad": "src/ui/spracherkennung.js",
-   "sha256": "321c02725f9e8ef8a60a98a650f679de9d0fa4a737fd7eff662428d1aaf6e25c"
+   "sha256": "a27e656aa11f660d138522b782d073b14559c7ce12ce1f8ba4b7a69d8eb233f4"
   },
   {
    "pfad": "src/ui/stapelLesen.js",
@@ -2641,7 +2665,7 @@
   },
   {
    "pfad": "src/ui/updateFahne.js",
-   "sha256": "7f33d38ac54a9f5d18d82b3b225fa0bee7c8270f7629f4b57b93f1f7971869c5"
+   "sha256": "78d31696f7cc32d564cac99c81deb97755b7ec67064084e42d16d0ff76a68790"
   },
   {
    "pfad": "src/ui/verbundKarte.js",
@@ -2681,7 +2705,7 @@
   },
   {
    "pfad": "src/ui/views/documents.js",
-   "sha256": "67a32de1c3c1548b00856f754508d667cfa65b6bf89a514b9b49259629294e63"
+   "sha256": "42d8a3857b8efdf02bfaf2ca7468649c89ae5ed7f1bb6964770e6ab0e8146810"
   },
   {
    "pfad": "src/ui/views/employees.js",
@@ -2729,7 +2753,7 @@
   },
   {
    "pfad": "src/ui/views/sbkimsuche.js",
-   "sha256": "0340b57b9fca4408cb069fbd1cbec8ca0e4101e0f046fe8251df5ac04947f6c1"
+   "sha256": "f11459c545b0067cfeabbb1baacb68c0227a8b1facfa2b04793f793af5da8501"
   },
   {
    "pfad": "src/ui/views/selbsttest.js",
@@ -2754,6 +2778,18 @@
   {
    "pfad": "src/ui/woLiegtWas.js",
    "sha256": "bf3d37e95a5ec4c0aa5e543ff2a4739af6bf043a5eef5a2c1ca045b3ddad21e4"
+  },
+  {
+   "pfad": "src/vendor/alltagswoerter/HERKUNFT.json",
+   "sha256": "f9bfc19058c8d35ef61c132f125f95c0610578235f961f59802c3fa927291010"
+  },
+  {
+   "pfad": "src/vendor/alltagswoerter/alltagswoerter.js",
+   "sha256": "2d452322ae6968a0ef574c1014be31c9895083a0461161b86f25e98ef39e3ae1"
+  },
+  {
+   "pfad": "src/vendor/alltagswoerter/alltagswoerter.ts",
+   "sha256": "9bdbdd0835ba10499d1360c6ef0438506016c35739c577f6aab45dbfc4fbf477"
   },
   {
    "pfad": "src/vendor/maskenkern/HERKUNFT.json",
@@ -2817,7 +2853,7 @@
   },
   {
    "pfad": "sw.js",
-   "sha256": "bc3e81818e859552d8ab5ef75c5ba4d984702ab6bedc992543388e7ccdf5973d"
+   "sha256": "b2daf7ff7f45839cc4ddc5c37824a3f4089d3bcadd68ac9bae9ea31865c3a6e7"
   },
   {
    "pfad": "tests/daten/Testbild-versteckte-Anweisung.png",
@@ -2856,12 +2892,16 @@
    "sha256": "879f0088c7c5743b19ecba9c71166e968b9c69e7440e2642f03b29f613f5f00f"
   },
   {
+   "pfad": "tests/gegenprobe_suche_wahl.mjs",
+   "sha256": "fc04a609e99e5dcd92cd2ddcf354b8dffee5fd67d1b2ada02c0bf30cb51b7e29"
+  },
+  {
    "pfad": "tests/gegenprobe_testmodus.mjs",
    "sha256": "7abedf744fbf9eff6ddf0f0327963dd46c103f9dd4ac30b65413695087adafb1"
   },
   {
    "pfad": "tests/gegenprobe_tresorordner.mjs",
-   "sha256": "536284b7c01ba88430d6d4414a860d12af8071dc2caa7b706f0180fa03482d6c"
+   "sha256": "e7fe089b0fd5f1d9c3571e6eaccf3782ff22f9787bdbc3feb201f51008271665"
   },
   {
    "pfad": "tests/gegenprobe_uebertrag.mjs",
@@ -2933,7 +2973,7 @@
   },
   {
    "pfad": "tests/run.mjs",
-   "sha256": "f7aec0ed8bd1e8da7948139be483f7bc58ab98a1a1e4b95c13346787b82e71c6"
+   "sha256": "1418fcd1a533e45591d1fe17958c28c3c5fdfd5e311589a4709be719948fc0ec"
   },
   {
    "pfad": "tests/smoke_a5_antwortpfad.mjs",
@@ -3012,6 +3052,10 @@
    "sha256": "bedb0405ade0bef2b144b137b9fdb691784033d23c2a3a837da941d4f6506547"
   },
   {
+   "pfad": "tests/smoke_frage_auswahl.mjs",
+   "sha256": "fc61f6bff09650d711c5bda85b9ba5ae50be0c98ed98fde3796f56d9578219a9"
+  },
+  {
    "pfad": "tests/smoke_genau_haengt.mjs",
    "sha256": "02107e6ec252d5ce1c0218396b63d7ef24673460114e2e10e6bec68c6861193a"
   },
@@ -3065,7 +3109,7 @@
   },
   {
    "pfad": "tests/smoke_rechtliches.mjs",
-   "sha256": "eef93b405161019b7791229cfb3ad780e681e03dba34b0f75958f0a9613f797a"
+   "sha256": "fbc15d3c3b390db386f904a9aedb817def2a3a8df05dddcec13b944aa222d385"
   },
   {
    "pfad": "tests/smoke_scanner.mjs",
@@ -3090,6 +3134,10 @@
   {
    "pfad": "tests/smoke_steuer.mjs",
    "sha256": "e464f1a5acb32d0b48fa21f4bfc35125e3a077957d87596c47f6c574e5781145"
+  },
+  {
+   "pfad": "tests/smoke_suche_wahl.mjs",
+   "sha256": "4e326dbf8e081b2a46ba25380d45cf272d5f12ee84b09687278a1810fb1e5389"
   },
   {
    "pfad": "tests/smoke_tagesabschluss.mjs",
@@ -3166,6 +3214,10 @@
   {
    "pfad": "tests/vergleich_maske.mjs",
    "sha256": "d0179d9055f639e358aab54895307efa928a955c36b5c091e9386be467b0508a"
+  },
+  {
+   "pfad": "tools/alltagswoerter-nachziehen.mjs",
+   "sha256": "2eb46035ca447b28b551a428e9b419786bd996a32e1b1d6c168520a5bc6b140e"
   },
   {
    "pfad": "tools/apps-nachziehen.mjs",
@@ -3313,7 +3365,7 @@
   },
   {
    "pfad": "version.json",
-   "sha256": "f7971419c188f8715110ec54681f251d1ef0ddfc75470c3bba89742de9788292"
+   "sha256": "f39f16eea61d4637deb61c6f1443ea63d5e35ce50c3a0bf54c3b50744db855f3"
   }
  ]
 }
