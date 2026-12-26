@@ -2,6 +2,11 @@
 
 # BookLedger Basic — Sitzungs-Anker
 
+**Nachzug 2026-12-26 (Pro 0.1.35, #532; Regeln weiter Fassung 7):** Stand `8c88667` (Pro-main); gemergt wird erst nach der Veröffentlichung von Pro 0.1.35, durch die Leitung. 840 Dateien, 107 Umschreibungen; `sw.js` v333 (Vorrat `blpb-`).
+Für die PWA wirksam, nur die **Belegsuche**: Alltagswörter („Krankschreibung“ findet die Arbeitsunfähigkeitsbescheinigung; Wortliste `src/vendor/alltagswoerter/` byte-gleich mit Pin aus der Familienakte, nie von Hand) · „ich suche meine …“ zählt nicht als Suchwort · das Papier
+selbst steht vor einem, das es nur erwähnt · Einordnen nach Bedeutung wählbar, „Selbst“ (ab Werk) oder „Automatisch“ · das Modell wird nie ungefragt geladen. `src/ai` und `src/netz` unverändert. Neuer CI-Job `belegsuche`.
+`basic_gleichstand` 40 · `run.mjs` 3702/0 · `smoke_suche_wahl` 27 · `smoke_frage_auswahl` 12 · `smoke_belegsuche` 18 · `smoke_belegliste` 23 · `smoke_frage` 18 · `smoke_updatefahne` 34 · `smoke_rechtliches` 28. ⚠ Nicht am Tablet; ohne Eintrag in der Wortliste liegt ein einzelnes Alltagswort nicht sicher vorn.
+
 **Nachzug 2026-12-23, dritter (Pro 0.1.34, #529; Regeln weiter Fassung 7):** Stand `8354a44` (Pro-main); gemergt wird erst nach der Veröffentlichung von Pro 0.1.34, durch die Leitung. 827 Dateien, 107 Umschreibungen; `sw.js` v332 (Vorrat `blpb-`).
 Für die PWA wirksam: **Rechtliches in den Einstellungen, keine Fußzeile** (vor der Anmeldung nur die kleine Zeile „Impressum · Datenschutz“; auch im Angebotsplaner und in der Bedarfsanalyse) · letzter Knopf jeder Seite frei · **KI-Maske** verdeckt mehr (Geburtstage neben bekannten Namen, zweiter Name vor einem Posten, Anschriften ohne
 Straßenwort) · Angebotsplaner zeigt bei unklaren Zeilen wieder den echten Namen · „Stapel prüfen“ mit weniger Resten (`pro-pdf-rein` Fassung 9, einzelne können bleiben). Der Lesekern-Vorrat heißt nach dem Inhalt (`blpb-lesekern-81a95e8b9e83`) und zieht um, „Genau“ lädt nicht neu. Nicht wirksam: `TastenStreifen` (Android).
