@@ -1,11 +1,11 @@
 {
  "pro": "lausiklauskn-png/BookLedgerPro",
- "proCommit": "9dc36c28f193240a76acd835097e52e37e37058b",
+ "proCommit": "b2c2ff7d7487025de12b910040347fd5a80b58ae",
  "nachgezogenAm": "2026-12-28",
  "regeln": 7,
  "anzahl": 874,
  "umgeschrieben": 114,
- "baumHash": "4b4ea36360c8d0697cb3c05892b2faace581ea51c5d87854a340fc0b03173cc6",
+ "baumHash": "1cdd3296b3a198534757065ce511ef73fcd92ca8b368f3c64dd86aaf9d92fa9d",
  "dateien": [
   {
    "pfad": ".gitattributes",
@@ -2581,7 +2581,7 @@
   },
   {
    "pfad": "src/ui/i18n.js",
-   "sha256": "84ddd2a6c0dc5299c5bbd69744a75a635d29c0efc8aaa3250c638e71cc475488"
+   "sha256": "0c52ae251341596271fc2d492f03b7373268728c946347a44568d5983a665c99"
   },
   {
    "pfad": "src/ui/icons.js",
@@ -2749,7 +2749,7 @@
   },
   {
    "pfad": "src/ui/views/network.js",
-   "sha256": "9e2d04d691bfa635d55718068ba1a9b1c8f7d89679f54d343b5520d9d0d119f4"
+   "sha256": "c4d3500908c51ed2d51d523567c5dfb1274136ac49f8e0c8974899de308cd4ff"
   },
   {
    "pfad": "src/ui/views/orders.js",
@@ -3089,7 +3089,7 @@
   },
   {
    "pfad": "tests/run.mjs",
-   "sha256": "a97e80c5c74be642ac02a61870d167a0de18135be649b090e3e5048862a204f9"
+   "sha256": "a6b8ef7500054a74ff17ecbe7cc17effc8cd96ad9db62fec68210a710095a54d"
   },
   {
    "pfad": "tests/smoke_a5_antwortpfad.mjs",
@@ -3309,7 +3309,7 @@
   },
   {
    "pfad": "tests/smoke_umbau13.mjs",
-   "sha256": "d6e2d090acd83523c04391be924785fe6d111b276c381dfed01a29b8672a9931"
+   "sha256": "664ddc8f0abd6434a78780257630c771aee753552500a689e5284ef9e045a0f8"
   },
   {
    "pfad": "tests/smoke_umbau4.mjs",
