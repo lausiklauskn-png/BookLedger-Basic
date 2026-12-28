@@ -1,11 +1,11 @@
 {
  "pro": "lausiklauskn-png/BookLedgerPro",
- "proCommit": "a587a5a850fedd273ce1a40d75978d1e0baa9f33",
+ "proCommit": "9dc36c28f193240a76acd835097e52e37e37058b",
  "nachgezogenAm": "2026-12-28",
  "regeln": 7,
- "anzahl": 872,
- "umgeschrieben": 112,
- "baumHash": "5f8626d72d5d534d50de8e377db04ff01c03359219cb5f995d623e2bcbf6577f",
+ "anzahl": 874,
+ "umgeschrieben": 114,
+ "baumHash": "4b4ea36360c8d0697cb3c05892b2faace581ea51c5d87854a340fc0b03173cc6",
  "dateien": [
   {
    "pfad": ".gitattributes",
@@ -13,7 +13,7 @@
   },
   {
    "pfad": ".github/workflows/ci.yml",
-   "sha256": "b3be2cf3382c337fbcccd206b367da887d4fa9e49b3ce762d381a4721e7ad260"
+   "sha256": "5d76ea0aa8deb43bb2a54337c0d5031c34cbdceda782e4f93aa4a1ffac6459e5"
   },
   {
    "pfad": ".gitignore",
@@ -633,7 +633,7 @@
   },
   {
    "pfad": "assets/app.css",
-   "sha256": "7896d225bd1baaa64da48dcc5e4a38c71b323bbea00c46c4056694131d570f0c"
+   "sha256": "e5710ec0a03319d60bb50c5bb4a96b5a6cd19d49abef716f660a2f4c909737ce"
   },
   {
    "pfad": "assets/blp-icons.svg",
@@ -1049,7 +1049,7 @@
   },
   {
    "pfad": "datenschutz.html",
-   "sha256": "fa2d7e14dd963afc1f6a34520ba53b27c35ed61a6d9f053ad1027e5eb7092052"
+   "sha256": "e09812571ed4fd1ddce492dc6728bef6f7a48ad95b0b498b8b06ba4881c518a1"
   },
   {
    "pfad": "docs/ABNAHME_CHECKLISTE.md",
@@ -1749,7 +1749,7 @@
   },
   {
    "pfad": "docs/legal/Datenschutz.md",
-   "sha256": "fbde0186c49c238413b57747b9a94e689425e45a7d89a26e09f46dc670b74460"
+   "sha256": "9fdbc7a67662d6163ed82e63972eac02dd8a4160c730b0fc191262b6230f86b6"
   },
   {
    "pfad": "docs/legal/Verfahrensdokumentation.md",
@@ -1885,7 +1885,7 @@
   },
   {
    "pfad": "sbkim/sbkim-init.js",
-   "sha256": "46ce6ffb6b3b38f480291248e279b8b5d7c033605380197832528fbc4c49905b"
+   "sha256": "9cfb9087f8af29dce68dba1a4f92f9b6fa611ca8e7aaf432ea35ca06fb145c08"
   },
   {
    "pfad": "sbkim/siegel-inhalt.js",
@@ -2425,7 +2425,7 @@
   },
   {
    "pfad": "src/domain/ueberall.js",
-   "sha256": "d8a760dbfff34efcd44d636ad0dd92bc27c3412df026e929414202ac06643866"
+   "sha256": "bdaf9c1df268396a35392b88e1cecccc4124986ac183c0cfda0d4580013d5a32"
   },
   {
    "pfad": "src/domain/uebernahmeExtern.js",
@@ -2513,7 +2513,7 @@
   },
   {
    "pfad": "src/sbkim/netz.js",
-   "sha256": "a4fb6bbca5fd7c872a263489f2fde6bcf2a2094bb05c5ede966f337cf92e0667"
+   "sha256": "304302c18cc33de27b7f2a576e8e520707706cf120d10a5c408ab82547e91f3b"
   },
   {
    "pfad": "src/sbkim/nodeProfile.js",
@@ -2581,7 +2581,7 @@
   },
   {
    "pfad": "src/ui/i18n.js",
-   "sha256": "3cb12a907f69327565b15274ede59c92958dd1e2cd296490a5104ca06946f91e"
+   "sha256": "84ddd2a6c0dc5299c5bbd69744a75a635d29c0efc8aaa3250c638e71cc475488"
   },
   {
    "pfad": "src/ui/icons.js",
@@ -2701,7 +2701,7 @@
   },
   {
    "pfad": "src/ui/views/anleitung.js",
-   "sha256": "cd1a2cf6eed71f59b84493487c6baf4cbdd85be61f6bd58df3ab55ab1bd5d63e"
+   "sha256": "99f29065985d8e6a5c4c6cb7715acc01535728fc3f9d8a73b57379abd5e4c2d2"
   },
   {
    "pfad": "src/ui/views/apps.js",
@@ -2749,7 +2749,7 @@
   },
   {
    "pfad": "src/ui/views/network.js",
-   "sha256": "63c5cd8d733053df09a3328b3b98da4cebe1f2fdd96df68e7e120e98e9ce085b"
+   "sha256": "9e2d04d691bfa635d55718068ba1a9b1c8f7d89679f54d343b5520d9d0d119f4"
   },
   {
    "pfad": "src/ui/views/orders.js",
@@ -2769,7 +2769,7 @@
   },
   {
    "pfad": "src/ui/views/sbkimsuche.js",
-   "sha256": "1f56c5517b8de9231d59913e21033b1f37f4048dc4f885e655ea80a96d49341a"
+   "sha256": "b94da5e4523472d6f109eff8221a89389454a82e0d206f4da0a6b1c179eb5341"
   },
   {
    "pfad": "src/ui/views/selbsttest.js",
@@ -2988,6 +2988,10 @@
    "sha256": "a734c1e271e518bd642e1103e2a743f389ab58df26e9b2ed27547fe7eb4f2282"
   },
   {
+   "pfad": "tests/gegenprobe_netz.mjs",
+   "sha256": "066e5905479844161a3497d780c115a39f141dfbbd3b0192cf6bd88909f8e45a"
+  },
+  {
    "pfad": "tests/gegenprobe_netzbrief.mjs",
    "sha256": "455c44e45d7d9094bbeb396773cfeacc4ec6e6cdd1fbb469cebed687117c2180"
   },
@@ -3085,7 +3089,7 @@
   },
   {
    "pfad": "tests/run.mjs",
-   "sha256": "40bd595d591db6ce4ce3cdb0ec43894f61090f03ebbe59303103be64ffb6be8c"
+   "sha256": "a97e80c5c74be642ac02a61870d167a0de18135be649b090e3e5048862a204f9"
   },
   {
    "pfad": "tests/smoke_a5_antwortpfad.mjs",
@@ -3216,8 +3220,12 @@
    "sha256": "141b7e294f9aef004aa4c64e2f72b6a7f7db3268724980b848afab1b32658c85"
   },
   {
+   "pfad": "tests/smoke_netz_schalter.mjs",
+   "sha256": "9be69964a6f3ff1ea368b987463b74d737d9aa59e1bd11e5bc342270271041a1"
+  },
+  {
    "pfad": "tests/smoke_netzbrief.mjs",
-   "sha256": "7e7652be8f3f90e093af52457476eb43f2887ec8455e55727e6d58263976a3ae"
+   "sha256": "a56ba7309b8775176c068ac30d472f40ed6f5eab2e62e9e1e3e7e6ffa6bbf6a5"
   },
   {
    "pfad": "tests/smoke_ohne_web.mjs",
@@ -3297,11 +3305,11 @@
   },
   {
    "pfad": "tests/smoke_umbau11.mjs",
-   "sha256": "480a72678f86b56650c0d93d50b2229b74d6c3fbaa88d3c6388cb5dad5583c5a"
+   "sha256": "13acf5b69f9c0a5369596976ef813ba66563bbe1228707159c8f1446ee827535"
   },
   {
    "pfad": "tests/smoke_umbau13.mjs",
-   "sha256": "106fd842d4b7706df48a64a5648423161f9ef960708f80a4d8f19f39276ad7de"
+   "sha256": "d6e2d090acd83523c04391be924785fe6d111b276c381dfed01a29b8672a9931"
   },
   {
    "pfad": "tests/smoke_umbau4.mjs",
