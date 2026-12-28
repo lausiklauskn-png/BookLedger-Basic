@@ -1,11 +1,11 @@
 {
  "pro": "lausiklauskn-png/BookLedgerPro",
- "proCommit": "eac9db0244da95d23b978da1ab17a8061330c9bb",
+ "proCommit": "44070bf047edd352634826c2909581ee300ddf5f",
  "nachgezogenAm": "2026-12-28",
  "regeln": 7,
- "anzahl": 860,
+ "anzahl": 865,
  "umgeschrieben": 111,
- "baumHash": "a98e6787a0d3614074ceb1c91d9bed57fac387cd47af1bf2499cdcfec28fc1ca",
+ "baumHash": "196927ff4300cfb2aee1d2ba52ce45004023e5f637accf2a155e7fe78ed5a838",
  "dateien": [
   {
    "pfad": ".gitattributes",
@@ -13,7 +13,7 @@
   },
   {
    "pfad": ".github/workflows/ci.yml",
-   "sha256": "3c75748650b0d469152dfe0a20c9360e0dd4a3e2b8512d8cac212ef0820b0044"
+   "sha256": "05df32e911f205bdf195d59de684c7da420653e8a9aafa6c67af119768302721"
   },
   {
    "pfad": ".gitignore",
@@ -45,15 +45,15 @@
   },
   {
    "pfad": "apps/HERKUNFT.json",
-   "sha256": "cbbb1f5e6ecc6b335c7ca95f9641d72d0e12a6b469b97672ec50af2c88ac3882"
+   "sha256": "42a515df531da8042ae3b842056b539f902fc0ded7f263c836e41e782a3a4491"
   },
   {
    "pfad": "apps/blp-bruecke.js",
-   "sha256": "e75420642d10a208454a918cc098d86754e56a1dbc21dcb65e21c172c0c852ca"
+   "sha256": "c5d89c9a86164cd960358f9a412ed2ce00efd11e649afffcf9c981e9b487cef9"
   },
   {
    "pfad": "apps/blp-thema.css",
-   "sha256": "d1e841fd1e414839129e1eb7a72a46ea79abe718d6701f4eb55d9575a1c7c78b"
+   "sha256": "fc904513bc295a21e67c473117987e3735c0f87c28d69df686aebb98925e352d"
   },
   {
    "pfad": "apps/calculate/assets/app.css",
@@ -237,7 +237,7 @@
   },
   {
    "pfad": "apps/calculate/index.html",
-   "sha256": "cbe11e747180c23d2440bc988bcb23bf50fe11f2df7c140b66cb671c92fa79a4"
+   "sha256": "aa0e96e01b41a95cca0a45c7297a7cd082ec941b505608f7149599c2ca1fdef7"
   },
   {
    "pfad": "apps/calculate/manifest.json",
@@ -553,7 +553,7 @@
   },
   {
    "pfad": "apps/needs/index.html",
-   "sha256": "c885c9099f858b5aa736d765ce75860c10fe85db69c4786283b0810b474ca274"
+   "sha256": "196ff5e2409b1756785d9fdaa4b7c53d5e88155bba35c9dc5a84a072af07b63e"
   },
   {
    "pfad": "apps/needs/manifest.json",
@@ -633,7 +633,7 @@
   },
   {
    "pfad": "assets/app.css",
-   "sha256": "270d355556dc0d903e169dddbb7844a381dce03f77dab06e84e541fe3c6b688b"
+   "sha256": "7896d225bd1baaa64da48dcc5e4a38c71b323bbea00c46c4056694131d570f0c"
   },
   {
    "pfad": "assets/blp-icons.svg",
@@ -888,10 +888,6 @@
    "sha256": "318ecfe84cd47cb3a60a2fcce26766f7eede58627b4e0facb514c4d15e9fd5c1"
   },
   {
-   "pfad": "assets/img/iso-iec.jpg",
-   "sha256": "d9dc2fe6df908b6426d93d61449ac2edd4edcff2c9e3fbb6f7dcd063fe2abd72"
-  },
-  {
    "pfad": "assets/img/og-image.png",
    "sha256": "d441de157aebaa1414e998797ffefd130a2927ee2514a743ddad6e093929e3fc"
   },
@@ -1053,7 +1049,7 @@
   },
   {
    "pfad": "datenschutz.html",
-   "sha256": "c9619f894fe1e545c9fd2ca51f7d691ec46f801b8a9431625dc47ae7a24ffabf"
+   "sha256": "fcaedbf0951089714340980b7ef74a75ee6ca77f9dc188555cd886a72afd0e48"
   },
   {
    "pfad": "docs/ABNAHME_CHECKLISTE.md",
@@ -1109,7 +1105,7 @@
   },
   {
    "pfad": "docs/LOHN.md",
-   "sha256": "4aef97bdacda428b46550482fa3aafc743a91a1de178e635adb3dfbcd8d07ec5"
+   "sha256": "ec6306fc2e7eb4a8e783345590bc755a070c796d9e49dcb3b75faa3332adf50b"
   },
   {
    "pfad": "docs/MAIL-TEILEN.md",
@@ -1177,7 +1173,7 @@
   },
   {
    "pfad": "docs/TRANSPARENZ_ZWISCHENSTAND.html",
-   "sha256": "7ec1cef676f1dfb6c1fb7482bec135bfb00602713f2a000615ac3bb9728bd391"
+   "sha256": "f48c7cec101fe076c6b96e2983169df3c368e74e7b3c9eb0568e448ca9b1a51c"
   },
   {
    "pfad": "docs/TRESORORDNER.md",
@@ -1446,6 +1442,10 @@
   {
    "pfad": "docs/design/SAMMLUNG-DESIGN-2026-10-26.md",
    "sha256": "98f124733b388d38ab9debedafadfbb1286f2be402ca6093de71b5fe80a4bbc7"
+  },
+  {
+   "pfad": "docs/design/TEXTVORSCHLAG-2026-12-28.md",
+   "sha256": "9e2620950c295457b91379d0f7e5334cc576840dcb80fdf3d16126fcfb827576"
   },
   {
    "pfad": "docs/design/WORKFLOW-PDF-EINBINDUNG-PLAN-2026-10-26.md",
@@ -1749,7 +1749,7 @@
   },
   {
    "pfad": "docs/legal/Datenschutz.md",
-   "sha256": "554190ea31e1c33752510917b3022ba760ed57d37ab1f358f7d8f2dbdb031809"
+   "sha256": "bbbd01aea6f9b0c53d8779e4e925ca22a6e616e3b8e552e0aa4de5088a5424f3"
   },
   {
    "pfad": "docs/legal/Verfahrensdokumentation.md",
@@ -1761,11 +1761,11 @@
   },
   {
    "pfad": "impressum.html",
-   "sha256": "d725d34bf15fe79cfcbf40a2f86746066ec6f0fb804538d770ee9467ed95aa24"
+   "sha256": "7a2b044ed897ea5eaf2587559891eec4226b620f91ad0317391130e82fbbf7b2"
   },
   {
    "pfad": "index.html",
-   "sha256": "d3a7750c4d51d9d5ac75edb661a0027a73d6217d2c1317fb32f6e721965d21f6"
+   "sha256": "dcee0af03a50fb4a565f2acf0e31abad70eed74dfb21cea780f3833e15cda70a"
   },
   {
    "pfad": "manifest.webmanifest",
@@ -1929,11 +1929,11 @@
   },
   {
    "pfad": "src/ai/categorize.js",
-   "sha256": "81b8df8aa38a3cab165ceae1b1a12290f80a5efb4587664beacc60c4b68ec129"
+   "sha256": "d9c2ec60ea1a23e48dc454eeeff5d92da44658c8c4cdcbc06cad467474b1e819"
   },
   {
    "pfad": "src/ai/extract.js",
-   "sha256": "d831ba9572281dcfaf2cdaf04b2ede09245c0f2116a8cb969f162f29c3a562a7"
+   "sha256": "bc5349b31c6d435f547805573cb5e0a0e13f7d99bf43bd52e30db9ee968790c2"
   },
   {
    "pfad": "src/ai/fremdsprache.js",
@@ -1993,7 +1993,7 @@
   },
   {
    "pfad": "src/ai/suggest.js",
-   "sha256": "16fd94b3bff19bd5f8b1f7b8a3aafb1d367c1adca5c0395fa8b3122893186143"
+   "sha256": "71d1c5a282485ab79a882f5e142c91d92baa4be42c4fcd86b8b660cc3cdbd5b4"
   },
   {
    "pfad": "src/ai/taxAssist.js",
@@ -2113,11 +2113,11 @@
   },
   {
    "pfad": "src/domain/aufklaerung.js",
-   "sha256": "461b3c7cf41f8adc551ce4db363efaa0128119a61d933905d583ee5c726cc8a4"
+   "sha256": "78791ac65cef287b491e6b097ffbea461bb1009a0a794730f44e459932487ce9"
   },
   {
    "pfad": "src/domain/auszugText.js",
-   "sha256": "0dfdc5d0b36b963f3c56b1efd012f5b2cdd14a05d77da40d6341108063d1801a"
+   "sha256": "991c202b8d0aa2d9187b7643c08a6fa6d4960eb579a6214a2634f0b0ba5b4f04"
   },
   {
    "pfad": "src/domain/backupStrategie.js",
@@ -2125,15 +2125,15 @@
   },
   {
    "pfad": "src/domain/bankCsv.js",
-   "sha256": "5e4487c3c83a994cc47e8fba07c3efd2c965a2e17e88dee089e34a27a5bcfa77"
+   "sha256": "47d5699ed9de83183636eb7cb32bd609f975fbe9c3feae67d6c455d0bae441ce"
   },
   {
    "pfad": "src/domain/bankimport.js",
-   "sha256": "e95848d166ee508b372595791ad0f0c38bbfecf0fe1c25e0240b3455c0bedd64"
+   "sha256": "c35bf53be95a48e345094660894721cf9910a97fcbd01013f6e14bee86b8124d"
   },
   {
    "pfad": "src/domain/bankschema.js",
-   "sha256": "9122f1ea41fda42cf619d866f356f7cc4488bc09f5c335bc6c308ea87559b504"
+   "sha256": "a2ba072f9f1f3ec1d2fc29cf03dabe801c5a7abceefdc4d88878c05d284fb04f"
   },
   {
    "pfad": "src/domain/baukasten.js",
@@ -2145,7 +2145,7 @@
   },
   {
    "pfad": "src/domain/belegPositionen.js",
-   "sha256": "7e449d51fb0edc0395c488f53f4d979ed750257d3447ae5cebb00158f2fde4f6"
+   "sha256": "d33ac7b4ad9dd72c7a70bb5821f26caff08ced5c79e242dabf51883eecb61506"
   },
   {
    "pfad": "src/domain/belegPruefung.js",
@@ -2162,6 +2162,14 @@
   {
    "pfad": "src/domain/besteller.js",
    "sha256": "f48ef1fc182e5abb640789510bf8c6ebfd73fe4364ee982e7b72823e0df1fb23"
+  },
+  {
+   "pfad": "src/domain/betragLeser.js",
+   "sha256": "aa44ad9aa6378d192ebab2a0ba4464a4257dc0aa4852830d2ff23f180e54e487"
+  },
+  {
+   "pfad": "src/domain/betragPruefung.js",
+   "sha256": "d0b2d9716a5fe1024602ce2c9399863636bb85edd70fdbe05a5b9d4d565df8b2"
   },
   {
    "pfad": "src/domain/bilanz.js",
@@ -2221,7 +2229,7 @@
   },
   {
    "pfad": "src/domain/erechnungLesen.js",
-   "sha256": "34a38a48a4d68c54f62cd8648af7ed612a7d2dfe15197810aab266539aa29aaf"
+   "sha256": "7dcd928c5a3e8617a0b83a687763b7cd78ed5cfd2093b28033dd984d271ca959"
   },
   {
    "pfad": "src/domain/export.js",
@@ -2241,7 +2249,7 @@
   },
   {
    "pfad": "src/domain/importworkfloh.js",
-   "sha256": "340d6f350fa1b770e41625c9364b76f9018c00c26b44fdae7f7d26cb89a75a41"
+   "sha256": "c241e29b0ee9dd0d63e352d3969565ef70d7039f2a20bcadcacbc2261411443e"
   },
   {
    "pfad": "src/domain/invoicing.js",
@@ -2301,7 +2309,7 @@
   },
   {
    "pfad": "src/domain/money.js",
-   "sha256": "44d8cd3da2a68010bec34b0c3206ef09ba871a017da7246c593594f1616483a0"
+   "sha256": "46eb8fd0410d577fadc2e7567386d3b0a11a9a82fc2b0a07997a2eeafc532c6b"
   },
   {
    "pfad": "src/domain/nachkalkulation-store.js",
@@ -2373,7 +2381,7 @@
   },
   {
    "pfad": "src/domain/stapel.js",
-   "sha256": "e93a755dd3f3c10a749c165ab3f9cf85874e240b52734eb424bf44c9c0745a49"
+   "sha256": "632b965f7760e764dc3cda387138db2a541608371ba05c55b94e22253e68024b"
   },
   {
    "pfad": "src/domain/startKacheln.js",
@@ -2401,7 +2409,7 @@
   },
   {
    "pfad": "src/domain/tagesabschluss.js",
-   "sha256": "32e5f8826ef04a8348355a1e43aa71a573e92a7e02eac424a2525c8ee2af94b5"
+   "sha256": "cbfd53ca3f2bda65010c72de17e7a0b2bf20b0ffef4db74bcbd61081a0316c13"
   },
   {
    "pfad": "src/domain/taxes.js",
@@ -2485,7 +2493,7 @@
   },
   {
    "pfad": "src/sbkim/embed.js",
-   "sha256": "ca19e30de099683aff2281bff5022286e036c9a344ecd20ad4b5559d3b26ff6c"
+   "sha256": "2a7a36e4a95941623fc0675654d8c83d963353c2ded12f743388cdd43f6cff5a"
   },
   {
    "pfad": "src/sbkim/hybridSearch.js",
@@ -2544,6 +2552,10 @@
    "sha256": "beb79eef5b722cc47bd7763fedd81e2bcbbc565f22fef92ce099efb74ecf29e4"
   },
   {
+   "pfad": "src/ui/betragDurchsicht.js",
+   "sha256": "11c5284e3e95e7647a6e0312b89610860aaea38e40ee3da7ed301c4892f53833"
+  },
+  {
    "pfad": "src/ui/datensicherung.js",
    "sha256": "75d7a56e3e799db81668b7ab81d05b0b30aea6958d6dbbc50d289563d22b0ce7"
   },
@@ -2569,7 +2581,7 @@
   },
   {
    "pfad": "src/ui/i18n.js",
-   "sha256": "b2d05ffe30b4c230ccfa051e65749d46b086931b5a01a8fc05e4e4efd8601d47"
+   "sha256": "73e6930e97b846d76bb86d704d191771df3e700a252fc4ddb65f17313c63840a"
   },
   {
    "pfad": "src/ui/icons.js",
@@ -2577,7 +2589,7 @@
   },
   {
    "pfad": "src/ui/intro.js",
-   "sha256": "dd64c6cc33152fe929ba846a1af13716d7753c13ea6af329dedbf6e290c94ee3"
+   "sha256": "3c2ea0544ad621c6c82c43b317bb00aedd45e5ea0196d8302b5bccc71527281b"
   },
   {
    "pfad": "src/ui/kontoFinden.js",
@@ -2593,7 +2605,7 @@
   },
   {
    "pfad": "src/ui/mikro.js",
-   "sha256": "0c5aeecce9a10bbacfa2e14889ae98791b727f3d575cc2667862e7ac80fd3b11"
+   "sha256": "00a615648e47b1cc24f62064c7e39f07a208821e8a7b31e5777ba9d3922ea46e"
   },
   {
    "pfad": "src/ui/mycel.js",
@@ -2645,7 +2657,7 @@
   },
   {
    "pfad": "src/ui/stapelPruefen.js",
-   "sha256": "911792560397478927e38641d3f19cccf4100e9df41e1f32e35136ac997cc5eb"
+   "sha256": "3cf808e71a7bd95153f16e867b6a85d08ee61c97eaf94cc7802d4c79730dc156"
   },
   {
    "pfad": "src/ui/strich.js",
@@ -2665,11 +2677,11 @@
   },
   {
    "pfad": "src/ui/tresorFund.js",
-   "sha256": "4591c310dd519f22b5cd8c9cd59c192ce0b30ed6a49d688c0039d9d491789622"
+   "sha256": "fc7f0f62bba9750da7131c8b04006ad99e3ba88939ca8c66d8e34f254d525ac8"
   },
   {
    "pfad": "src/ui/updateFahne.js",
-   "sha256": "00ca3b7d8d11889c04e4e6ec4a85a8112beeb7600a1d385dc10ff72e1bd81178"
+   "sha256": "990f85337b71e16744d3c1584da94c65a79a053d8824e295f5bae0d622aed5d5"
   },
   {
    "pfad": "src/ui/verbundKarte.js",
@@ -2709,7 +2721,7 @@
   },
   {
    "pfad": "src/ui/views/documents.js",
-   "sha256": "534884fa69f3f6d6fa1ec62beb7344d96cac4ad73c56338eea05a136c1aee5da"
+   "sha256": "9d78f5ca8d695fd6654a924a243fc7f0427bf1c54298a292da098ea112add77e"
   },
   {
    "pfad": "src/ui/views/employees.js",
@@ -2725,11 +2737,11 @@
   },
   {
    "pfad": "src/ui/views/legal.js",
-   "sha256": "c751636417d260cc5f64d31162e9ab72a34e527832e685c05b0c83c9b367bb0f"
+   "sha256": "40fca68f1b5cf6565d50c42954a15de46038290f93b29c8bcba85b2b11d155ff"
   },
   {
    "pfad": "src/ui/views/lohn.js",
-   "sha256": "9622d4fd9e0ab7ef4f0443702a866fd8b40e36f7584cf582c1ae073ca4fb1918"
+   "sha256": "804cf7e3d122b623b9335de4e26fef4fde1f350df9cbcb495c584f5ba4ba40ac"
   },
   {
    "pfad": "src/ui/views/nachkalkulation.js",
@@ -2757,7 +2769,7 @@
   },
   {
    "pfad": "src/ui/views/sbkimsuche.js",
-   "sha256": "f11459c545b0067cfeabbb1baacb68c0227a8b1facfa2b04793f793af5da8501"
+   "sha256": "1f56c5517b8de9231d59913e21033b1f37f4048dc4f885e655ea80a96d49341a"
   },
   {
    "pfad": "src/ui/views/selbsttest.js",
@@ -2777,7 +2789,7 @@
   },
   {
    "pfad": "src/ui/views/tresorordner.js",
-   "sha256": "ba4ec73a81902185682a0703350169aeac4e22365ee51bb33653c3169a6d8935"
+   "sha256": "a71d441f64bfd39da82e958650764ca76ad3044f8c95dd5269315e0d3030f889"
   },
   {
    "pfad": "src/ui/woLiegtWas.js",
@@ -2857,7 +2869,7 @@
   },
   {
    "pfad": "sw.js",
-   "sha256": "51cdbb3d4f19455cf8456f8f0d2b62902b2077d584fcd4078980c5debbf37456"
+   "sha256": "a27ecb88b4ef3b4eab06506bfb771539198459f259c5ee0d64ddf37f121a8067"
   },
   {
    "pfad": "tests/bestand-0.1.35/BookLedgerPro/Belege/dddc2ba1-5ab2-4543-8c59-1401af208e7b.fpt",
@@ -2940,6 +2952,10 @@
    "sha256": "aae913a8e20a5f084c6f6565eb2b3ec3ab67556f03b457cb3b037b74967f6ba7"
   },
   {
+   "pfad": "tests/gegenprobe_betrag.mjs",
+   "sha256": "e090cb571b539fde9e8fd127d3bef2cf8c91e7a64b3de971276e03bae1bdf5fd"
+  },
+  {
    "pfad": "tests/gegenprobe_handyraender.mjs",
    "sha256": "3c898f4a5adad478db7ab3a29b817eee1a5d22efb0071b3aebb07b2564fef517"
   },
@@ -2961,7 +2977,7 @@
   },
   {
    "pfad": "tests/gegenprobe_suche_wahl.mjs",
-   "sha256": "00a3c6802d75c2c1e5b46342c5efb3f66cd94043d1d1229cdb955d7d8dc622e8"
+   "sha256": "bd9a9634838bcf539f48b2a102c245eb86646fc154cd5d5223458505833b19a5"
   },
   {
    "pfad": "tests/gegenprobe_testmodus.mjs",
@@ -2969,7 +2985,7 @@
   },
   {
    "pfad": "tests/gegenprobe_tresor_befund.mjs",
-   "sha256": "1ca1c5a2b6cd355583d1d92b2a381e2a6b866bb085751ea61df8d2bb65f65e84"
+   "sha256": "0f1a14e8e5a051058f756c3569a921ac8a8e361ac251064b23bd7156e3b558c2"
   },
   {
    "pfad": "tests/gegenprobe_tresorordner.mjs",
@@ -2977,7 +2993,7 @@
   },
   {
    "pfad": "tests/gegenprobe_uebertrag.mjs",
-   "sha256": "18e63b89abe4183b65c0286c8abe013f3072b30937ad5284676d3d49138362a5"
+   "sha256": "6b6a7d201d87fdc95dc6ceaa000bcf679fab46a1fadc49849adcb385cbd9dbaf"
   },
   {
    "pfad": "tests/hilfe_app.mjs",
@@ -3045,7 +3061,7 @@
   },
   {
    "pfad": "tests/run.mjs",
-   "sha256": "b94c222f9dbbf6e345138acd61213611c4fcfbce0c423c9d32852ff06d4ff550"
+   "sha256": "40a3a250ad1371da3a1b7f141a73bfb528a68a5de96982aaccf4392727e7f241"
   },
   {
    "pfad": "tests/smoke_a5_antwortpfad.mjs",
@@ -3100,6 +3116,10 @@
    "sha256": "67631e5ad1b72466cecf9f076a8465208e72a4fc0ca6e1dd5a325a19bcc35dbb"
   },
   {
+   "pfad": "tests/smoke_betrag.mjs",
+   "sha256": "fd5f7015297963bb7c6854a662461e4156abe4308d5f4d0ff9b1c2b977e919bd"
+  },
+  {
    "pfad": "tests/smoke_buchhaltungen.mjs",
    "sha256": "425bec9b3c70b8f3b94a39608c798cbdb503f0e33cee182c6adad3812f2c9c84"
   },
@@ -3145,7 +3165,7 @@
   },
   {
    "pfad": "tests/smoke_ki_richter.mjs",
-   "sha256": "2b06780f357776b804e077636e57a787a12e700c3d258eac41162b6aa55f0c78"
+   "sha256": "fa1c7688d3bbfcdfe43174a76064232bd4fa2f570c991d2272c27eaa748240d2"
   },
   {
    "pfad": "tests/smoke_leiste.mjs",
@@ -3197,7 +3217,7 @@
   },
   {
    "pfad": "tests/smoke_spracherkennung.mjs",
-   "sha256": "538ae3cc1c18ad61df62d0856c9d863fb9d4bd8800385c32e59a0791fdcd2300"
+   "sha256": "2f6ab5962fd6f672e9081c9f39a33671628ba76096c8fa23ba832bc84182ecba"
   },
   {
    "pfad": "tests/smoke_stapel.mjs",
@@ -3237,7 +3257,7 @@
   },
   {
    "pfad": "tests/smoke_tresorfund.mjs",
-   "sha256": "ea9caf6f4b6d67c60248c9e26308ba4cfa002c89e392c9c3f348a30d9209c289"
+   "sha256": "c59940dc57a98bc84876b704961ef975e5b8dd49c6f0158d37b6be5c1c4c0363"
   },
   {
    "pfad": "tests/smoke_tresormails.mjs",
@@ -3245,7 +3265,7 @@
   },
   {
    "pfad": "tests/smoke_tresorordner.mjs",
-   "sha256": "1f3115a4515379fee481ae5cb25def63ea83c922ade9d51e4425545eabc6afc8"
+   "sha256": "a54e9b5d40d06c23867152675b9eaf168eadb446563f7d64ec43a5e010a7e82e"
   },
   {
    "pfad": "tests/smoke_tresorplan.mjs",
@@ -3305,7 +3325,7 @@
   },
   {
    "pfad": "tools/apps-patch.mjs",
-   "sha256": "bf963eee5679b3f82582057e120c09729497deda07bee216c0b97136b5fd5fab"
+   "sha256": "9308409d726e06b20ccdf6f9136399ba5165814c6c9f5efd54932c828ee476c4"
   },
   {
    "pfad": "tools/discovery-nachziehen.mjs",
@@ -3445,7 +3465,7 @@
   },
   {
    "pfad": "version.json",
-   "sha256": "6f73ed047eb0771b4b93530cab53c1a6e0cf980abd4ab816838edb144e435315"
+   "sha256": "7e0312d4432deb5365cb16d54ca1bcd4ac165fc53674d68441df1a5e7c8de3f5"
   }
  ]
 }
