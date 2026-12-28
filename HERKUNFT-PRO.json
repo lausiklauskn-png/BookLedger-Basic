@@ -5,7 +5,7 @@
  "regeln": 7,
  "anzahl": 880,
  "umgeschrieben": 115,
- "baumHash": "5befbc6c15ed5f088e058c142c7b6131e0d5db6fb58663833e8a7a9e16de50b7",
+ "baumHash": "57635510942c08b7ebe6035a65712fb81253ae36e9c6841de58fc3b449ce82ee",
  "dateien": [
   {
    "pfad": ".gitattributes",
@@ -3113,7 +3113,7 @@
   },
   {
    "pfad": "tests/smoke_abrufe.mjs",
-   "sha256": "472ddf24c0bc15b866d0b949ff0b01b4f46e3a533f80c23102ebb235460a3339"
+   "sha256": "a8300898a565551eb22f21c3d44e2452cef2c9d5c338fb748e29833d07d28eef"
   },
   {
    "pfad": "tests/smoke_android_worker.mjs",

@@ -46,7 +46,7 @@ async function app(g) {
   }, PW);
 }
 // Sperren, Neuladen und Wechsel der Buchhaltung beenden nur die Runde; Dateien und Kamera öffnen Fenster des Systems
-const AUSLASSEN = /sperren|abmelden|neu laden$|zur anmeldung|löschen|tests? öffnen|zurücksetzen|An BookLedger-Basic/i;   // „An BookLedger Basic“ verlässt im eigenen Fenster die Seite (im Rahmen fängt es die Brücke ab)
+const AUSLASSEN = /sperren|abmelden|neu laden$|zur anmeldung|löschen|tests? öffnen|zurücksetzen|An BookLedger/i;   // „An BookLedger Basic“ verlässt im eigenen Fenster die Seite (im Rahmen fängt es die Brücke ab)
 /** Drückt jeden sichtbaren Knopf unter `wo` einmal; `stellen` stellt davor jedes Mal den Ausgang her. Felder für Text werden vorher gefüllt. */
 async function alleKnoepfe(g, f, name, wo, stellen, takt = 90) {
   await stellen();
