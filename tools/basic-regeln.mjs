@@ -118,6 +118,8 @@ export function basicUmschreiben(relpath, text) {
     // 5. Trennblatt und neue Schlüssel (Fassung 4) – auch in Knoten-Zeilen der Proben (`_readSpore(...trennblatt...)`)
     z = z.replace(/trennblatt-bookledgerpro\.pdf/g, 'trennblatt-bookledgerbasic.pdf');
     z = z.replace(/\bblpr_(seite_putzen|texterkennung|lesbare_kopie|stapel)/g, 'blpb_$1');
+    // Die Gegenprobe erwartet die rote Zeile der Netz-Probe; dort bleibt der Name (Knoten-Zeile), hier würde er umgeschrieben. Der gemeinsame Anfang passt auf beide.
+    if (relpath === 'tests/gegenprobe_netz.mjs') z = z.replace('/A Öffnen: BookLedgerPro/', '/A Öffnen: BookLedger/');
     const knoten = knotenZeile(relpath, z);
     // 1. Adressen und Pfade (nicht in Knoten-Zeilen der Proben)
     if (!knoten) for (const [re, zu] of URL_REGELN) z = z.replace(re, zu);

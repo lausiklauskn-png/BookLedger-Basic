@@ -8,7 +8,7 @@ import { spawn } from 'node:child_process';
 
 const WURZEL = resolve(dirname(fileURLToPath(import.meta.url)), '..'), INIT = 'sbkim/sbkim-init.js', NETZ = 'src/sbkim/netz.js', UE = 'src/domain/ueberall.js';
 const FAELLE = [
-  { name: 'Netz ab Werk an (Stand 0.1.36)', datei: INIT, erwartet: /A Öffnen: BookLedger-Basic/, alt: 'return window.localStorage.getItem(NETZ_SCHALTER) === "an"; }', neu: 'return window.localStorage.getItem(NETZ_SCHALTER) !== "aus"; }' },
+  { name: 'Netz ab Werk an (Stand 0.1.36)', datei: INIT, erwartet: /A Öffnen: BookLedger/, alt: 'return window.localStorage.getItem(NETZ_SCHALTER) === "an"; }', neu: 'return window.localStorage.getItem(NETZ_SCHALTER) !== "aus"; }' },
   { name: 'ausgeschaltet verbinden die Bausteine trotzdem', datei: INIT, erwartet: /A ausgeschaltet/, alt: 'rel.subscribe = function () { if (!netzAn()) throw new Error(NETZ_AUS_SATZ); return', neu: 'rel.subscribe = function () { return' },
   { name: 'öffentlich lässt sich Antworten einschalten', erwartet: /B öffentlich lässt sich/, teile: [{ datei: INIT, alt: 'return m.network === "eigen" && m.hasPrepareCorpus ?', neu: 'return m ?' }, { datei: NETZ, alt: "!imEigenenNetz() ? 'Geantwortet", neu: "false ? 'Geantwortet" }] },
   { name: 'Belegbestand liegt im gemeinsamen Bestand von Modul 04 (Stand 0.1.36)', datei: UE, erwartet: /C der offene Frageweg/, alt: 'korpus = Array.isArray(liste) ? liste : []; };', neu: 'korpus = Array.isArray(liste) ? liste : []; if (korpus.length) echt.setLocalCorpus(korpus); };' },

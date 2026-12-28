@@ -5,7 +5,7 @@
  "regeln": 7,
  "anzahl": 874,
  "umgeschrieben": 114,
- "baumHash": "3f64c3ffc7a1f23f288e8881944eb2f2b8acaa2247c7854115c92233ba27ff47",
+ "baumHash": "9f9256c816f65602479f07cf23e5a7ca0e976d3f7bcb7b6dbd35d8f1fd35fd44",
  "dateien": [
   {
    "pfad": ".gitattributes",
@@ -2989,7 +2989,7 @@
   },
   {
    "pfad": "tests/gegenprobe_netz.mjs",
-   "sha256": "066e5905479844161a3497d780c115a39f141dfbbd3b0192cf6bd88909f8e45a"
+   "sha256": "412a4ac89f40ae1c363b885a053526bc1bd23341569c40b732b8c1803a919914"
   },
   {
    "pfad": "tests/gegenprobe_netzbrief.mjs",
