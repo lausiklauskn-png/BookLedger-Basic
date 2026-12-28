@@ -2,6 +2,8 @@
 
 # BookLedger Basic — Sitzungs-Anker
 
+**Nachzug 2026-12-28 (Pro 0.1.36, #535; Regeln weiter Fassung 7):** Stand `eac9db0` (Pro-main, veröffentlicht 26.12.2026). 860 Dateien, 111 Umschreibungen; `sw.js` v334 (Vorrat `blpb-`). Für Basic neu: Sprachmodell-Ablage und Mikrofon nie still über Google, Nutzungshinweis; der Tresor-Teil gehört nur zur Pro-App.
+
 **Nachzug 2026-12-26 (Pro 0.1.35, #532; Regeln weiter Fassung 7):** Stand `8c88667` (Pro-main); gemergt wird erst nach der Veröffentlichung von Pro 0.1.35, durch die Leitung. 840 Dateien, 107 Umschreibungen; `sw.js` v333 (Vorrat `blpb-`).
 Für die PWA wirksam, nur die **Belegsuche**: Alltagswörter („Krankschreibung“ findet die Arbeitsunfähigkeitsbescheinigung; Wortliste `src/vendor/alltagswoerter/` byte-gleich mit Pin aus der Familienakte, nie von Hand) · „ich suche meine …“ zählt nicht als Suchwort · das Papier
 selbst steht vor einem, das es nur erwähnt · Einordnen nach Bedeutung wählbar, „Selbst“ (ab Werk) oder „Automatisch“ · das Modell wird nie ungefragt geladen. `src/ai` und `src/netz` unverändert. Neuer CI-Job `belegsuche`.

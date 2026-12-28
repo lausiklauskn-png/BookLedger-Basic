@@ -22,6 +22,8 @@ import { proAusgaenge, proBestaetigung } from '../../core/proVerbund.js';
 import { belegeInsFach } from '../../core/tresorBelege.js';
 import { parseEml } from '../../domain/mailEml.js';
 import { icon } from '../icons.js';
+import { bedeutungGrund } from '../tresorFund.js';
+import { zeile as befundZeile, suchKnopf as befundSuchKnopf } from '../tresorBefund.js';
 
 let _host = null, _zustand = null, _faecher = [], _frage = '', _meldung = '', _teile = null, _laeuft = false;
 const _wahl = new Map();          // 4 · Mehrfach-Übernahme: 'fach|id' → {fach, eintrag}
@@ -155,6 +157,8 @@ function statusKarte() {
     const ersatz = z.ersatz || {};
     kinder.push(el('p', { 'data-tresor-offen': '', text: t('tresor.offen').replace('{ordner}', z.ordner || '') }),
       entsperrtLassenFeld(b, z),
+      z.fachProblem ? el('p', { 'data-tresor-problem': 'fach-schluessel', text: fehlerText(z.fachProblem) }) : null,
+      befundZeile(),   // unlesbares Verzeichnis einer anderen App: ruhige Zeile, sonst leer
       el('p', { class: 'muted small', 'data-tresor-letzte': '', text: letzte.zeit ? t('tresor.letzteSicherung').replace('{zeit}', datum(letzte.zeit)) : t('tresor.nochKeineSicherung') }),
       ersatz.vorhanden ? el('p', { class: 'muted small', text: t('tresor.ersatzDa').replace('{zeit}', datum(ersatz.angelegt)) })
         : el('p', { 'data-tresor-ohne-ersatz': '', text: t('tresor.ersatzFehlt') }),
@@ -192,8 +196,7 @@ function ersatzKarte(teile) {
 
 async function bedeutungsTreffer(frage) {
   if (getSettings().bedeutungssuche !== 'an' || !frage.trim()) return [];
-  let emb = window.__blpEmbedderStub || null;
-  if (!emb) { const m = await import('../../sbkim/embed.js'); emb = await m.loadEmbedder({}); }
+  const emb = await (await import('../../sbkim/embed.js')).embedderWennDa();
   const q = await emb.embedQuery(frage);
   const aus = [];
   for (const f of _faecher) for (const e of f.eintraege) {
@@ -414,6 +417,7 @@ function zeichnen(suchen = false) {
         el('p', { text: `${a.vertrag.name} → ${{ familienakte: 'Familienakte Pro', 'workflow-pdf-pro': 'Workflow PDF Pro', 'private-brain': 'Private Brain Pro' }[a.vertrag.ziel] || a.vertrag.ziel}: ${a.stand === 'im-eingang' ? 'vom Ziel im Eingang bestätigt' : a.stand === 'weitergegeben' ? 'weitergegeben – Zielbestätigung offen' : 'noch offen – Beleg erneut weitergeben'}` }),
         a.entryId ? knopf('Zielbestätigung prüfen', () => tun(async () => { await proBestaetigung(b, a); })) : null,
       ])),
+      befundSuchKnopf(),
     ]));
     const ergebnis = el('div', { 'data-tresor-treffer': '' });
     teile.push(suchKarte(ergebnis));
@@ -430,7 +434,7 @@ function zeichnen(suchen = false) {
           const neu = tr.filter((x) => !schon.has(x.fach + '|' + x.eintrag.id));
           mount(bed, el('div', {}, [el('p', { class: 'muted small', text: t('tresor.bedeutungTreffer').replace('{n}', String(neu.length)) }),
             el('ul', { class: 'tresor-liste' }, neu.map((x) => eintragZeile(_faecher.find((f) => f.fach === x.fach), x.eintrag, '🧠 ' + (x.eintrag.auszug || ''))))]));
-        }).catch(() => mount(bed, el('p', { class: 'muted small', text: t('tresor.bedeutungFehlt') })));
+        }).catch((e) => mount(bed, el('p', { class: 'small', 'data-ohne-modell': e?.code || '', text: bedeutungGrund(e) })));
       }
     }
     // 1 · Neu im Tresorordner: was BookLedger Basic übernehmen kann und noch nicht übernommen hat.
