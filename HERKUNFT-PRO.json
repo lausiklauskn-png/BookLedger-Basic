@@ -1,11 +1,11 @@
 {
  "pro": "lausiklauskn-png/BookLedgerPro",
- "proCommit": "b2c2ff7d7487025de12b910040347fd5a80b58ae",
+ "proCommit": "f73300c5fd362c51ccefc8ea51b4c6f007aeb86d",
  "nachgezogenAm": "2026-12-28",
  "regeln": 7,
  "anzahl": 874,
  "umgeschrieben": 114,
- "baumHash": "1cdd3296b3a198534757065ce511ef73fcd92ca8b368f3c64dd86aaf9d92fa9d",
+ "baumHash": "3f64c3ffc7a1f23f288e8881944eb2f2b8acaa2247c7854115c92233ba27ff47",
  "dateien": [
   {
    "pfad": ".gitattributes",
@@ -1933,7 +1933,7 @@
   },
   {
    "pfad": "src/ai/extract.js",
-   "sha256": "591837568152b6dbfc23719cff1f38982fb44564350bfbdb9c56de33271023da"
+   "sha256": "8b438da69b1ce5ce4d2adc21971ffc9adad104c9ed3d69bf3698c6e30a037a6f"
   },
   {
    "pfad": "src/ai/fremdsprache.js",
@@ -2165,7 +2165,7 @@
   },
   {
    "pfad": "src/domain/betragLeser.js",
-   "sha256": "d2cccc2217e2230f94866a24607e6286457bd10707a5cfa2aa735051e0bdf0fc"
+   "sha256": "30251f61603a6a5b1ef4215aaf1052b42ab8c80c37d6dfb5d255c24c89df69d0"
   },
   {
    "pfad": "src/domain/betragPruefung.js",
@@ -2977,7 +2977,7 @@
   },
   {
    "pfad": "tests/gegenprobe_betrag.mjs",
-   "sha256": "e163fd5cb2554bb63dfef67b935501a2d23026b03dbd0bb05470ad26c78e9580"
+   "sha256": "a259b0cda07f7cb1536b3a87b3ace939d395a6cfc762a5cf8488315089cec824"
   },
   {
    "pfad": "tests/gegenprobe_handyraender.mjs",
@@ -3089,7 +3089,7 @@
   },
   {
    "pfad": "tests/run.mjs",
-   "sha256": "a6b8ef7500054a74ff17ecbe7cc17effc8cd96ad9db62fec68210a710095a54d"
+   "sha256": "087aacf5c7ddd2e989dca026b73db665dfb03dbf9fed9a79172aaa5b08351435"
   },
   {
    "pfad": "tests/smoke_a5_antwortpfad.mjs",
@@ -3345,7 +3345,7 @@
   },
   {
    "pfad": "tests/vergleich_betrag.mjs",
-   "sha256": "66e3262bd7f9a5019b9ecbbc0baa5a5c7bc7fe1a44a446a0b5231fb6d7920081"
+   "sha256": "ab963e4183f9c9234581f51fd0e096b5cd81d8b333b85f7ad0c5f767a095a410"
   },
   {
    "pfad": "tests/vergleich_maske.mjs",
