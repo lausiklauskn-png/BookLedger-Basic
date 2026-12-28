@@ -6816,10 +6816,10 @@ await section('sbkim/: die kopierten Module sind genagelt', async () => {
   //         false → weicht ab; Grund steht daneben. Kein Freibrief, sondern eine
   //                 offene Aufgabe, die sichtbar bleiben soll.
   const KOPIEN = [
-    { datei: '01_storage.js',        sha: '5a5a4bf64dfcc107', kanon: true },
-    { datei: '02_spore.js',          sha: '0cbf0664e2a79f13', kanon: true },
-    { datei: '03_embedding.js',      sha: 'f5d632a551c3563c', kanon: true },
-    { datei: '04_match.js',          sha: '8238b702d0a40755', kanon: true },   // Sage f3947f0, 28.12.2026
+    { datei: '01_storage.js',        sha: '3dc4f59dac4b5aaa', kanon: true },
+    { datei: '02_spore.js',          sha: '97c079cf13ef6ffa', kanon: true },
+    { datei: '03_embedding.js',      sha: '378a9f044c465de7', kanon: true },
+    { datei: '04_match.js',          sha: 'f841282ee86ec608', kanon: true },
     { datei: '05_anastomose.js',     sha: '865cfd97ce64ec40', kanon: true },
     { datei: '05b_nostr_relay.js',   sha: '37eee5b196b3efad', kanon: true },
     { datei: '07_apoptose.js',       sha: '0acdd6ab2d95e131', kanon: true },
@@ -6829,8 +6829,8 @@ await section('sbkim/: die kopierten Module sind genagelt', async () => {
     { datei: '20_schluessel_safe.js', sha: '38404dc0a16d69cb', kanon: false,
       grund: 'hinterher: 14 Zeilen fehlen, keine eigenen Änderungen' },
     { datei: '21_spracheingabe.js',  sha: '020ca26ff52f2ed7', kanon: true },
-    { datei: '23_rendezvous.js',     sha: 'abf84060cfe28908', kanon: true },
-    { datei: '23_rendezvous_ui.js',  sha: '66b2c6b95d27e35c', kanon: true },
+    { datei: '23_rendezvous.js',     sha: '0c33eb50a1b5bb1b', kanon: true },
+    { datei: '23_rendezvous_ui.js',  sha: '088e9bda631ced56', kanon: true },
     { datei: '25_pseudonym.js',      sha: '8c3092babee80b8f', kanon: true },   // Namensvorschläge (2026-10-14)
     { datei: 'noble-secp256k1.js',   sha: '8f3879ca422c4fdf', kanon: true },
   ];
@@ -7287,6 +7287,9 @@ await section('Eingebettete Apps (Klaus 2026-10-26): Patch, Pins, Helfer, Verdra
   ok('istGepatcht erkennt die ungepatchte Quelle als nicht gepatcht', !istGepatcht(muster));
   // Pins: jede Datei unter apps/<app>/ steht mit ihrer SHA-256 in HERKUNFT.json — nicht mehr, nicht weniger
   const herkunft = JSON.parse(_readSpore(new URL('../apps/HERKUNFT.json', import.meta.url), 'utf8'));
+  const SAGE = await import('../tools/sage-nachziehen.mjs'), sagePin = JSON.parse(_readSpore(new URL('../sbkim/HERKUNFT.json', import.meta.url), 'utf8'));
+  ok('SBKIM-Module: an allen drei Stellen gleich dem Pin (Commit aus Sage-Protokol), index.html lädt sie, Modul 01 und 02 kommen zusammen', SAGE.pruefen().length === 0 && /^[0-9a-f]{40}$/.test(sagePin.commit) && Object.keys(sagePin.dateien).join() === Object.keys(SAGE.MODULE).join()
+    && /update: update/.test(_readSpore(new URL('../sbkim/01_storage.js', import.meta.url), 'utf8')) && /storage\.update\(/.test(_readSpore(new URL('../sbkim/02_spore.js', import.meta.url), 'utf8')));
   const alle = (dir, basis) => readdirSync(dir).sort().flatMap((n) => { const p = dir + '/' + n; return statSync(p).isDirectory() ? alle(p, basis) : [p.slice(basis.length + 1)]; });
   for (const app of ['calculate', 'needs']) {
     const e = herkunft.apps[app];
@@ -7297,7 +7300,9 @@ await section('Eingebettete Apps (Klaus 2026-10-26): Patch, Pins, Helfer, Verdra
     const shaOk = gelistet.every((f) => createHash('sha256').update(_readSpore(wurzel + '/' + f)).digest('hex') === e.dateien[f]);
     ok(`${e.name}: ${gelistet.length} Dateien byte-1:1 gepinnt (SHA-256 je Datei, Commit ${e.commit.slice(0, 7)}), keine Datei ohne Pin`, gleich && shaOk && /^[0-9a-f]{40}$/.test(e.commit));
     ok(`${e.name}: kein sw.js, keine tests/tools/docs in der Kopie`, !gelistet.includes('sw.js') && !gelistet.some((f) => /^(tests|tools|docs)\//.test(f)));
-    ok(`${e.name}: Modul 04 ist dieselbe Datei wie im Hauptfenster, sonst keine Abweichung außer index.html`, Object.keys(e.abweichungen).sort().join() === ['index.html', app === 'calculate' ? 'vendor/sbkim/04_match.js' : 'modules/04_match.js'].sort().join() && _readSpore(`${wurzel}/${app === 'calculate' ? 'vendor/sbkim' : 'modules'}/04_match.js`, 'utf8') === _readSpore(new URL('../sbkim/04_match.js', import.meta.url), 'utf8'));
+const erlaubt = Object.entries(SAGE.MODULE).flatMap(([n, orte]) => orte.filter((o) => o.startsWith(`apps/${app}/`)).map((o) => o.slice(`apps/${app}/`.length)));
+    ok(`${e.name}: Abweichungen nur index.html und die SBKIM-Module, und die sind dieselben Dateien wie im Hauptfenster`, Object.keys(e.abweichungen).every((f) => f === 'index.html' || erlaubt.includes(f)) && erlaubt.length === 9
+      && erlaubt.every((f) => _readSpore(`${wurzel}/${f}`, 'utf8') === _readSpore(new URL('../' + SAGE.vorlage(app, f), import.meta.url), 'utf8')));
     ok(`${e.name}: index.html trägt genau die kontrollierte Abweichung (Quelle-SHA vermerkt)`, istGepatcht(_readSpore(wurzel + '/index.html', 'utf8')) && e.abweichungen['index.html'] && /^[0-9a-f]{64}$/.test(e.abweichungen['index.html'].quelle) && e.abweichungen['index.html'].aenderungen.length === 3);   // welche Abweichungen es geben darf, steht in der Zeile darüber
     ok(`${e.name}: Schublade der App unverändert (eigener SBKIM-Knoten bleibt)`, _readSpore(wurzel + '/index.html', 'utf8').includes('window.SBKIM_DB_SUFFIX = "workflow' + (app === 'needs' ? 'needs' : 'calculate') + '"'));
   }
@@ -7412,6 +7417,8 @@ await section('Beträge lesen, 0.1.38: Restzahlung, Kreditlimit, andere Währung
   pruefe('Erstattung als Überschrift', 'Erstattung\nGesamt 115,50 EUR', 11550, /Geld zurück/);
   pruefe('Wir überweisen Ihnen: vielleicht kommt Geld zurück', 'Wir überweisen Ihnen 80,00 EUR', 8000, /Geld zurück/);
   pruefe('Abschläge gesamt und Guthaben: nie sicher', 'Abschläge gesamt 1.000,00\nIhr Guthaben 115,50', 100000, /Geld zurück/);
+  pruefe('Kartenguthaben ausgezahlt: nie sicher (0.1.39)', 'Gesamt 49,90 EUR\nGeschenkkarte Restguthaben ausgezahlt 12,50', 4990, /Geld zurück/);
+  pruefe('Kartenguthaben gutgeschrieben: nie sicher (0.1.39)', 'Gesamt 49,90 EUR\nGuthabenkarte gutgeschrieben 12,50', 4990, /Geld zurück/);
   pruefe('Teilbetrag neben der Summe: nie sicher', 'Gesamt 1.000,00\nTeilbetrag 500,00', 100000, /Teilbetrag von 500,00/);
   pruefe('Sicherheitseinbehalt: nie sicher', 'Gesamt 500,00\nSicherheitseinbehalt 5% 25,00', 50000, /Einbehalt von 25,00/);
   pruefe('Zahlbetrag weicht von der Summe ab: nie sicher', 'Gesamt 500,00\nZahlbetrag 450,00', 50000, /450,00/);
@@ -7498,6 +7505,52 @@ await section('Beträge: im Zweifel unsicher (unabhängige Prüfung von 44070bf,
   ok('die Durchsicht rät nicht zum Storno, sondern zum Vergleich mit dem Original', !/'betrag\.fest': '[^']*[Ss]torno/.test(i18) && /'betrag\.satz': '[^']*mit dem Original vergleichen/.test(i18) && /'betrag\.festWie': 'Stimmt die Buchung, ist nichts zu tun/.test(i18));
 });
 
+await section('Beträge lesen, 0.1.39: verlesene Summe, Bargeld, Komma als Tausender, fehlendes Zeichen', async () => {
+  const { extractFromText } = await import('../src/ai/extract.js'), { buildVorschlag } = await import('../src/ai/suggest.js'), { leseAuszugText } = await import('../src/domain/auszugText.js'), { betragBefund } = await import('../src/domain/betragPruefung.js');
+  const lies = (t) => { const r = extractFromText(t); return { c: r.betragBrutto, h: r.betragHinweis, sicher: r.betragBrutto != null && !r.betragHinweis }; };
+  // 1 · verlesene Summe: nie still ein Posten
+  const summen = ['5.077 39 €', '5077 39', '5.077,,39', '5.07739', '5.077.,39 €', '5.077:39', '5:077,39', '5-077,39', '5 .077,39', '5. 077.39 €', '5  077,39', '5 .07739', '5. 07739'];
+  const still = summen.filter((s) => { const r = lies(`Montage 4.890,90\nTeile 186,49\nGesamtbetrag ${s}`); return !r.h && r.c !== 507739 || (r.c == null && !r.h); });
+  ok('verlesene Summe: kein Posten rückt still nach, nie stumm leer', still.length === 0, still.join(' | '));
+  ok('… auch wenn die Zahl unter „Gesamtbetrag“ steht', ['5.077 39 €', '5  077,39', '9-55', '5.077:39'].every((s) => !!lies(`Montage 4.890,90\nGesamtbetrag\n${s}`).h));
+  ok('„Total 1274 3,48“ ist nicht sicher 3,48', !!lies('Kabel 3,48\nTotal 1274 3,48 EUR').h && !!lies('Total 1.274 3,48 EUR').h && lies('Kabel 3,48\nTotal 3,48 EUR').sicher);
+  ok('steht die Summe in einer anderen Zeile klar da, gilt sie', lies('Montage 4.890,90\nTeile 186,49\nGesamtbetrag 5.077 39\nZu zahlen 5.077,39 EUR').c === 507739 && lies('Montage 4.890,90\nTeile 186,49\nGesamtbetrag 5.077 39\nZu zahlen 5.077,39 EUR').sicher);
+  ok('Datum, Jahr, Verbrauch und Nummern in einer Summenzeile stören nicht', ['Gesamt 2026', 'Gesamtverbrauch 2.350 kWh', 'Rechnungsbetrag fällig am 03.12.2026', 'Zeitraum gesamt 01.12.-31.12.2026'].every((s) => lies(`Strom 45,00 EUR\n${s}`).sicher), JSON.stringify(['Gesamt 2026', 'Gesamtverbrauch 2.350 kWh', 'Rechnungsbetrag fällig am 03.12.2026', 'Zeitraum gesamt 01.12.-31.12.2026'].map((s) => lies(`Strom 45,00 EUR\n${s}`).h)));
+  const v = buildVorschlag({ ...extractFromText('Kabel 3,48\nTotal 1274 3,48 EUR'), datum: '2026-12-03' }, categorize('Kabel'), indexFromSeed());
+  ok('aus so einer Zeile entsteht nie von selbst ein Entwurf', v.ok && v.vorschlag.betragUnsicher === true, JSON.stringify(v).slice(0, 300));
+  // 5 · Bargeld
+  const bar = lies('Kabel 15,73\nSumme:\n15,73\nBar 20,73\nRückgeld 5,00'), untereinander = lies('Kabel 15,73\nBar\n20,73\nRückgeld\n5,00');
+  ok('gegebenes Bargeld mit Rückgeld ist nie der Rechnungsbetrag', bar.c === 1573 && untereinander.c === 1573 && lies('Gegeben 20,00\nWechselgeld 4,27').c === 1573 && !!lies('Gegeben 20,00\nWechselgeld 4,27').h, JSON.stringify([bar, untereinander]));
+  ok('gegeben minus Rückgeld ergibt etwas anderes: unsicher, und der Grund steht dabei', /ergibt 17,73, gelesen wurde 15,73/.test(lies('Kabel 15,73\nPapier 2,00\nBar 20,00\nRückgeld 2,27').h || ''), JSON.stringify(lies('Kabel 15,73\nPapier 2,00\nBar 20,00\nRückgeld 2,27')));
+  ok('ein Posten mit einer losen Zahl davor beweist die kleine Summe nicht', !lies('Bohrer 313,36 EUR\nMontage 829  350,23 EUR\nTeile 46,91 EUR\nTotal 829 710,50 EUR').sicher && !lies('Bohrer 3  026,81\nGesamtbetrag\n3  026,81').sicher);
+  ok('Netto und Steuer mit loser Zahl davor beweisen die kleine Summe nicht', !lies('Schrauben 353.300,37 €\nTeile 4.303,21 €\nNetto 300  507,21 €\nMwSt 19 % 57  096,37 €\nRechnungsbetrag: 357..603,58 €').sicher);
+  ok('eine Barzahlung ohne Rückgeld bleibt, wie sie ist', lies('Taxi\nBar 20,00').sicher && lies('Gesamt 20,00\nBar 20,00').sicher && !!lies('Kabel 15,73\nBar 20,73').h);
+  // Schon gebucht? Die Durchsicht findet es.
+  ok('eine Buchung mit dem Posten statt der Summe kommt in die Durchsicht', betragBefund({ id: 'x' }, 'Montage 4.890,90\nTeile 186,49\nGesamtbetrag 5.077 39 €', { buchungen: [{ id: 'b', belegRef: 'x', status: 'entwurf', zeilen: [{ seite: 'S', betrag: 489090 }, { seite: 'H', betrag: 489090 }] }] })?.buchungen.length === 1);
+  // 2 · Komma als Tausenderzeichen im Auszug
+  const l = (t) => leseAuszugText(t), kurz = (r) => r.umsaetze.map((u) => `${u.richtung === 'ausgabe' ? '-' : '+'}${u.betragCent}${u.unsicher ? '?' : ''}`).join(' ');
+  const engl = l('Alter Kontostand 500.00+\n02.12.2026 02.12.2026 Gutschrift Muster 1,200.00+\nNeuer Kontostand 1,700.00+');
+  ok('Auszug: „1,200.00“ sind 1.200,00, auch am Kontostand', kurz(engl) === '+120000' && engl.saldoEndeCent === 170000 && engl.saldoStimmt, kurz(engl) + ' ' + engl.saldoEndeCent);
+  const verlesen = ['19,194,48', '19:194,48', '19-194,48', '19 .194,48', '19  194,48', '19. 194,48'].map((s) => [s, l(`Alter Kontostand 20.000,00 H\n02.12.2026 02.12.2026 Lastschrift Muster ${s} S\nNeuer Kontostand 805,52 H`)]);
+  ok('Auszug: ein Betrag beginnt nie mitten in einer Zahl', verlesen.every(([, r]) => r.umsaetze.length === 1 && r.umsaetze[0].betragCent === 1919448 && r.umsaetze[0].unsicher), verlesen.map(([s, r]) => s + ' → ' + kurz(r)).join(' | '));
+  // 3 · Absturz
+  const woerter = [['Haben', 'Soll'], ['CR', 'DR'], ['haben', 'soll'], ['H', 'S']].map(([h, s]) => { try { const a = l(`Alter Kontostand 500,00 ${h}\n02.12.2026 02.12.2026 Muster 1 409,46 ${h}\nNeuer Kontostand 1.909,46 ${h}`), b = l(`Alter Kontostand 5.000,00 ${h}\n02.12.2026 02.12.2026 Muster 1 409,46 ${s}\nNeuer Kontostand 3.590,54 ${h}`); return kurz(a) + ' ' + kurz(b); } catch (e) { return 'ABSTURZ ' + e.message; } });
+  ok('Auszug: verlorener Punkt vor „Haben“, „Soll“, „CR“, „DR“ bricht nicht ab', woerter.every((x) => x === '+140946? -140946?'), woerter.join(' | '));
+  // 4 · fehlendes Zeichen
+  const minus = l('Alter Kontostand 100,00+\n02.12.2026 02.12.2026 Lastschrift Muster 100,00\n03.12.2026 03.12.2026 Lastschrift Probe 100,00-\nNeuer Kontostand 100,00');
+  ok('Auszug: ohne Zeichen neben gedruckten Zeichen ist Plus nur angenommen, und es wird gefragt', minus.umsaetze[0].unsicher && /Plus nur angenommen/.test(minus.umsaetze[0].grund) && minus.saldoFrage?.length > 1, JSON.stringify(minus.umsaetze[0]));
+  const buchart = l('Alter Kontostand 200,00\n02.12.2026 02.12.2026 Lastschrift Muster 100,00\n03.12.2026 03.12.2026 Lastschrift Probe 100,00-\nNeuer Kontostand 200,00'), ruhig = l('Alter Kontostand 200,00\n02.12.2026 02.12.2026 Gutschrift Muster 100,00\n03.12.2026 03.12.2026 Lastschrift Probe 50,00-\nNeuer Kontostand 250,00');
+  ok('… auch wenn die Buchungsart widerspricht; ein Auszug, der Plus nie druckt, bleibt sicher', buchart.umsaetze[0].unsicher && ruhig.umsaetze.every((u) => !u.unsicher), JSON.stringify([buchart.umsaetze[0].grund, ruhig.umsaetze.map((u) => u.grund)]));
+  const offen = l('Alter Kontostand 644,58 H\n05.12.2026 05.12.2026 Quandel 85.57 S\n12.12.2026 12.12.2026 Dauerauftrag Kornfeld 53 .80960 S\n26.12.2026 26.12.2026 Gutschrift Probe AG 250,68 H\nNeuer Kontostand 52 .999,91 S');
+  ok('ein Kontostand mit zwei Lesarten und ein errechneter Betrag beweisen nichts: keine Zeile sicher', offen.umsaetze.length === 3 && offen.umsaetze.every((u) => u.unsicher), kurz(offen) + ' ' + offen.saldoEndeCent);
+  const zeichen = l('Alter Kontostand 330,62\n28.12.2026 28.12.2026 Lastschrift Quandel 309;39\n19.12.2026 19.12.2026 Kornfeld 1.872,28\n19.12.2026 19.12.2026 Quandel 105,03-\n27.12.2026 27.12.2026 Dauerauftrag Kornfeld 70,40-\n05.12.2026 05.12.2026 Überweisung Kornfeld 34,32\n04.12.2026 04.12.2026 Dauerauftrag Quandel 239,82\nNeuer Kontostand 2.300,62');
+  ok('fehlt das Zeichen am Kontostand und an mehreren Zeilen, ist keine Zeile sicher', zeichen.umsaetze.every((u) => u.unsicher), kurz(zeichen) + ' ' + zeichen.saldoEndeCent);
+  const beideOffen = l('Alter Kontostand +1.349,58\n02.12.2026 02.12.2026 Probe AG -885 30706\n08.12.2026 08.12.2026 Lastschrift Muster -795,57\nNeuer Kontostand -884 .753 ,05');
+  ok('… ebenso, wenn die Lesart des Betrags nur gewählt ist', beideOffen.umsaetze.every((u) => u.unsicher), kurz(beideOffen) + ' ' + beideOffen.saldoEndeCent);
+  const { spawnSync } = await import('node:child_process'), { fileURLToPath } = await import('node:url'), m = spawnSync(process.execPath, [fileURLToPath(new URL('./messung_verlesen.mjs', import.meta.url)), '20000', '39'], { encoding: 'utf8', timeout: 60000 });
+  ok('20 000 verschiedene verlesene Belege und Auszüge: nichts Falsches gilt als sicher', m.status === 0, (m.stdout || m.stderr || '').slice(0, 900));
+});
+
 await section('Früher falsch gelesene Beträge finden (nur zur Durchsicht)', async () => {
   const { altBrutto } = await import('../src/domain/betragLeser.js'), { betragBefund, buchungsBetrag } = await import('../src/domain/betragPruefung.js'), { belegPositionen } = await import('../src/domain/belegPositionen.js');
   ok('altBrutto liest wie bis 0.1.36', altBrutto('Gesamt 1 409,46').cent === 40946 && altBrutto('Gesamt 1409,46').cent === 140946 && altBrutto('Gesamt 1,409,46').cent === 946 && altBrutto('nichts') === null);
@@ -7515,7 +7568,7 @@ await section('Früher falsch gelesene Beträge finden (nur zur Durchsicht)', as
   const t2 = 'Laptop 1409,46\nMaus 20,00\nGesamt 1429,46', alt = { positionen: [{ zeile: 1, beschreibung: 'Laptop 1', menge: 1, einzelpreisCent: null, betragCent: 40946 }, { zeile: 2, beschreibung: 'Maus', menge: 1, einzelpreisCent: null, betragCent: 2000 }], summeCent: 42946, erkannteSummeCent: 42946, stimmt: true };
   const p = betragBefund({ id: 'x' }, t2, { positionen: alt }), { leser, ...ohneLeser } = belegPositionen('Maus 20,00\nGesamt 20,00');
   ok('gespeicherte Positionen weichen ab: Befund mit alter und neuer Summe', p && p.positionen.alt === 42946 && p.positionen.neu === 142946 && !p.buchungen.length);
-  ok('gleiche Zahlen oder schon mit dem neuen Leser gelesen: nichts', leser === 2 && !betragBefund({ id: 'x' }, 'Maus 20,00\nGesamt 20,00', { positionen: ohneLeser }) && !betragBefund({ id: 'x' }, t2, { positionen: { ...alt, leser: 2 } }));
+  ok('gleiche Zahlen oder schon mit dem neuen Leser gelesen: nichts', leser === 3 && !betragBefund({ id: 'x' }, 'Maus 20,00\nGesamt 20,00', { positionen: ohneLeser }) && !betragBefund({ id: 'x' }, t2, { positionen: { ...alt, leser: 3 } }));
   const u = _readSpore(new URL('../src/ui/betragDurchsicht.js', import.meta.url), 'utf8'), i18 = _readSpore(new URL('../src/ui/i18n.js', import.meta.url), 'utf8'), sw = _readSpore(new URL('../sw.js', import.meta.url), 'utf8');
   ok('Die Karte schreibt keine Buchung und keine Verbindlichkeit', !/saveEntwurf|festschreiben|storno\(|deleteEntwurf|saveEingangsrechnung|zahlungHinzufuegen/.test(u));
   ok('i18n DE/EN vollständig, Dateien in der Schale', [...new Set([...u.matchAll(/'(betrag\.[a-zA-Z]+)'/g)].map((m) => m[1]))].every((k) => i18.split(`'${k}':`).length === 3) && ['src/domain/betragLeser.js', 'src/domain/betragPruefung.js', 'src/ui/betragDurchsicht.js'].every((d) => sw.includes(`'./${d}'`)));
@@ -7879,7 +7932,7 @@ await section('Pro-Umbau 13 (Klaus 2026-10-30): Chefcode-Ausschnitt nur im eigen
     ok('App-Paket lädt pro-ueberall.css/.js und pro-chefcode.js', ['pro-ueberall.js', 'pro-ueberall.css', 'pro-chefcode.js'].every((n) => pw.includes("'" + n + "'")));
     const gr = _readSpore(new URL('../android/app/build.gradle', import.meta.url), 'utf8');
     const tc = JSON.parse(_readSpore(new URL('../windows/src-tauri/tauri.conf.json', import.meta.url), 'utf8'));
-    ok('Version 0.1.38 · Code 39 (Android), Windows gleich', /versionCode 39\b/.test(gr) && /versionName "0\.1\.38"/.test(gr) && tc.version === '0.1.38');
+    ok('Version 0.1.39 · Code 40 (Android), Windows gleich', /versionCode 40\b/.test(gr) && /versionName "0\.1\.39"/.test(gr) && tc.version === '0.1.39');
   }
   const i18 = _readSpore(new URL('../src/ui/i18n.js', import.meta.url), 'utf8');
   const keys = [...new Set([...nw.matchAll(/t\('(net\.ausschnitt[A-Za-z]*)'\)/g)].map((x) => x[1]))];
@@ -8937,7 +8990,7 @@ await section('KI-Maske: jeder Text an die KI wird verdeckt (src/ai/maske.js, er
   ok('0.1.33: „Datum:“ hinter einem Namen, der auch ein Belegwort ist, nimmt das Datum nicht mit', geht('Kontoinhaber: H. Berater Datum: 03.12.2026').endsWith(': 03.12.2026'), geht('Kontoinhaber: H. Berater Datum: 03.12.2026'));
   ok('0.1.33: Postleitzahl und Kundennummer sind keine Bestellmenge', !/24103/.test(geht('24103 Kiel')) && !/10000/.test(geht('Kundennummer 10000 Aufkleber')), geht('Kundennummer 10000 Aufkleber'));
   { const ab = performance.now(); geht('a_b.'.repeat(20000) + 'pdf'); geht(('LEVKE QUARNBEK      ' + 'X '.repeat(40) + '\n').repeat(400)); geht('Kontoinhaber: ' + 'LEVKE QUARNBEK / '.repeat(300)); const ms = Math.round(performance.now() - ab); ok('0.1.33: lange Ketten aus Dateinamen, Großbuchstaben und Schrägstrichen halten nicht an', ms < 8000, ms + ' ms'); }
-  { const { appTextVerdecken } = await import('../src/ai/appMaske.js'), { textAnkerMit } = await import('../src/ai/anker.js'), bausteine = { kombiniereAnker, musterAnker, EXTERN_SCOPE: 'EXTERN' };
+  { const { appTextVerdecken } = await import('../src/ai/appMaske.js'), { textAnkerMit } = await import('../src/ai/anker.js'), { listeMitTrenner } = await import('../src/vendor/maskenliste/maske.mjs'), bausteine = { kombiniereAnker, musterAnker, listeMitTrenner, EXTERN_SCOPE: 'EXTERN' };
     const stand = { P, stamm, settings: {}, textAnker: (e, t, s) => textAnkerMit(e, t, s, bausteine) }, app = (t, namen, waren, st = stand) => appTextVerdecken(st, t, namen, waren);
     for (const [x, bleibt] of [['Schild Mooskamp 2 Stück', /^(?:⟦B_\w+-1⟧ ?)+ 2 Stück$/], ['10000 Aufkleber', /^10000 Aufkleber$/], ['Bitte 12000 Etiketten an 24103 Kiel', /^Bitte 12000 Etiketten an ⟦B_ORT-1⟧$/]]) ok('Angebotsplaner: die Menge bleibt lesbar, der Kunde nicht: ' + x, bleibt.test(app(x, [], []).text), app(x, [], []).text);
     const a = app('Betreff: Anfrage Aufkleber\n500 Aufkleber für Mara Mustermann, Frau Mooskamp', [], ['Aufkleber']);
@@ -9006,6 +9059,31 @@ await section('Ältere WebViews: jede dvh-Höhe hat davor eine vh-Höhe, keine B
     ok(f + ': kein dvh/svh ohne Rückfall', !ohne.length, ohne.join(' | '));
     ok(f + ': keine Bereichs-Abfrage in @media', !/@media[^{]*[<>]/.test(css));
   }
+});
+
+await section('KI-Maske: Listen mit einer Personenspalte (0.1.39)', async () => {
+  // Bis 0.1.38 blieb unter „Nachname, Vorname – Klasse“ und „Name – Beitrag“ ein unbekannter Name lesbar. Alle Namen sind erfunden.
+  const { pruefen, DATEIEN } = await import('../tools/maskenliste-nachziehen.mjs'), pin = JSON.parse(_readSpore(new URL('../src/vendor/maskenliste/HERKUNFT.json', import.meta.url), 'utf8')), sw = _readSpore(new URL('../sw.js', import.meta.url), 'utf8');
+  ok('Pin: Listen-Erkennung wie in der Familienakte, im Vorrat', pruefen().length === 0 && pin.quelle === 'lausiklauskn-png/Meine-Familienakte' && /^[0-9a-f]{40}$/.test(pin.commit) && DATEIEN.every((n) => sw.includes(`'./src/vendor/maskenliste/${n}.mjs'`)), pruefen().join());
+  await import('../sbkim/25_pseudonym.js');
+  const { appTextVerdecken } = await import('../src/ai/appMaske.js'), { textAnkerMit } = await import('../src/ai/anker.js'), ner = await import('../src/ai/ner.js'), muster = await import('../src/ai/namensmuster.js'), { listeMitTrenner } = await import('../src/vendor/maskenliste/maske.mjs');
+  const { nachrichtenVerdecken, ki, daten } = await import('../src/ai/maske.js'), P = globalThis.SbkimPseudonym, bausteine = { ...ner, ...muster, listeMitTrenner };
+  const app = (t, settings = {}) => { const r = appTextVerdecken({ P, stamm: [], settings, textAnker: (e, x, s) => textAnkerMit(e, x, s, bausteine) }, t); return r.text ?? 'SPERRE ' + r.fehler; };
+  const ohneListe = (t) => appTextVerdecken({ P, stamm: [], settings: {}, textAnker: (e, x, s) => textAnkerMit(e, x, s, { ...bausteine, listeMitTrenner: () => [] }) }, t).text ?? '';
+  const frage = (t) => nachrichtenVerdecken([{ role: 'user', ...ki`${daten(t)}` }], { P, anker: textAnkerMit([], t, {}, bausteine) }).nachrichten[0].content;
+  const namen = ['Mara Testfeld', 'Henrik Osterloh', 'Zoraya Quendelin', 'Ayşe Demirkök', 'Jolande van Bracht'], offen = [], zuviel = [], gesperrt = []; let n = 0;
+  const kopf = [['Name', 'Klasse', '3a'], ['Name', 'Alter', '9'], ['Schüler', 'Klasse', '4b'], ['Teilnehmer', 'Kurs', 'Schwimmen'], ['Kind', 'Gruppe', 'Igel'], ['Nachname, Vorname', 'Klasse', '3a'], ['Name', 'Betrag', '12,00'], ['Nachname', 'Beitrag', '12,00']];
+  for (const [k, [a, b, w]] of kopf.entries()) for (const t of [' – ', ' - ', ' / ', ' | ', '\t', ' — ', ' : ', '; ', ' · ', ', ', '  ']) for (const fuge of ['\n', '\n\n']) for (const mehr of [1, 3]) {
+    const l = Array.from({ length: mehr }, (_, i) => namen[(i + k) % 5]), z = (x) => (a.includes(',') ? `${x.split(' ').pop()}, ${x.split(' ')[0]}` : a === 'Nachname' ? x.split(' ').pop() : x), text = `Liste zum Ausflug\n\n${a}${t}${b}${fuge}${l.map((x) => z(x) + t + w).join(fuge)}\n\nBitte bis Freitag zurück.`;
+    for (const weg of [app, frage]) { n++; let r; try { r = weg(text); } catch (e) { r = 'SPERRE ' + e.message; } if (/^SPERRE/.test(r)) gesperrt.push(text); else if (l.flatMap((x) => z(x).split(/,? /)).some((x) => x.length > 3 && r.includes(x)) ) offen.push(r); else if (!r.includes(w) && ohneListe(text).includes(w)) zuviel.push(r); }
+  }
+  ok(`${n} Listen, jedes Trennzeichen, beide Wege zur KI: kein Name lesbar`, n > 700 && offen.length === 0, offen.length + ' · ' + (offen[0] || ''));
+  ok('die Spalte daneben bleibt lesbar wie bisher', zuviel.length === 0, zuviel.length + ' · ' + (zuviel[0] || ''));
+  ok('keine dieser Listen wird angehalten', gesperrt.length === 0, gesperrt.length + ' · ' + (gesperrt[0] || ''));
+  const bleibt = [['Name – Verbrauch\nStrom – 1200\nWasser – 45', ['Strom – 1200', 'Wasser – 45']], ['Gruppe / Zeit\nIgel / 9 Uhr', ['Igel / 9 Uhr']], ['Artikel | Preis\nSchrauben | 4,50', ['Schrauben | 4,50']], ['Konto – Betrag\nMiete – 500,00\nPorto – 4,20', ['Miete – 500,00', 'Porto – 4,20']]];
+  for (const [t, l] of bleibt) ok('keine Personenliste, bleibt lesbar: ' + t.split('\n')[0], l.every((x) => app(t).includes(x)), app(t));
+  ok('„Nie verdecken“ gilt auch in der Liste', app('Name – Beitrag\nQuendelin – 12,00', { kiNieVerdecken: 'Quendelin' }).includes('Quendelin – 12,00') && !app('Name – Beitrag\nQuendelin – 12,00').includes('Quendelin'));
+  { const lang = 'Name – Klasse\n' + 'Quendelin – 3a\n'.repeat(3000), ab = performance.now(); listeMitTrenner(lang); listeMitTrenner('Name – Klasse\n'.repeat(3000)); listeMitTrenner('Name | '.repeat(20000)); const ms = Math.round(performance.now() - ab); ok('lange Listen halten nicht auf', ms < 3000, ms + ' ms'); }
 });
 
 await section('KI-Maske: eine Tür für alle Textwege, Maskenkern gepinnt', async () => {

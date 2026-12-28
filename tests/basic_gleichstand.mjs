@@ -34,7 +34,7 @@ ok('Datenvertrag mit den WorkFlohs bleibt `bookledgerpro` (VORGANG_QUELLE)', /VO
 ok('Austausch-Format bleibt `bookledgerpro-austausch`', /AUSTAUSCH_FORMAT = 'bookledgerpro-austausch'/.test(lies('src/domain/connect.js')));
 const sw = lies('sw.js');
 ok(`Service-Worker-Vorrat heißt „${VORRAT_BASIC}…" — nie „blpr-"`, sw.includes(`"${VORRAT_BASIC}"`) && sw.includes(`\`${VORRAT_BASIC}shell-`) && !/['"`]blpr-/.test(sw), sw.match(/VORRAT_PRAEFIX = .*/)?.[0]);
-ok('geteilte Dateien und Apps liegen im Basic-Vorrat', lies('src/domain/workflowPdf.js').includes(`'${VORRAT_BASIC}geteilt'`) && lies('src/domain/eingebettet.js').includes(`'${VORRAT_BASIC}apps'`));
+ok('geteilte Dateien und Apps liegen im Basic-Vorrat', lies('src/domain/workflowPdf.js').includes(`'${VORRAT_BASIC}geteilt'`) && new RegExp(`'${VORRAT_BASIC}apps(?:-\\d+)?'`).test(lies('src/domain/eingebettet.js')));
 const idx = lies('index.html');
 ok(`Titel und Beschreibung sagen „${BASIC_NAME}"`, idx.includes(`<title>${BASIC_NAME}</title>`) && idx.includes(`content="${BASIC_NAME} — `));
 ok('Adressen zeigen auf …/BookLedger-Basic/', idx.includes('https://lausiklauskn-png.github.io/BookLedger-Basic/') && !idx.includes('github.io/BookLedgerPro/'));
@@ -43,8 +43,8 @@ const man = JSON.parse(lies('manifest.webmanifest'));
 ok(`Manifest: name „${BASIC_NAME}", start_url/scope ./ (Kennung = eigene Pages-Adresse)`, man.name === BASIC_NAME && man.start_url === './' && man.scope === './' && !man.id, JSON.stringify([man.name, man.short_name, man.id]));
 ok('sbkim/ und src/sbkim/ werden nicht umgeschrieben (eigene Identität, bis Klaus neu signiert)', !wirdUmgeschrieben('src/sbkim/signal.js') && !wirdUmgeschrieben('sbkim/siegel-inhalt.js') && lies('src/sbkim/signal.js').includes("node: 'BookLedgerPro'"));
 ok('die Apps unter apps/ und assets/wfpdf/ bleiben byte-1:1 (nicht umgeschrieben)', ['apps/calculate/assets/app.js', 'apps/calculate/index.html', 'apps/needs/index.html', 'apps/blp-thema.css', 'assets/wfpdf/scanner.js'].every((p) => !wirdUmgeschrieben(p)));
-{ const b = lies('apps/blp-bruecke.js'), zeilen = b.split('\n').filter((z) => z.includes(BASIC_NAME));   // Regel 8: genau zwei Sätze an den Nutzer
-  ok('Brücke: nur die zwei Sätze an den Nutzer nennen BookLedger Basic, der Vertrag (?uebernahme= an BookLedgerPro) bleibt', zeilen.length === 2 && zeilen.every((z) => /Es geht nichts hinaus/.test(z) && !z.includes('BookLedgerPro')) && b.includes('BookLedgerPro/?uebernahme=')); }
+{ const b = lies('apps/blp-bruecke.js'), zeilen = b.split('\n').filter((z) => z.includes(BASIC_NAME));   // Regel 8: genau vier Sätze an den Nutzer (Angebotsplaner zwei, Bauauftrag zwei)
+  ok('Brücke: nur die vier Sätze an den Nutzer nennen BookLedger Basic, der Vertrag (?uebernahme= an BookLedgerPro) bleibt', zeilen.length === 4 && zeilen.every((z) => /Es geht nichts hinaus|return stopp\("/.test(z) && !z.includes('BookLedgerPro')) && b.includes('BookLedgerPro/?uebernahme=')); }
 
 console.log('— Regeln selbst (rein)');
 ok('Pro-Verbund behält seine Appkennungen und Schreiberbestätigung', basicUmschreiben('src/x.js', "const APPS = ['familienakte', 'bookledgerpro'];\nif (e.schreiber !== 'bookledgerpro' || m.ziel !== 'bookledgerpro') throw Error();") === "const APPS = ['familienakte', 'bookledgerpro'];\nif (e.schreiber !== 'bookledgerpro' || m.ziel !== 'bookledgerpro') throw Error();");

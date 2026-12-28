@@ -22,8 +22,12 @@ jobs:
           node-version: '20'
       - name: Sprach-Kern gleich dem Pin
         run: node tools/sprachkern-nachziehen.mjs --pruefen
+      - name: SBKIM-Module gleich dem Pin (byte-gleich aus Sage-Protokol, drei Stellen)
+        run: node tools/sage-nachziehen.mjs --pruefen
       - name: Maskenkern gleich dem Pin (byte-gleich aus Workflow PDF Pro)
         run: node tools/maskenkern-nachziehen.mjs --pruefen
+      - name: Listen-Erkennung der Maske gleich dem Pin (nur Typen entfernt, aus der Familienakte)
+        run: node tools/maskenliste-nachziehen.mjs --pruefen
       - name: Lesekern gleich dem Pin (byte-gleich aus Workflow PDF Pro)
         run: node tools/lesekern-nachziehen.mjs --pruefen
       - name: Baustein „PDFs ohne Reste“ gleich dem Pin (byte-gleich aus Workflow PDF Pro)
@@ -37,7 +41,9 @@ jobs:
       - name: Logik-Smoke-Test (Krypto + Shamir)
         run: node tests/run.mjs
       - name: KI-Maske im Zufallsvergleich mit 0.1.31 (nie mehr lesbar als dort)
-        run: for z in 20261222 1 77; do node tests/vergleich_maske.mjs 5000 $z || exit 1; done
+        run: |
+          for z in 20261222 1 77; do node tests/vergleich_maske.mjs 5000 $z || exit 1; done
+          node tests/messung_listen.mjs 3000 5
 
   # Was wirklich an die KI geht, bleibende Eingaben, Prüfkern: im echten Browser, Anfragen abgefangen, nur erfundene Angaben (22.12.2026).
   browser:
@@ -57,6 +63,7 @@ jobs:
           export NODE_PATH="$RUNNER_TEMP/pw/node_modules"
           node tests/smoke_ki_maske.mjs
           node tests/smoke_ki_richter.mjs
+          node tests/smoke_ki_wege.mjs
           node tests/smoke_eingaben.mjs
           node tests/smoke_pruefkern.mjs
           node tests/smoke_belege.mjs
@@ -97,6 +104,7 @@ jobs:
           node tests/smoke_bankcsv.mjs
           node tests/messung_auszug.mjs 3000
           HART=1 node tests/messung_auszug.mjs 3000
+          for s in 21 22 23; do node tests/messung_verlesen.mjs 100000 $s; done
           node tests/smoke_netz_schalter.mjs
           node tests/smoke_netzbrief.mjs
           for s in 11 12 13; do node tests/vergleich_betrag.mjs 20000 $s; done
