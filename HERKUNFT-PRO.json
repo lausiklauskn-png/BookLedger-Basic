@@ -1,19 +1,19 @@
 {
  "pro": "lausiklauskn-png/BookLedgerPro",
- "proCommit": "e586f5c7d8c1218ab1062aa5cf495e133de88a4a",
+ "proCommit": "d0c3fdad01aac96b1974568cc6fe4868ef05d6b6",
  "nachgezogenAm": "2026-12-29",
- "regeln": 8,
- "anzahl": 901,
- "umgeschrieben": 115,
- "baumHash": "0d73b215accc3e41e5289ee5f9b0cbc8bf18ceafc4466f22d14d0f806e5c75f6",
+ "regeln": 9,
+ "anzahl": 913,
+ "umgeschrieben": 119,
+ "baumHash": "a89201e14ecbad90b67a8336980a8ebe43b93ae29c4c0f5d57caf27ee18d580c",
  "dateien": [
   {
    "pfad": ".gitattributes",
-   "sha256": "5337a1b209a7bef5271e4c84ff2a0dd97dc20850d588db0cfe4e7f47f17266d5"
+   "sha256": "e060c8f26694191cd4cebf9665c7382475aab4de9660a2771e93bbb61e318f36"
   },
   {
    "pfad": ".github/workflows/ci.yml",
-   "sha256": "7c13d3942f14a6712a6cc4ff2e45785c972e7727c499904a81238bf441de116e"
+   "sha256": "7f291d820a861a150d6d861692fba0fb3503aac747ec3d3b81e60e413bc3c83b"
   },
   {
    "pfad": ".gitignore",
@@ -673,11 +673,11 @@
   },
   {
    "pfad": "assets/app.css",
-   "sha256": "e5710ec0a03319d60bb50c5bb4a96b5a6cd19d49abef716f660a2f4c909737ce"
+   "sha256": "e6dd93ff6124c5b092aec7b43cfaa22a631243d9c37e8486d7f8729e6ef2848a"
   },
   {
    "pfad": "assets/blp-icons.svg",
-   "sha256": "c71eff0407c6098826937b19cbd8e4e778f24de6e71a5616985a5101953a343d"
+   "sha256": "04711c53b1d03a7996173e96830545a59eda6d0513608f8d3a73cc5493499787"
   },
   {
    "pfad": "assets/demo/beleg-bewirtung.jpg",
@@ -1089,7 +1089,7 @@
   },
   {
    "pfad": "datenschutz.html",
-   "sha256": "e09812571ed4fd1ddce492dc6728bef6f7a48ad95b0b498b8b06ba4881c518a1"
+   "sha256": "1f30be85e82440a25db1d06ca3aa457e91095b68d6f7197a566711b6ffce284b"
   },
   {
    "pfad": "docs/ABNAHME_CHECKLISTE.md",
@@ -1197,7 +1197,7 @@
   },
   {
    "pfad": "docs/STUNDENNACHWEIS.md",
-   "sha256": "8c4c3087a031c28999121d3262f1575d7092cacf204a4d56eb63f73da1e6fe30"
+   "sha256": "0d1eab5c8de97a15daf038e9e33525791002d07856ee53f4d9180a35887127d7"
   },
   {
    "pfad": "docs/TESTDATEN.md",
@@ -2065,7 +2065,7 @@
   },
   {
    "pfad": "src/core/db.js",
-   "sha256": "ba073422fa81c9e8b0942ce914e66384dc72998fc9fbfe69302f34b38e4a8b7f"
+   "sha256": "073b3c3528cd8b52004f420b8ae0f5dc760f697e17187acf7867963ee58a5f40"
   },
   {
    "pfad": "src/core/durability.js",
@@ -2093,7 +2093,7 @@
   },
   {
    "pfad": "src/core/sandboxStore.js",
-   "sha256": "10b62fa2ad85cb3725ef41f04eadc54521327b182c4d4d1c71463a8fbfb05fdb"
+   "sha256": "0d456eadd6e16dd2ffdd03395eeeda5c1fd698d3c375deb3a60d8ec3d74c1018"
   },
   {
    "pfad": "src/core/scanPdf.js",
@@ -2365,7 +2365,7 @@
   },
   {
    "pfad": "src/domain/nutzungsmodus.js",
-   "sha256": "01099a28fab892c9db81becc6b8e6c4741bac027be8f2586398a683a048715b2"
+   "sha256": "0d6cfa3b938e27840263e530dc7be152cc3fe16bfc9ee10f92119c268b102c7b"
   },
   {
    "pfad": "src/domain/orders.js",
@@ -2378,6 +2378,14 @@
   {
    "pfad": "src/domain/payables.js",
    "sha256": "d74a609d5bc2cf234d842d92e528352e1a4548341e1b418ec45bbe551abb3416"
+  },
+  {
+   "pfad": "src/domain/portemonnaie-store.js",
+   "sha256": "ffb8b6f91027761c7b25ca982615ff378d8bbd29e283f874d5839ba197b38d0d"
+  },
+  {
+   "pfad": "src/domain/portemonnaie.js",
+   "sha256": "61e310975fbed6f3def25a666ce0d0256cb1ec62406515ca1962f9de248608a6"
   },
   {
    "pfad": "src/domain/portemonnaieImport.js",
@@ -2445,7 +2453,7 @@
   },
   {
    "pfad": "src/domain/store.js",
-   "sha256": "911563a383f525c0eb9691c36e25ec4d98f6d2358274d973ff86b61f36aae7cb"
+   "sha256": "db6696a1803f3b6e0ea96f04f4b9ddbf62b29b93f8ee8e505466de541ccc14a9"
   },
   {
    "pfad": "src/domain/summary.js",
@@ -2629,7 +2637,7 @@
   },
   {
    "pfad": "src/ui/i18n.js",
-   "sha256": "40fd2433cfb969612705e9677a1e87777e173930e34b27bdcf1a6d4bee995cf3"
+   "sha256": "e0e39f259cf1d4611883fb88bdec6b5333c900d6b8ec859d43d9007960463a23"
   },
   {
    "pfad": "src/ui/icons.js",
@@ -2697,7 +2705,7 @@
   },
   {
    "pfad": "src/ui/shell.js",
-   "sha256": "aba6ce245afe5544f8000cce5b8d3976b34433f1bb32140055ee76a611416cf0"
+   "sha256": "7c49ed025298d885e09cada73bfa6d05abf706c503b89a601b2ec701a7c2a1cc"
   },
   {
    "pfad": "src/ui/spracherkennung.js",
@@ -2733,7 +2741,7 @@
   },
   {
    "pfad": "src/ui/updateFahne.js",
-   "sha256": "b3e24996a92c9f172944682473e7be3ab8d6eb3440c68600f2a3e24db8053948"
+   "sha256": "1af1c1919d460ce11b9a77b6602aa3963fcaeec4339307355d6a3c175bb9bd1d"
   },
   {
    "pfad": "src/ui/verbundKarte.js",
@@ -2773,7 +2781,7 @@
   },
   {
    "pfad": "src/ui/views/documents.js",
-   "sha256": "01b559217a81c2b28f403f5c8b2d369c0d0ce555b3b0d11e3132485a6a1cd275"
+   "sha256": "763cf7bf5a82b40500977c1aabda8599c89c1b1e361db87b1ee4c6c629ffee5d"
   },
   {
    "pfad": "src/ui/views/employees.js",
@@ -2789,7 +2797,7 @@
   },
   {
    "pfad": "src/ui/views/legal.js",
-   "sha256": "735a81120b80b1f7504ef351ff01958f4f74263d6422fa0c73d109cf71b45218"
+   "sha256": "99c5dc32bf9ecd08b9259547bb5cbeda897edb6cf53582869fbb5fd4721a0100"
   },
   {
    "pfad": "src/ui/views/lohn.js",
@@ -2810,6 +2818,10 @@
   {
    "pfad": "src/ui/views/payables.js",
    "sha256": "496d727f6e886df5fceb48efe6978ef876a6be64037ff3d4d52912323caecf95"
+  },
+  {
+   "pfad": "src/ui/views/portemonnaie.js",
+   "sha256": "024f9858c649607be2dbd27cef745c13ed8c468afb7ac4b5c2226a3f1999acea"
   },
   {
    "pfad": "src/ui/views/reports.js",
@@ -2896,6 +2908,14 @@
    "sha256": "d345c7dd14da9c4fa2007aa42be10aa7015c93a5a2d365f5fd22142c0c609457"
   },
   {
+   "pfad": "src/vendor/portemonnaiekern/HERKUNFT.json",
+   "sha256": "a07675f27df5e47622ed89c3cf9ea4dd342756126910df3bac82f3b5cd17da26"
+  },
+  {
+   "pfad": "src/vendor/portemonnaiekern/portemonnaiekern.mjs",
+   "sha256": "56b9d4791eecbb279a1ac2beafa60c0384c9f3c3cb02158cf12644c3b2594a65"
+  },
+  {
    "pfad": "src/vendor/sortierkern/HERKUNFT.json",
    "sha256": "f8a74c7d9011a0f501ab0fb1f516dd352732405c9821dd00b57546f4861bbf72"
   },
@@ -2937,7 +2957,7 @@
   },
   {
    "pfad": "sw.js",
-   "sha256": "c9f0d2b42bb8474dfa6e9e2b5a91e31ffa8c80f16ba7d939a1d5b7519629f455"
+   "sha256": "6d6eb25078476053bd1d481d49de7ab705b73491e1b67f4c4ae276f6ca85b12e"
   },
   {
    "pfad": "tests/bestand-0.1.35/BookLedgerPro/Belege/dddc2ba1-5ab2-4543-8c59-1401af208e7b.fpt",
@@ -3028,6 +3048,18 @@
    "sha256": "614aca9abeb9f84a3fe70391fbbc52fdd5c51e1612759778e4a040a43d72fe5b"
   },
   {
+   "pfad": "tests/briefkasten/HERKUNFT.json",
+   "sha256": "18a79198952892beff908ed2aa6c10e11df9c13826f78287413ccb485fbde666"
+  },
+  {
+   "pfad": "tests/briefkasten/briefkasten.mjs",
+   "sha256": "69103ccdccb119b01deab30a1a29d8a5b2348cd34afd652ecb92208520cd4f68"
+  },
+  {
+   "pfad": "tests/briefkasten/server.mjs",
+   "sha256": "dcf414b8ddbbfd15449a803fe1f00f8e515f158f9a112a689661cdec5bcee93c"
+  },
+  {
    "pfad": "tests/daten/Testbild-versteckte-Anweisung.png",
    "sha256": "fa3730a5b068eed9c9b2b0c003a6453bf89fe204173635abc4aa19123713ebe7"
   },
@@ -3066,6 +3098,10 @@
   {
    "pfad": "tests/gegenprobe_netzbrief.mjs",
    "sha256": "455c44e45d7d9094bbeb396773cfeacc4ec6e6cdd1fbb469cebed687117c2180"
+  },
+  {
+   "pfad": "tests/gegenprobe_portemonnaie.mjs",
+   "sha256": "1d45ee22f840e2d53a67bb8acf6443cfd464bf6c130b2b37a8eb682d49ff699c"
   },
   {
    "pfad": "tests/gegenprobe_pro_uebergabe.mjs",
@@ -3168,12 +3204,16 @@
    "sha256": "ce77027ba8ea3df9f09c44e266a386ff0b538fcb466b7c2429f80d33dae58279"
   },
   {
+   "pfad": "tests/portemonnaie/pa-kern.mjs",
+   "sha256": "0a01fb7f6672b709b084431af9e3f73a559ad49ef16799387d1346523557cfe7"
+  },
+  {
    "pfad": "tests/pro_uebergabe.mjs",
    "sha256": "3184b91d7be9ce04b2309bc37067709db3ed8c20e4c846e8782f3afcb283e8ca"
   },
   {
    "pfad": "tests/run.mjs",
-   "sha256": "48e75e7156e95c997e5364d42fa62b9bdee4be7f9f20a8b07f0af8524afb21cc"
+   "sha256": "ac7d2f4f7945529dcf0ba7531b1e562462b7d5e573a08aab3205daf16d83bd73"
   },
   {
    "pfad": "tests/smoke_a5_antwortpfad.mjs",
@@ -3241,7 +3281,7 @@
   },
   {
    "pfad": "tests/smoke_design.mjs",
-   "sha256": "6b1ab5e6eefa96d8735f6b0147726d1e4cf79e252a681041e2f1e9b7c11c8416"
+   "sha256": "d4c61307b648221790af56c5ca88c99a1ab250aa87490324a31686751e79e8a9"
   },
   {
    "pfad": "tests/smoke_discovery.mjs",
@@ -3321,7 +3361,11 @@
   },
   {
    "pfad": "tests/smoke_ohne_web.mjs",
-   "sha256": "2aafe972dcf0230887035926186f34248b17b9247dc9582cccd7fec91fe00ee5"
+   "sha256": "f2d4de4eccf5883d04cd2b525cdd01199792c41c7d9f6f639e627486a9e81594"
+  },
+  {
+   "pfad": "tests/smoke_portemonnaie.mjs",
+   "sha256": "4f5d6d5e725134646f0532ff1cec8f4e27d41670515b032bb617afacd7fd374c"
   },
   {
    "pfad": "tests/smoke_pruefkern.mjs",
@@ -3492,6 +3536,10 @@
    "sha256": "fb8b35c6cfb16f2cf24c965e2b76440717fcccdfdae1eab5d2092a4dd1f9eb8b"
   },
   {
+   "pfad": "tools/portemonnaie-nachziehen.mjs",
+   "sha256": "0e2f62dda823c12f55b2e18a34d29ea221c04c9b954c96c4086a367ee912dc42"
+  },
+  {
    "pfad": "tools/sage-nachziehen.mjs",
    "sha256": "4cb6f7f1a3527861ad2d5538d8a5377545134a201f500d1a207990c53155ae2e"
   },
@@ -3609,7 +3657,7 @@
   },
   {
    "pfad": "version.json",
-   "sha256": "23a0739e38ce73b94daa2078f30f86c2b0e71571a5877320844a0e5b5890c8f2"
+   "sha256": "6a847fce4cd780d56f378b94be6fc408455971eb1bfa673c6c2a217c58cb6c32"
   }
  ]
 }

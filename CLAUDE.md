@@ -2,6 +2,10 @@
 
 # BookLedger Basic — Sitzungs-Anker
 
+**Nachzug 2026-12-29, zweiter (Pro 0.1.41, #544; Regeln Fassung 9):** Pro 0.1.41 ist veröffentlicht; gemergt wird durch die Leitung. 913 Dateien, 119 Umschreibungen; `sw.js` v339 (Vorrat `blpb-`, Apps `blpb-apps-2`).
+Für die PWA wirksam: neue Ansicht **Portemonnaie** (ab Werk aus): hört beim Portemonnaie der Privaten Akte oder Familienakte mit, Buchungen kommen nur auf Tipp als Entwurf, genau einmal; dazu die Rückfrage, wenn derselbe Betrag schon gebucht ist.
+**Regel 9 (Fassung 9):** `blpr_portemonnaie_bookledgerpro` (Datenbank im gepinnten Kern) bleibt stehen. Pro- und Basic-Web-App teilen sich diese Datenbank, jede liegt darin unter dem Namen ihrer eigenen Tresor-Datenbank und mit ihrem eigenen Schlüssel. `basic_gleichstand` 40 · `run.mjs` 3897/0 · `smoke_portemonnaie` 81 · `smoke_apps` 36 · `smoke_ki_wege` 14 · `smoke_updatefahne` 34. ⚠ Nicht am Gerät, nicht gegen den echten Server, keine echten Belege.
+
 **Nachzug 2026-12-29 (Pro 0.1.40, #542; Regeln Fassung 8):** gemergt wird erst nach der Veröffentlichung von Pro 0.1.40, durch die Leitung. 901 Dateien, 115 Umschreibungen; `sw.js` v338 (Vorrat `blpb-`, Apps `blpb-apps-2`).
 Für die PWA wirksam: ein Skonto-Satz ohne Betrag und Werbung für den nächsten Einkauf unter der Summe fragen nicht mehr nach · Angebotsplaner und Bedarfsanalyse mit eigener Maske, Feld „Diese Angaben auch verdecken“ wirkt auch eingebaut.
 `basic_gleichstand` 40 · `run.mjs` 3871/0 · `smoke_apps` 36 · `smoke_ki_wege` 14. ⚠ Nicht am Tablet; keine echten Belege, keine echte Antwort einer KI.

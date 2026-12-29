@@ -26,9 +26,12 @@
 //  8. (Fassung 6, 23.12.2026) apps/blp-bruecke.js: nur die zwei Sätze, die der Nutzer liest, wenn der Angebotsplaner nichts an die KI schickt,
 //     nennen BookLedger Basic. Der übrige Klebstoff und die Apps bleiben byte-gleich.
 //     (Fassung 8, 28.12.2026) dazu die Sätze, warum kein Bauauftrag entsteht (`return stopp("…")`).
+//  9. (Fassung 9, 29.12.2026) `blpr_portemonnaie_bookledgerpro` bleibt stehen: So heißt die Datenbank im gepinnten Portemonnaie-Kern (src/vendor/portemonnaiekern/,
+//     byte-gleich mit Pro). Beide Web-Apps teilen sie sich, jede liegt darin unter dem Namen ihrer eigenen Tresor-Datenbank (`huelle.kennung` = getActiveDbName),
+//     verschlüsselt mit ihrem eigenen Tresor. Umgeschrieben würde nur die Probe, und sie suchte dann eine Datenbank, die es nicht gibt.
 // Fassung der Regeln: steht in HERKUNFT-PRO.json (`regeln`). Wer eine Regel ändert, erhöht REGELN_FASSUNG.
 
-export const REGELN_FASSUNG = 8;
+export const REGELN_FASSUNG = 9;
 export const PRO_REPO = 'lausiklauskn-png/BookLedgerPro';
 export const BASIC_NAME = 'BookLedger Basic';
 export const BASIC_KURZ = 'BL Basic';
@@ -121,11 +124,13 @@ export function basicUmschreiben(relpath, text) {
     z = z.replace(/\bblpr_(seite_putzen|texterkennung|lesbare_kopie|stapel)/g, 'blpb_$1');
     // Der Knopf im Angebotsplaner heißt auch hier „An BookLedgerPro“ (Kopie der App, unverändert); die Probe lässt ihn aus. Der gemeinsame Anfang passt auf beide Namen.
     if (relpath === 'tests/smoke_abrufe.mjs') z = z.replace('|An BookLedgerPro/i', '|An BookLedger/i');
+    // Der Gerätename in dieser Probe ist ein Name, kein Pfad (die Pfad-Regel sähe „BookLedgerPro/“ im Muster).
+    if (relpath === 'tests/smoke_portemonnaie.mjs') z = z.replace('/BookLedgerPro/.test(', `/${BASIC_NAME}/.test(`);
     const knoten = knotenZeile(relpath, z);
     // 1. Adressen und Pfade (nicht in Knoten-Zeilen der Proben)
     if (!knoten) for (const [re, zu] of URL_REGELN) z = z.replace(re, zu);
     // 2. Datenbank-Endung (auch hinter „_", z. B. blpr_bookledgerpro), mit Ausnahmen
-    if (!endungBleibt(z)) z = z.replace(/(?<![A-Za-z0-9-])bookledgerpro(?![A-Za-z0-9])/g, DB_ENDUNG_BASIC);
+    if (!endungBleibt(z)) z = z.replace(/(?<![A-Za-z0-9-])(?<!blpr_portemonnaie_)bookledgerpro(?![A-Za-z0-9])/g, DB_ENDUNG_BASIC);
     // Explizite Datenbankwechsel können auch Namen mit Bindestrich verwenden.
     // Tresorfächer wie eingang-bookledgerpro bleiben Vertragswerte.
     z = z.replace(/(setActiveDbName\(\s*['"][^'"]*[-_])bookledgerpro(?=['"])/g, '$1' + DB_ENDUNG_BASIC);
