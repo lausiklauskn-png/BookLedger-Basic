@@ -1,11 +1,11 @@
 {
  "pro": "lausiklauskn-png/BookLedgerPro",
- "proCommit": "6b8e334710f4aa827d22b87ea26bb20aeea21edf",
+ "proCommit": "ad3f9a62bf95a028f83038779eed695d7420b984",
  "nachgezogenAm": "2026-12-29",
  "regeln": 8,
  "anzahl": 891,
  "umgeschrieben": 115,
- "baumHash": "be3430c764d1a6545552c8908f089593044c81ce0a74265a09ae23b6dcc16a9f",
+ "baumHash": "03c4c1d5c3e4520956c2d2eae0692e7a39ef6bb9789b8382a02cf845bd68c247",
  "dateien": [
   {
    "pfad": ".gitattributes",
@@ -13,7 +13,7 @@
   },
   {
    "pfad": ".github/workflows/ci.yml",
-   "sha256": "27a4e67fc0f94f44b989751b71831d92f93354a498d63dd4c248c2a602b21b38"
+   "sha256": "7c13d3942f14a6712a6cc4ff2e45785c972e7727c499904a81238bf441de116e"
   },
   {
    "pfad": ".gitignore",
@@ -1937,7 +1937,7 @@
   },
   {
    "pfad": "src/ai/extract.js",
-   "sha256": "6c39f3a2c1b0431f4c926df45e405454079b2cb5d4d08af4fa8a117494aed4ed"
+   "sha256": "ab731c2be2b213f79a751814204e96e9dc5324d534d7ccb019682cc385ce0026"
   },
   {
    "pfad": "src/ai/fremdsprache.js",
@@ -3009,7 +3009,7 @@
   },
   {
    "pfad": "tests/gegenprobe_betrag.mjs",
-   "sha256": "7a3ea25480829f3b88c5330584a1dea45e4ada7a1b28612ee1d602638b89fd23"
+   "sha256": "222b875d4dd694f4d61b60706a60bdcd333782654fdae3ebb682d97d45c2d3cb"
   },
   {
    "pfad": "tests/gegenprobe_handyraender.mjs",
@@ -3125,7 +3125,7 @@
   },
   {
    "pfad": "tests/messung_verlesen.mjs",
-   "sha256": "0c9d4ca045c385764a1e4b6473589aec4023d45d36be07f68a5a5db24e790a50"
+   "sha256": "2c04527946e95cfdf3dc1baf53a01556732aab7a97bd6295c268162d158e43b4"
   },
   {
    "pfad": "tests/pro_uebergabe.mjs",
@@ -3133,7 +3133,7 @@
   },
   {
    "pfad": "tests/run.mjs",
-   "sha256": "764a4d4ddd674c54a971ce29e01874a52a670a14bc13f70916a6ea126af0a1ef"
+   "sha256": "db77c29471e1fbdd643f0c8e3b7e764dc3c22e8ed0bc547aab6217911b4109f2"
   },
   {
    "pfad": "tests/smoke_a5_antwortpfad.mjs",
@@ -3141,7 +3141,7 @@
   },
   {
    "pfad": "tests/smoke_abrufe.mjs",
-   "sha256": "123a85917155717eba7e9780b29b3a01ce1749099a4755af6aaf98903afdd2b1"
+   "sha256": "e8357cd489016823d7c224f0615f0e8421492bdbc3a293c968c10b5c59be4080"
   },
   {
    "pfad": "tests/smoke_android_worker.mjs",
