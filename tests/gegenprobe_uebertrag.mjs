@@ -141,6 +141,8 @@ const ALLE = [
   [R, 'gespeicherte Nummer hinter Lieferschein lesbar', 'src/ai/maske.js', 'if (bekannteNummern.some(', 'if (false && bekannteNummern.some('],
   [W, 'Bauauftrag ohne Maske', 'apps/blp-bruecke.js', 'bauauftrag = bauauftragMitMaske(BA);', 'bauauftrag = BA;'],
   [W, 'Bauauftrag: ohne geladene Maske entsteht trotzdem einer', 'apps/blp-bruecke.js', 'if (typeof maske !== "function") return stopp(', 'if (typeof maske !== "function") return vorher.apply(this, arguments); if (false) return stopp('],
+  [W, 'Bauauftrag: Datenschutz „Aus“ schaltet das Verdecken ab', 'src/ai/appMaske.js', 'if (_stand?.aus && !immer)', 'if (_stand?.aus)'],
+  [W, 'Angebotsplaner: „Aus“ gilt nicht mehr', 'src/ai/appMaske.js', 'if (_stand?.aus && !immer)', 'if (false)'],
   [W, 'Bauauftrag: Satz fehlt, warum keiner entsteht', 'apps/blp-bruecke.js', 'm.textContent = "Es ist kein Bauauftrag entstanden. " + satzJetzt;', 'm.title = "";'],
   [W, 'Bauauftrag: Platzhalter der App gehen durch die Maske', 'apps/blp-bruecke.js', 'return "‹" + kurz(i) + "›"; })', 'return x; })'],
   [W, 'Bauauftrag: Stammdaten beim Öffnen nicht geladen', 'src/ui/views/apps.js', "key === 'calculate' || key === 'needs'", "key === 'calculate'"],
@@ -164,10 +166,10 @@ const ALLE = [
   [H, 'Scanner: eigene Frist kürzer als die von „Genau“', 'assets/wfpdf/scanner.js', 'const r = await w.recognize(c, {}, { blocks: true, text: false });', "const r = await Promise.race([w.recognize(c, {}, { blocks: true, text: false }), new Promise((_, n) => setTimeout(() => n(new Error('Frist')), 90000))]);"],
   [H, 'jede Seite wartet die volle Frist', 'assets/lesekern-anschluss.js', "stand.ersatzGrund = m.ersatz; stand.ausgefallen = true;", 'stand.ersatzGrund = m.ersatz;'],
   [K, 'KI-Richter der Netz-Fenster behält den Schlüssel', 'sbkim/sbkim-init.js', 'ohneSchluessel("hybridMatch", 2);', ''],
-  [K, 'Zeile des KI-Richters sichtbar', 'assets/sbkim-blp.css', '#sbkim-rdv-panel div:has(> button + select + input[type="password"])', '#sbkim-x'],
+  [K, 'Zeile des KI-Richters sichtbar', 'assets/sbkim-blp.css', '#sbkim-rdv-panel div:has(> button ~ select + input[type="password"])', '#sbkim-x'],
   [K, 'KI-Richter in den eingebetteten Apps behält den Schlüssel', 'apps/blp-bruecke.js', 'match = richterAus(m);', 'match = m;'],
   [K, 'eingebettete Apps: Frage an die Treffer sendet weiter', 'apps/blp-bruecke.js', '["queryLocalJudged", 2], ', ''],
-  [K, 'eingebettete Apps: Zeile des KI-Richters sichtbar', 'apps/blp-thema.css', '#sbkim-rdv-panel div:has(> button + select + input[type="password"])', '#sbkim-x'],
+  [K, 'eingebettete Apps: Zeile des KI-Richters sichtbar', 'apps/blp-thema.css', '#sbkim-rdv-panel div:has(> button ~ select + input[type="password"])', '#sbkim-x'],
   [M, 'Platzhalter-Rest bleibt in der Begründung', 'src/ai/berater.js', ' && !mitPlatzhalterRest(text)', ''],
   [A, 'Hell/Dunkel-Knopf im Angebotsplaner leer', 'src/ui/strich.js', "'☀': 'blp-sonne', '🌙': 'blp-mond', ", ''],
   [A, 'versteckter Knopf wird leer angezeigt', 'assets/app.css', '.btn[hidden] { display: none !important; }', ''],
@@ -221,7 +223,14 @@ const ALLE = [
 ];
 // NUR=<Suchausdruck>: nur passende Fälle (Probe, Name, Datei), GLEICHZEITIG=<Zahl>: Vorgabe 4. Ohne beides läuft der ganze Satz (CI).
 const NUR = process.env.NUR ? new RegExp(process.env.NUR) : null, GLEICHZEITIG = Number(process.env.GLEICHZEITIG) || 4;
-const DATEI = 2, FAELLE = ALLE.filter((f) => !NUR || NUR.test(f.slice(0, 3).join(' '))).filter((f) => !nurInDerApp(WURZEL, f[DATEI]) || auslassen(f[1]));
+const [TEIL_NR, TEIL_VON] = (process.env.HAELFTE || "1/1").split('/').map(Number);   // HAELFTE=1/2: jeder zweite Fall (CI, zwei Jobs nebeneinander)
+const DATEI = 2, FAELLE = ALLE.filter((f) => !NUR || NUR.test(f.slice(0, 3).join(' '))).filter((f, i) => i % TEIL_VON === TEIL_NR - 1).filter((f) => !nurInDerApp(WURZEL, f[DATEI]) || auslassen(f[1]));
+// NUR_ANKER=1: nur nachsehen, ob jede Stelle noch genau einmal dasteht (Sekunden, läuft in der CI ganz vorn)
+if (process.env.NUR_ANKER) {
+  const tot = FAELLE.filter(([, , datei, alt]) => { const t = readFileSync(join(WURZEL, datei), 'utf8'); return [alt].flat().some((a) => t.split(a).length !== 2); });
+  for (const f of tot) console.log(`  ✗ Stelle nicht genau einmal gefunden: ${f[1]} (${f[2]})`);
+  console.log(`${FAELLE.length} Fälle · ${tot.length} veraltet`); process.exit(tot.length ? 1 : 0);
+}
 async function fall(f) {
   const r = await einFall(f); if (r[0] || !/^src\/ai\//.test(f[2]) || ![R, M].includes(f[0]) || r[1].startsWith('  ?')) return r;
   const o = await einFall(f, true); return o[0] ? [true, o[1] + ' – mit Netz unsichtbar, das Netz fängt ihn auf'] : [false, r[1] + '\n  ohne Netz: ' + o[1]];
@@ -256,5 +265,5 @@ const [GRUND, ohneR, ohneM] = await Promise.all([grundstand(R), grundstand(R, tr
 let gefangen = 0; const offen = FAELLE.slice();
 await Promise.all(Array.from({ length: GLEICHZEITIG }, async () => { for (let f; (f = offen.shift());) { const [gut, satz] = await fall(f); if (gut) gefangen++; console.log(satz); } }));
 console.log(`\n— ${gefangen}/${FAELLE.length} gefangen —`);
-if (NUR) console.log(`(Auswahl: ${FAELLE.length} von ${ALLE.length} Fällen)`);
+if (NUR || TEIL_VON > 1) console.log(`(Auswahl: ${FAELLE.length} von ${ALLE.length} Fällen)`);
 process.exit(FAELLE.length && gefangen === FAELLE.length ? 0 : 1);
