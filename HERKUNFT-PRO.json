@@ -1,11 +1,11 @@
 {
  "pro": "lausiklauskn-png/BookLedgerPro",
- "proCommit": "b20b10e6cbf1d7a8cfe4215d70546b86edf9f4c7",
+ "proCommit": "9f680a7b5b1cbd924397a74a16dd6d89e3b06e17",
  "nachgezogenAm": "2026-12-29",
  "regeln": 8,
- "anzahl": 891,
+ "anzahl": 901,
  "umgeschrieben": 115,
- "baumHash": "e9dbb2dad86d4f1f1bd06326a39dc964d5d9e5eccd947227202b9c32fda84e4e",
+ "baumHash": "0d73b215accc3e41e5289ee5f9b0cbc8bf18ceafc4466f22d14d0f806e5c75f6",
  "dateien": [
   {
    "pfad": ".gitattributes",
@@ -45,11 +45,11 @@
   },
   {
    "pfad": "apps/HERKUNFT.json",
-   "sha256": "6b1dbf1932beb0fc742dd56eba276425debac7a0306f57877d618dadb993efb4"
+   "sha256": "9eac084b2d43af4359ed5463230ebab660173be1ff14aed286ea44ee6b9282fd"
   },
   {
    "pfad": "apps/blp-bruecke.js",
-   "sha256": "695c1e4316457d82970dd4873abf7be100f2664fe9147dedbe4c1d05335de07f"
+   "sha256": "1af5dcad7ff6542cf2d5ca50895bf2e44610dd7ea525d5c6dfbe821672fe451a"
   },
   {
    "pfad": "apps/blp-thema.css",
@@ -61,7 +61,7 @@
   },
   {
    "pfad": "apps/calculate/assets/app.js",
-   "sha256": "63051df144a64e690e9777560518252f02cb8010a322d1aea5b80dd9a85cfa26"
+   "sha256": "2aafe69bacc1713398f1bc0f75f4d27060da262c2caefb64afecebe5af35b8f0"
   },
   {
    "pfad": "apps/calculate/assets/daten/beispiel-angebote.js",
@@ -125,7 +125,7 @@
   },
   {
    "pfad": "apps/calculate/assets/kern/ki-anfrage.js",
-   "sha256": "267937b6a2376db9b522a8ea997bca405adce021f7f2a29a8bf974005f53e2a7"
+   "sha256": "16a1855e15cb2ad624517ca0487c7b64ce4c35f7928b81e404053ed083198820"
   },
   {
    "pfad": "apps/calculate/assets/kern/mail.js",
@@ -176,8 +176,12 @@
    "sha256": "7b4b0e23780649c9ab02ad8d6e65c763681c3bd96ee01f18f7935a91d4cc47ba"
   },
   {
+   "pfad": "apps/calculate/assets/maske-laden.mjs",
+   "sha256": "889484e5d2956bb0d74130c609571d29c8feba4bec105640374db9bd1986f699"
+  },
+  {
    "pfad": "apps/calculate/assets/sbkim-init.js",
-   "sha256": "321e0694d1e24b3ee2b22beca66f109a81cc02c22c409a4c94d9ac4b2c16c87b"
+   "sha256": "2c6d0e626471110d1dcdb078689b97dd3c310dc94e4e8f82c3f071c50d0aec40"
   },
   {
    "pfad": "apps/calculate/assets/schluesseltresor.js",
@@ -201,7 +205,7 @@
   },
   {
    "pfad": "apps/calculate/datenschutz.html",
-   "sha256": "0ef306e92a6ffc4b662908c6bda1d1b55f0706ff2ff092f047073ca3b83b136c"
+   "sha256": "3935fbfb5d6b7dc895291359c6800d61cc0628095782caaf8841ca02d6e3407a"
   },
   {
    "pfad": "apps/calculate/icons/apple-touch-icon.png",
@@ -237,7 +241,7 @@
   },
   {
    "pfad": "apps/calculate/index.html",
-   "sha256": "bab56a1ef47680e2ed367e118ecb3073ed66de54047f6cb5f866db1fb15fc0af"
+   "sha256": "a7a9b6509faa590786b3e9b829b7b9c5cdb0f39c6c13eddbb6f22e15f63cf3d6"
   },
   {
    "pfad": "apps/calculate/manifest.json",
@@ -296,6 +300,22 @@
    "sha256": "0611b146bdf466e5cb0957dd341af7498e6fdc155ebaff4432258f8914ba4a65"
   },
   {
+   "pfad": "apps/calculate/vendor/maske/HERKUNFT.json",
+   "sha256": "4639cf9f04f6f33777dfb66fd50a30b5753bd4086eb37bce3be245ccb4110e8d"
+  },
+  {
+   "pfad": "apps/calculate/vendor/maske/ki-auftrag.mjs",
+   "sha256": "b416ca5d25e53364c7c61f9198c78f8c3eeeed68310ed89e152bed294e507bdd"
+  },
+  {
+   "pfad": "apps/calculate/vendor/maske/maske.mjs",
+   "sha256": "4e296b4c7ce223153651d75940fd17a5f6156fa4333ad3bfc031831cd3f17ca2"
+  },
+  {
+   "pfad": "apps/calculate/vendor/maske/namensmuster.mjs",
+   "sha256": "d345c7dd14da9c4fa2007aa42be10aa7015c93a5a2d365f5fd22142c0c609457"
+  },
+  {
    "pfad": "apps/calculate/vendor/sbkim/03_embedding.js",
    "sha256": "378a9f044c465de7ddb8619b5e2a673fd5416beab82b0ca166ebbefa060358f3"
   },
@@ -313,7 +333,7 @@
   },
   {
    "pfad": "apps/needs/assets/app.js",
-   "sha256": "bc250b8a449d9fff1c7d21f029530efd388aad5c29001468272869d1081ed63d"
+   "sha256": "a4540040c8511f601e834162db0626c76d2135df3de4333450c3dcffadb80223"
   },
   {
    "pfad": "apps/needs/assets/bild-prisma.webp",
@@ -425,7 +445,7 @@
   },
   {
    "pfad": "apps/needs/assets/kern/bauauftrag.js",
-   "sha256": "a0cbfd341ab5bfd17ff8d5391b6366615bb80b583bb68498a59fdefcd180e8a3"
+   "sha256": "6955fb7805ffd42f792be2f558bae72c9bae87ef5eb22a7bb3efe992e139ae81"
   },
   {
    "pfad": "apps/needs/assets/kern/bedarf.js",
@@ -460,12 +480,16 @@
    "sha256": "9f849c22fa91b3fd6f1cd8ae8b0c4486510c4701f6786710d03df24d61f8abb5"
   },
   {
+   "pfad": "apps/needs/assets/maske-laden.mjs",
+   "sha256": "77d5fdbe54e73cd1fbb056aa03a12c86ef7c08135c60c6e0c50e39d87449c425"
+  },
+  {
    "pfad": "apps/needs/assets/pruefer-mail.js",
    "sha256": "cdf3ca7881bfa68763a2c0be7436d35a65bea4dbd03f606e02eaec5c613632d7"
   },
   {
    "pfad": "apps/needs/assets/sbkim-init.js",
-   "sha256": "2b40b0c0bee35995d893adfa119cbb2b1c381e7b359a7eb5bacc8ad465ffba86"
+   "sha256": "6412d70affa90c5a8cde776201e5ae097845c36b32006616da704a3da835a185"
   },
   {
    "pfad": "apps/needs/assets/schluesseltresor.js",
@@ -477,7 +501,7 @@
   },
   {
    "pfad": "apps/needs/assets/texte.js",
-   "sha256": "4a8ba0f4220ed94cd71d004a1bceb1e37e16b50d819f58980d72d42c6bf310f8"
+   "sha256": "719303deed5b43b5b9a49da588d6aae39d7a34750d3e6b7782167d8774551dbb"
   },
   {
    "pfad": "apps/needs/beispiele/tomys-gesamt/Ablauf-Motiv-bis-Rechnung.pdf",
@@ -509,7 +533,7 @@
   },
   {
    "pfad": "apps/needs/datenschutz.html",
-   "sha256": "6acfd2c036080420ebcfe8c60fdadc917c545fa59b4c61e74447cb2598466a0d"
+   "sha256": "3526e1766575a24c2b4d16816bb3e986ce460209a82758353eb7ae141d747503"
   },
   {
    "pfad": "apps/needs/icons/apple-touch-icon.png",
@@ -553,7 +577,7 @@
   },
   {
    "pfad": "apps/needs/index.html",
-   "sha256": "fc4104a3a272d1e179622e780ff1f6ee601071e5fc320f665a8357ad4f5ab919"
+   "sha256": "9799fbd63e97e45d626b8328e4378849617e170ced2264601b778ab4fce67aed"
   },
   {
    "pfad": "apps/needs/manifest.json",
@@ -618,6 +642,22 @@
   {
    "pfad": "apps/needs/sicherheit.html",
    "sha256": "0611b146bdf466e5cb0957dd341af7498e6fdc155ebaff4432258f8914ba4a65"
+  },
+  {
+   "pfad": "apps/needs/vendor/maske/HERKUNFT.json",
+   "sha256": "4639cf9f04f6f33777dfb66fd50a30b5753bd4086eb37bce3be245ccb4110e8d"
+  },
+  {
+   "pfad": "apps/needs/vendor/maske/ki-auftrag.mjs",
+   "sha256": "b416ca5d25e53364c7c61f9198c78f8c3eeeed68310ed89e152bed294e507bdd"
+  },
+  {
+   "pfad": "apps/needs/vendor/maske/maske.mjs",
+   "sha256": "4e296b4c7ce223153651d75940fd17a5f6156fa4333ad3bfc031831cd3f17ca2"
+  },
+  {
+   "pfad": "apps/needs/vendor/maske/namensmuster.mjs",
+   "sha256": "d345c7dd14da9c4fa2007aa42be10aa7015c93a5a2d365f5fd22142c0c609457"
   },
   {
    "pfad": "apps/needs/vendor/pdfjs/pdf.min.js",
@@ -1157,7 +1197,7 @@
   },
   {
    "pfad": "docs/STUNDENNACHWEIS.md",
-   "sha256": "1abbcc1c6e1d17c9726fee139c02de38476e4a2890ea4959514c54907744f83d"
+   "sha256": "8c4c3087a031c28999121d3262f1575d7092cacf204a4d56eb63f73da1e6fe30"
   },
   {
    "pfad": "docs/TESTDATEN.md",
@@ -1937,7 +1977,7 @@
   },
   {
    "pfad": "src/ai/extract.js",
-   "sha256": "ab731c2be2b213f79a751814204e96e9dc5324d534d7ccb019682cc385ce0026"
+   "sha256": "98f36710f3347b7d3a915d17d741608b98c27866702feb2b7f838154f1fdf4ca"
   },
   {
    "pfad": "src/ai/fremdsprache.js",
@@ -2693,7 +2733,7 @@
   },
   {
    "pfad": "src/ui/updateFahne.js",
-   "sha256": "14a9c1c7b8175e5aef5b59b66ee370b6dada2b4d5bcb17a8cdd1ff9c2d356723"
+   "sha256": "b3e24996a92c9f172944682473e7be3ab8d6eb3440c68600f2a3e24db8053948"
   },
   {
    "pfad": "src/ui/verbundKarte.js",
@@ -2841,7 +2881,7 @@
   },
   {
    "pfad": "src/vendor/maskenliste/HERKUNFT.json",
-   "sha256": "8d1dc852068d9b21f1a182ea0672c72f13a0aa4948a2f9cfb19d396673b4b833"
+   "sha256": "732ccec4c2042c6fda996cac388890cf35288886ba7110b8c63fadc9ac66ef14"
   },
   {
    "pfad": "src/vendor/maskenliste/ki-auftrag.mjs",
@@ -2849,7 +2889,7 @@
   },
   {
    "pfad": "src/vendor/maskenliste/maske.mjs",
-   "sha256": "ff34dacb450825c13e1f44c6ac3da8c7434e5b9a602d2e66e1f7e073de71785a"
+   "sha256": "4e296b4c7ce223153651d75940fd17a5f6156fa4333ad3bfc031831cd3f17ca2"
   },
   {
    "pfad": "src/vendor/maskenliste/namensmuster.mjs",
@@ -2897,7 +2937,7 @@
   },
   {
    "pfad": "sw.js",
-   "sha256": "e65551dc330a554f2af76b3d4f6b8adf2395368739f5bd3eddd127876d5cd8ca"
+   "sha256": "c9f0d2b42bb8474dfa6e9e2b5a91e31ffa8c80f16ba7d939a1d5b7519629f455"
   },
   {
    "pfad": "tests/bestand-0.1.35/BookLedgerPro/Belege/dddc2ba1-5ab2-4543-8c59-1401af208e7b.fpt",
@@ -3009,7 +3049,7 @@
   },
   {
    "pfad": "tests/gegenprobe_betrag.mjs",
-   "sha256": "bde75220d742f1a70ed6a8772e59baf087926515314fb3136cad9b1a68234964"
+   "sha256": "62a80495a045d316c7fb39adb7d770968514f5ca178f75ae03368afb42c31ffe"
   },
   {
    "pfad": "tests/gegenprobe_handyraender.mjs",
@@ -3053,7 +3093,7 @@
   },
   {
    "pfad": "tests/gegenprobe_uebertrag.mjs",
-   "sha256": "7aba789e2b2a6e7237ff020784876fe813ab633f0b305233b863d55edc3a0e64"
+   "sha256": "0722ad9ea6885070c9f8578076b855c1e1d6d1bb74260d41600919e2be61585f"
   },
   {
    "pfad": "tests/hilfe_app.mjs",
@@ -3125,7 +3165,7 @@
   },
   {
    "pfad": "tests/messung_verlesen.mjs",
-   "sha256": "2c04527946e95cfdf3dc1baf53a01556732aab7a97bd6295c268162d158e43b4"
+   "sha256": "ce77027ba8ea3df9f09c44e266a386ff0b538fcb466b7c2429f80d33dae58279"
   },
   {
    "pfad": "tests/pro_uebergabe.mjs",
@@ -3133,7 +3173,7 @@
   },
   {
    "pfad": "tests/run.mjs",
-   "sha256": "db77c29471e1fbdd643f0c8e3b7e764dc3c22e8ed0bc547aab6217911b4109f2"
+   "sha256": "48e75e7156e95c997e5364d42fa62b9bdee4be7f9f20a8b07f0af8524afb21cc"
   },
   {
    "pfad": "tests/smoke_a5_antwortpfad.mjs",
@@ -3149,7 +3189,7 @@
   },
   {
    "pfad": "tests/smoke_apps.mjs",
-   "sha256": "e99bb96e1c3c6ba5c16528b5893d522d9c65ece66e13343f228bf69a454df00a"
+   "sha256": "8d737d00cf69aeccf7eef806963614e6193bc38fbd1c60b339a61bb95dfde9b0"
   },
   {
    "pfad": "tests/smoke_arbeitsplatz.mjs",
@@ -3245,7 +3285,7 @@
   },
   {
    "pfad": "tests/smoke_ki_wege.mjs",
-   "sha256": "31b20253820b2df5a7285b235f665691bacb69cc213faefdb9b376b10ff5d45c"
+   "sha256": "82b68e434956bc33ef6e829b358181be50e35adc83f4f0aac1c0edf6764e6607"
   },
   {
    "pfad": "tests/smoke_leiste.mjs",
@@ -3413,11 +3453,11 @@
   },
   {
    "pfad": "tools/apps-nachziehen.mjs",
-   "sha256": "d414cf66b1095d2a46f1de53bf4b2ec316f9e872d495076b02bfe8d25cb4848a"
+   "sha256": "7acb489cf4455b42b9c8473c3ce5c8abd2da0bf1a33e1636744e2c44cf63bbc5"
   },
   {
    "pfad": "tools/apps-patch.mjs",
-   "sha256": "27c90d1a1e183eb072b018f24437929b0ce8d1214f8be12b9180cb22c48beeed"
+   "sha256": "47157c51d1e65eeeb5f51f1471c36fce23e4f6127e3cd31ea9910659e89ba9c9"
   },
   {
    "pfad": "tools/discovery-nachziehen.mjs",
@@ -3569,7 +3609,7 @@
   },
   {
    "pfad": "version.json",
-   "sha256": "28dbe071367c9729d1bceda57b95d5312139fac90f959bd9228ee52174002648"
+   "sha256": "23a0739e38ce73b94daa2078f30f86c2b0e71571a5877320844a0e5b5890c8f2"
   }
  ]
 }

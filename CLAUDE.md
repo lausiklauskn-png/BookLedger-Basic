@@ -2,6 +2,10 @@
 
 # BookLedger Basic — Sitzungs-Anker
 
+**Nachzug 2026-12-29 (Pro 0.1.40, #542; Regeln Fassung 8):** gemergt wird erst nach der Veröffentlichung von Pro 0.1.40, durch die Leitung. 901 Dateien, 115 Umschreibungen; `sw.js` v338 (Vorrat `blpb-`, Apps `blpb-apps-2`).
+Für die PWA wirksam: ein Skonto-Satz ohne Betrag und Werbung für den nächsten Einkauf unter der Summe fragen nicht mehr nach · Angebotsplaner und Bedarfsanalyse mit eigener Maske, Feld „Diese Angaben auch verdecken“ wirkt auch eingebaut.
+`basic_gleichstand` 40 · `run.mjs` 3871/0 · `smoke_apps` 36 · `smoke_ki_wege` 14. ⚠ Nicht am Tablet; keine echten Belege, keine echte Antwort einer KI.
+
 **Nachzug 2026-12-28 (Pro 0.1.39, #540; Regeln Fassung 8):** gemergt wird erst nach der Veröffentlichung von Pro 0.1.39, durch die Leitung. 891 Dateien, 115 Umschreibungen; `sw.js` v337 (Vorrat `blpb-`, Apps `blpb-apps-2`).
 Für die PWA wirksam: **Beträge** (verlesene Summe wird nie still durch einen Posten ersetzt, Bargeld mit Rückgeld ist nie der Rechnungsbetrag, „Beträge bitte prüfen“ sieht jeden Beleg noch einmal durch) · **Netz-Module** aus Sage `13f6fa28`, auch in Angebotsplaner und Bedarfsanalyse · **KI-Maske**: Namen in Listen,
 „Bauauftrag“ der Bedarfsanalyse und „Pseudonymisieren“ laufen durch die volle Maske. Regel 8 erweitert: auch die Sätze, warum kein Bauauftrag entsteht, nennen BookLedger Basic.
