@@ -1,11 +1,11 @@
 {
  "pro": "lausiklauskn-png/BookLedgerPro",
- "proCommit": "68bb316d2ae07897f0b84e63961204a4a3edf270",
+ "proCommit": "6b8e334710f4aa827d22b87ea26bb20aeea21edf",
  "nachgezogenAm": "2026-12-29",
  "regeln": 8,
  "anzahl": 891,
  "umgeschrieben": 115,
- "baumHash": "757c1d896047512d190c75d03b91dc785dcdd1345025e64bb2e76b6c4afc353c",
+ "baumHash": "be3430c764d1a6545552c8908f089593044c81ce0a74265a09ae23b6dcc16a9f",
  "dateien": [
   {
    "pfad": ".gitattributes",
@@ -13,7 +13,7 @@
   },
   {
    "pfad": ".github/workflows/ci.yml",
-   "sha256": "e951cbd444891f76eae1bac190b1734f08d24e38fddc64270a91c0345ee1cd35"
+   "sha256": "27a4e67fc0f94f44b989751b71831d92f93354a498d63dd4c248c2a602b21b38"
   },
   {
    "pfad": ".gitignore",
@@ -1937,7 +1937,7 @@
   },
   {
    "pfad": "src/ai/extract.js",
-   "sha256": "fcbc6b92e9f93bc09a51d07ba7d1e789d4b1a0a83e11839a5866d583ac111298"
+   "sha256": "6c39f3a2c1b0431f4c926df45e405454079b2cb5d4d08af4fa8a117494aed4ed"
   },
   {
    "pfad": "src/ai/fremdsprache.js",
@@ -2169,7 +2169,7 @@
   },
   {
    "pfad": "src/domain/betragLeser.js",
-   "sha256": "9ddf228b210ef360c0a6f9b42c514e17c09ecf0df1d9b5283c405532957cbe97"
+   "sha256": "4f2f269b28d193d9d4c7fa7934d62b08fb3256198fedee00bf266b5f942e12e3"
   },
   {
    "pfad": "src/domain/betragPruefung.js",
@@ -3009,7 +3009,7 @@
   },
   {
    "pfad": "tests/gegenprobe_betrag.mjs",
-   "sha256": "41ae4198baf81e3a6f7b82f10f6e559ccdfb45bc49a85122d2a774b966867a1c"
+   "sha256": "7a3ea25480829f3b88c5330584a1dea45e4ada7a1b28612ee1d602638b89fd23"
   },
   {
    "pfad": "tests/gegenprobe_handyraender.mjs",
@@ -3125,7 +3125,7 @@
   },
   {
    "pfad": "tests/messung_verlesen.mjs",
-   "sha256": "ea7d4d52537870ff5b75c5be6e25d426cac473df64b94c91f7be79c8d298e987"
+   "sha256": "0c9d4ca045c385764a1e4b6473589aec4023d45d36be07f68a5a5db24e790a50"
   },
   {
    "pfad": "tests/pro_uebergabe.mjs",
@@ -3133,7 +3133,7 @@
   },
   {
    "pfad": "tests/run.mjs",
-   "sha256": "502f93929e9b10f9857220130286b1c2803d5de813232be68bf0fe699ca6e4f0"
+   "sha256": "764a4d4ddd674c54a971ce29e01874a52a670a14bc13f70916a6ea126af0a1ef"
   },
   {
    "pfad": "tests/smoke_a5_antwortpfad.mjs",
