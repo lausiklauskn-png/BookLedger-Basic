@@ -2,6 +2,11 @@
 
 # BookLedger Basic — Sitzungs-Anker
 
+**Nachzug 2026-12-28 (Pro 0.1.39, #540; Regeln Fassung 8):** gemergt wird erst nach der Veröffentlichung von Pro 0.1.39, durch die Leitung. 891 Dateien, 115 Umschreibungen; `sw.js` v337 (Vorrat `blpb-`, Apps `blpb-apps-2`).
+Für die PWA wirksam: **Beträge** (verlesene Summe wird nie still durch einen Posten ersetzt, Bargeld mit Rückgeld ist nie der Rechnungsbetrag, „Beträge bitte prüfen“ sieht jeden Beleg noch einmal durch) · **Netz-Module** aus Sage `13f6fa28`, auch in Angebotsplaner und Bedarfsanalyse · **KI-Maske**: Namen in Listen,
+„Bauauftrag“ der Bedarfsanalyse und „Pseudonymisieren“ laufen durch die volle Maske. Regel 8 erweitert: auch die Sätze, warum kein Bauauftrag entsteht, nennen BookLedger Basic.
+`basic_gleichstand` 40 · `run.mjs` 3842/0 · `smoke_ki_wege` 12 · `smoke_betrag` 23 · `smoke_netz_schalter` 33 · `smoke_apps` 35 · `smoke_updatefahne` 34. ⚠ Nicht am Tablet; kein echtes Sprachmodell, kein echtes Relais, keine echten Belege.
+
 **Nachzug 2026-12-28 (Pro 0.1.36, #535; Regeln weiter Fassung 7):** Stand `eac9db0` (Pro-main, veröffentlicht 26.12.2026). 860 Dateien, 111 Umschreibungen; `sw.js` v334 (Vorrat `blpb-`). Für Basic neu: Sprachmodell-Ablage und Mikrofon nie still über Google, Nutzungshinweis; der Tresor-Teil gehört nur zur Pro-App.
 
 **Nachzug 2026-12-26 (Pro 0.1.35, #532; Regeln weiter Fassung 7):** Stand `8c88667` (Pro-main); gemergt wird erst nach der Veröffentlichung von Pro 0.1.35, durch die Leitung. 840 Dateien, 107 Umschreibungen; `sw.js` v333 (Vorrat `blpb-`).

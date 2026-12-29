@@ -25,9 +25,10 @@
 //     Den Ordner gibt es hier nicht; dieselbe Fassung kommt in einen Ordner des Laufs. Die Proben selbst bleiben gleich.
 //  8. (Fassung 6, 23.12.2026) apps/blp-bruecke.js: nur die zwei Sätze, die der Nutzer liest, wenn der Angebotsplaner nichts an die KI schickt,
 //     nennen BookLedger Basic. Der übrige Klebstoff und die Apps bleiben byte-gleich.
+//     (Fassung 8, 28.12.2026) dazu die Sätze, warum kein Bauauftrag entsteht (`return stopp("…")`).
 // Fassung der Regeln: steht in HERKUNFT-PRO.json (`regeln`). Wer eine Regel ändert, erhöht REGELN_FASSUNG.
 
-export const REGELN_FASSUNG = 7;
+export const REGELN_FASSUNG = 8;
 export const PRO_REPO = 'lausiklauskn-png/BookLedgerPro';
 export const BASIC_NAME = 'BookLedger Basic';
 export const BASIC_KURZ = 'BL Basic';
@@ -110,7 +111,7 @@ export const SECTION_NEU = "  try { await fn(); } catch (e) { if (e && e.code ==
  */
 export function basicUmschreiben(relpath, text) {
   if (!wirdUmgeschrieben(relpath)) return text;
-  if (relpath === BRUECKE) return String(text).split('\n').map((z) => (/^\s*var EIGEN = "|return \{ fehler: "Die Maske von /.test(z) ? z.replace(/BookLedgerPro/g, BASIC_NAME) : z)).join('\n');
+  if (relpath === BRUECKE) return String(text).split('\n').map((z) => (/^\s*var EIGEN = "|return \{ fehler: "Die Maske von |return stopp\("/.test(z) ? z.replace(/BookLedgerPro/g, BASIC_NAME) : z)).join('\n');
   if (relpath === '.github/workflows/ci.yml') return CI_REGELN.reduce((t, [a, b]) => t.split(a).join(b), String(text));
   const zeilen = String(text).split('\n').map((z) => {
     // Vertragswerte maskieren, damit 1. und 4. sie nicht anfassen
