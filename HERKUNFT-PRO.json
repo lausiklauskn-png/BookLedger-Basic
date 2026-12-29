@@ -1,11 +1,11 @@
 {
  "pro": "lausiklauskn-png/BookLedgerPro",
- "proCommit": "f615e95fb22b086ae1e9e67af5833465f0e5b24e",
+ "proCommit": "68bb316d2ae07897f0b84e63961204a4a3edf270",
  "nachgezogenAm": "2026-12-29",
  "regeln": 8,
  "anzahl": 891,
  "umgeschrieben": 115,
- "baumHash": "a309a46d2fe2ec1b691a2a3a76bfb6ad5cfaf6d6e9098601c26aaa5850751a9b",
+ "baumHash": "757c1d896047512d190c75d03b91dc785dcdd1345025e64bb2e76b6c4afc353c",
  "dateien": [
   {
    "pfad": ".gitattributes",
@@ -3009,7 +3009,7 @@
   },
   {
    "pfad": "tests/gegenprobe_betrag.mjs",
-   "sha256": "c1871210e5eeb6edae163a687ca8761b1ec00321adb5979419ce760dc1860c77"
+   "sha256": "41ae4198baf81e3a6f7b82f10f6e559ccdfb45bc49a85122d2a774b966867a1c"
   },
   {
    "pfad": "tests/gegenprobe_handyraender.mjs",
